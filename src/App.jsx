@@ -519,7 +519,6 @@ export default function App() {
             <span className="name-anim name-accent">{profile.name.split(" ").slice(-1)[0]}</span>
             <br />
             <span className="role-line">
-              <span className="role-lead">Aspiring</span>{" "}
               <span className="rotating-slot">
                 <span className="rotating-placeholder" aria-hidden="true">
                   Machine Learning Engineer

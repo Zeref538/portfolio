@@ -62,7 +62,7 @@ body { font-family: var(--font-body); }
 h3 { letter-spacing: -0.03em; }
 .hero h1 { text-shadow: 0 0 14px var(--glow); }
 /* the italic half of the big statement: the surname, and the lead-in to the role */
-.hero h1 .name-accent, .role-lead, .pm-sub { font-family: var(--font-serif); font-style: italic; font-weight: 400; letter-spacing: -0.01em; }
+.hero h1 .name-accent, .pm-sub { font-family: var(--font-serif); font-style: italic; font-weight: 400; letter-spacing: -0.01em; }
 .typed-prompt { text-shadow: 0 0 10px var(--glow); }
 .section-label {
   font-size: clamp(1.6rem, 2.4vw, 2rem); color: var(--text);
