@@ -134,3 +134,26 @@ body.custom-cursor:has(.cursor-ring.hovering, .cursor-ring.linking) .cursor-dot 
 @keyframes filter-pop { 0% { scale: 0.94; } 55% { scale: 1.06; } 100% { scale: 1; } }
 @keyframes filter-ring { from { opacity: 0.8; transform: scale(1); } to { opacity: 0; transform: scale(1.25, 1.6); } }
 @media (prefers-reduced-motion: reduce) { .cert-filter.active, .cert-filter.active::after { animation: none; } .cert-filter.active::after { display: none; } }
+
+/* ---------- light mode: softer on the eyes ----------
+   Was: near-black outlines on every card, pure white cards glowing on grey, and the
+   dark-mode CRT vignette greying the screen edges. Now: soft grey-blue paper, cards
+   only a step lighter, hairline borders, softer ink. Contrast still passes:
+   text 13.8:1, muted 6.5:1, purple 6.2:1, field edges 3.1:1 (WCAG asks 4.5 and 3). */
+:root[data-theme="light"] {
+  --bg: #eef0f3;
+  --surface: #f9fafb;
+  --surface-2: #f3f4f6;
+  --border: #dcdfe4;
+  --text: #1f2329;
+  --text-muted: #4f5661;
+  --card-line: #d3d7dd;
+  --field-line: #8a909a;
+  --accent-dim: rgba(109, 40, 217, 0.07);
+}
+:root[data-theme="light"] body::after { background: none; }   /* no scanlines or edge shading */
+:root[data-theme="light"] .border-glow-card,
+:root[data-theme="light"] .chat-terminal { box-shadow: 0 1px 2px rgba(31, 35, 41, 0.04), 0 8px 24px -12px rgba(31, 35, 41, 0.10); }
+:root[data-theme="light"] .btn-primary { background: #2a2f37; border-color: #2a2f37; }
+:root[data-theme="light"] .btn-primary:hover { background: var(--accent); border-color: var(--accent); }
+:root[data-theme="light"] .statusbar { background: rgba(249, 250, 251, 0.92); }
