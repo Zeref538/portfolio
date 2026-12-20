@@ -21,6 +21,7 @@ import "./index.css";
 // black/white/purple theme with light and dark mode. Order matters, later wins.
 import "./theme-fonts.css";
 import "./theme-mix.css";
+import "./theme-enchant.css";
 // Analytics is a count of visits, not a tracker: no cookies, no cross-site
 // profile, so no consent banner is needed. SpeedInsights reports the load speed
 // real visitors get, which is the only speed number that matters -- my machine on

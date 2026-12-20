@@ -1,0 +1,48 @@
+/* TEST (branch try/enchant): a second colour next to the purple.
+   Amber is the old phosphor-terminal colour. It marks things that are
+   "live" or measured: boot checks, the caret, the clock, open-to-work, metrics.
+   Purple stays for links, the role and the brand. Delete this file's import
+   in main.jsx to undo the whole look. */
+
+:root, :root[data-theme="dark"] {
+  --signal: #f5b544;          /* 11:1 on black */
+  --signal-dim: rgba(245, 181, 68, 0.12);
+}
+:root[data-theme="light"] {
+  --signal: #8a5300;          /* 5.6:1 on the stone paper */
+  --signal-dim: rgba(138, 83, 0, 0.1);
+}
+
+/* the drifting purple glow blobs and heading glows read as generic AI styling */
+.bokeh { display: none; }
+.hero h1, .typed-prompt, .section-label { text-shadow: none; }
+
+/* the name: one typeface, then a block caret like a shell waiting for input */
+.name-caret {
+  display: inline-block;
+  width: 0.42em;
+  height: 0.78em;
+  margin-left: 0.08em;
+  vertical-align: -0.04em;
+  background: var(--signal);
+  animation: enchant-caret 1.1s steps(1) infinite;
+}
+@keyframes enchant-caret { 50% { opacity: 0; } }
+
+/* boot checks: "[ ok ]" in amber, like a real init log */
+.boot-log span::first-letter { color: var(--signal); }
+
+/* status bar: amber means live */
+.sb-mode { background: var(--signal); color: #1c1917; animation: none; }
+.sb-clock { color: var(--signal); }
+.hero-status .dot { background: var(--signal); box-shadow: 0 0 0 3px var(--signal-dim); }
+
+/* measured numbers are amber, so results stand apart from descriptions */
+.pj-shot-metric, .pp-metric-head { color: var(--signal); }
+.pp-metric { background: var(--signal-dim); border-color: color-mix(in srgb, var(--signal) 35%, transparent); }
+
+/* text cursor matches the caret */
+.cursor-ring.texting { background: var(--signal); }
+
+@media (prefers-reduced-motion: reduce) { .name-caret { animation: none; } }
+

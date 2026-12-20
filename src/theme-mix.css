@@ -56,13 +56,13 @@
 #loader::before { border-radius: 0 0 50% 50% / 0 0 6vh 6vh !important; }
 
 /* ---- type, by the case-study rules (BRAND.md): Schibsted for everything,
-   Newsreader italic only for accents, mono only for code and numbers ---- */
+   mono for terminal text, labels and numbers ---- */
 body { font-family: var(--font-body); }
 .hero h1, h2, h3, .section-label { font-family: var(--font-body); font-style: normal; font-weight: 500; letter-spacing: -0.05em; }
 h3 { letter-spacing: -0.03em; }
 .hero h1 { text-shadow: 0 0 14px var(--glow); }
 /* the italic half of the big statement: the surname, and the lead-in to the role */
-.hero h1 .name-accent, .pm-sub { font-family: var(--font-serif); font-style: italic; font-weight: 400; letter-spacing: -0.01em; }
+.pm-sub { font-family: var(--font-mono); font-weight: 400; letter-spacing: 0; }
 .typed-prompt { text-shadow: 0 0 10px var(--glow); }
 .section-label {
   font-size: clamp(1.6rem, 2.4vw, 2rem); color: var(--text);
@@ -171,13 +171,12 @@ main > section { contain-intrinsic-size: auto 900px; }
 /* 2. skill names in full text colour, not grey */
 .stack-tile-name { color: var(--text); }
 /* 4. the project tag line in purple */
-.pj3-meta { color: var(--accent); }
+.pj3-meta { color: var(--text-muted); }
 /* 5. "verify" on the internship: a filled chip, not a faint outline */
 .exp-track-verify { color: var(--on-accent); background: var(--accent); border-color: var(--accent); font-weight: 600; }
 .exp-track-verify:hover { background: color-mix(in srgb, var(--accent) 85%, var(--text)); }
 /* 6. the name: bolder */
 .hero h1 { font-weight: 700; }
-.hero h1 .name-accent { font-weight: 400; }
 /* 7. the status line back in the terminal font, normal case */
 .hero-status { font-family: var(--font-mono); font-weight: 500; font-size: 13px; text-transform: none; letter-spacing: 0; }
 /* 9. zeref. logo: a thin glow on the letters' edges, not a halo round the word */
@@ -198,8 +197,8 @@ main > section { contain-intrinsic-size: auto 900px; }
 /* the cursor ring keeps its size over buttons and links; only its colour changes */
 .cursor-ring.hovering, .cursor-ring.linking { width: 34px; height: 34px; }
 
-/* project tag line: Newsreader italic, the case study's accent voice, not shouted capitals */
-.pj3-meta { font-family: var(--font-serif); font-style: italic; font-weight: 400; font-size: 15px; text-transform: none; letter-spacing: 0; }
+/* project tag line: quiet mono, not shouted capitals */
+.pj3-meta { font-family: var(--font-mono); font-weight: 400; font-size: 12.5px; text-transform: none; letter-spacing: 0; }
 
 
 /* project hover: a summary that fits the card, no hidden scroll. The full story is one
@@ -211,7 +210,7 @@ main > section { contain-intrinsic-size: auto 900px; }
 .pj3-overlay .pj3-tags .tag:nth-child(n + 6) { display: none; }
 /* the hover panel's last line: the old "click for full details" plus the ask
    button, sharing one row so asking costs no extra height */
-.pj3-foot { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: auto; font: italic 400 14px var(--font-serif); color: var(--accent); }
+.pj3-foot { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: auto; font: 500 13px var(--font-mono); color: var(--accent); }
 .pj3-ask { font: 600 13px "JetBrains Mono Variable", ui-monospace, monospace; color: var(--accent); cursor: pointer; white-space: nowrap; background: none; border: 0; padding: 0; }
 .pj3-ask:hover { text-decoration: underline; text-underline-offset: 3px; }
 /* the enlarged card (popup) shows the whole text: no "..." on the description or results,
@@ -224,12 +223,12 @@ main > section { contain-intrinsic-size: auto 900px; }
 :root[data-theme="light"] .skill-icon.is-pale { filter: drop-shadow(0 0 0.5px #1c1917) drop-shadow(0 0 0.5px #1c1917); }
 
 /* contact: purple touches. "that matters." is the italic half of the statement, like the surname */
-.scroll-float .char-accent { color: var(--accent); font-family: var(--font-serif); font-style: italic; font-weight: 400; letter-spacing: 0; }
+.scroll-float .char-accent { color: var(--accent); }
 .contact-accent { color: var(--accent); }
 .cf-label::before { color: var(--accent); opacity: 1; }
 
-/* skill group titles: bigger, in the Newsreader italic accent voice instead of small capitals */
-.stack-group-title { font-family: var(--font-serif); font-style: italic; font-weight: 400; font-size: 24px; text-transform: none; letter-spacing: -0.01em; color: var(--accent); }
+/* skill group titles: mono, lowercase, like a folder name */
+.stack-group-title { font-family: var(--font-mono); font-weight: 500; font-size: 14px; text-transform: lowercase; letter-spacing: 0; color: var(--accent); }
 
 /* ==== phones: compact. Every rule here only applies at 680px wide or less. ==== */
 @media (max-width: 680px) {

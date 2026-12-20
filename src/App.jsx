@@ -56,7 +56,7 @@ function TypedPrompt({ text }) {
   return (
     <div className="typed-prompt" aria-label={text}>
       {text.slice(0, n)}
-      <span className="caret" />
+      {n < text.length && <span className="caret" />}
     </div>
   );
 }
@@ -517,6 +517,7 @@ export default function App() {
           <h1>
             <span className="name-anim">{profile.name.split(" ").slice(0, -1).join(" ")}</span>{" "}
             <span className="name-anim name-accent">{profile.name.split(" ").slice(-1)[0]}</span>
+            <span className="name-caret" aria-hidden="true" />
             <br />
             <span className="role-line">
               <span className="rotating-slot">
