@@ -52,9 +52,9 @@
 @media (prefers-reduced-motion: reduce) { .name-caret { animation: none; } }
 
 
-/* dark mode: charcoal instead of pure black, so cards and borders read */
+/* dark mode: page back to pure black, cards stay charcoal so they lift off it */
 :root, :root[data-theme="dark"] {
-  --bg: #0f1113;
+  --bg: #000000;
   --surface: #16191c;
   --surface-2: #1e2226;
   --border: #2c3136;
@@ -157,3 +157,9 @@ body.custom-cursor:has(.cursor-ring.hovering, .cursor-ring.linking) .cursor-dot 
 :root[data-theme="light"] .btn-primary { background: #2a2f37; border-color: #2a2f37; }
 :root[data-theme="light"] .btn-primary:hover { background: var(--accent); border-color: var(--accent); }
 :root[data-theme="light"] .statusbar { background: rgba(249, 250, 251, 0.92); }
+
+/* About photo: hover grows it 2.4x from its left edge, over the name. */
+.edu-glow .border-glow-inner { overflow: visible; }
+.about-photo { position: relative; z-index: 1; transform-origin: left center; transition: transform 0.45s var(--ease), box-shadow 0.45s var(--ease); cursor: zoom-in; }
+.about-photo:hover { transform: scale(2.4); z-index: 5; box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 35%, transparent), 0 18px 40px -12px rgba(0,0,0,0.6); }
+@media (prefers-reduced-motion: reduce) { .about-photo { transition: none; } }
