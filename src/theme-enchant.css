@@ -17,8 +17,7 @@
 /* one motion curve for the whole site: quick start, long soft landing */
 :root { --ease: cubic-bezier(0.16, 1, 0.3, 1); }
 
-/* the drifting purple glow blobs and heading glows read as generic AI styling */
-.bokeh { display: none; }
+/* heading glows read as generic AI styling (bokeh kept, as on the live site) */
 .hero h1, .typed-prompt, .section-label { text-shadow: none; }
 
 /* the name: one typeface, then a block caret like a shell waiting for input */

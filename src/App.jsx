@@ -840,7 +840,7 @@ export default function App() {
 
         <section id="certifications">
           <Reveal className="container">
-            <div className="section-label"><span className="prompt-sym" aria-hidden="true">❯</span> <TypeOn keepCaret text="ls certs/" /></div>
+            <div className="section-label"><span className="prompt-sym" aria-hidden="true">❯</span> <TypeOn keepCaret text="ls certs" /></div>
             <div className="section-out"># {certifications.length} credentials · all verified ✓</div>
             <div className="cert-filters">
               <button
