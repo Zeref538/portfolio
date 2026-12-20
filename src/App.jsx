@@ -759,20 +759,20 @@ export default function App() {
                         <div className="tags pj3-tags">
                           {p.tags.slice(0, 5).map((t) => <span className="tag" key={t}>{t}</span>)}
                         </div>
-                        <div className="pj3-links">
+                        <div className="pj3-links pj3-icons">
                           {p.live && (
-                            <a href={p.live} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()}>
-                              <LinkIcon label="try it" /> try it
+                            <a href={p.live} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()} aria-label="try it" title="try it">
+                              <LinkIcon label="try it" />
                             </a>
                           )}
                           {p.demo && (
-                            <a href={p.demo} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()}>
-                              <LinkIcon label={p.demoLabel || "try it"} /> {p.demoLabel || "try it"}
+                            <a href={p.demo} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()} aria-label={p.demoLabel || "try it"} title={p.demoLabel || "try it"}>
+                              <LinkIcon label={p.demoLabel || "try it"} />
                             </a>
                           )}
                           {p.link && (
-                            <a href={p.link} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()}>
-                              <SiGithub /> source
+                            <a href={p.link} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()} aria-label="source" title="source">
+                              <SiGithub />
                             </a>
                           )}
                         </div>
