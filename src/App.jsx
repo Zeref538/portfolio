@@ -64,11 +64,11 @@ function TypedPrompt({ text }) {
   );
 }
 
-// Floating "back to top" button: appears once you have scrolled past the hero.
+// Floating "back to top" button: shows only once the contact section is on screen.
 function BackToTop() {
   const [show, setShow] = useState(false);
   useEffect(() => {
-    const onScroll = () => setShow(window.scrollY > window.innerHeight);
+    const onScroll = () => { const c = document.getElementById("contact"); setShow(!!c && c.getBoundingClientRect().top < window.innerHeight * 0.6); };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -197,7 +197,7 @@ function ExpTrack({ t }) {
         <span className="exp-track-name">{t.name}</span>
         {t.verify ? (
           <a className="exp-track-verify" href={t.verify} target="_blank" rel="noreferrer" aria-label={`Verify ${t.name}`}>
-            <LuBadgeCheck /> verify
+            verify
           </a>
         ) : (
           <span className="exp-track-status">{t.status}</span>
