@@ -106,3 +106,19 @@ body.custom-cursor:has(.cursor-ring.hovering, .cursor-ring.linking) .cursor-dot 
 /* ring is centred with margins, so scaling on hover grows it in place */
 .cursor-ring { transform: none; translate: -100px -100px; margin: -13px 0 0 -13px; }
 .cursor-ring.texting { margin: -11px 0 0 -1px; }
+
+/* contact line: each word rises out of a soft blur, one after another */
+.word-rise span {
+  display: inline-block;
+  white-space: pre;
+  opacity: 0;
+  filter: blur(10px);
+  transform: translateY(0.45em);
+  transition: opacity 0.8s var(--ease), filter 0.8s var(--ease), transform 0.9s var(--ease);
+  transition-delay: calc(var(--i) * 90ms);
+}
+.word-rise.in span { opacity: 1; filter: blur(0); transform: none; }
+.word-rise .wr-accent { color: var(--accent); }
+@media (prefers-reduced-motion: reduce) {
+  .word-rise span { opacity: 1; filter: none; transform: none; transition: none; }
+}

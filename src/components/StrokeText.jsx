@@ -14,10 +14,10 @@ const StrokeText = ({
   text,
   strokeColor = '#A78BFA',
   fillColor = 'currentColor',
-  strokeWidth = 1.4,
-  drawDuration = 1.6,
-  fillDelay = 0.2,
-  stagger = 0.05,
+  strokeWidth = 1.2,
+  drawDuration = 1.3,
+  fillDelay = 0,
+  stagger = 0.04,
   delay = 0,
   fontSize = 128,
   fontWeight = 700,
@@ -63,7 +63,7 @@ const StrokeText = ({
     const frames = getWipeFrames(box);
 
     if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
-      gsap.set(strokes, { strokeDasharray: dash, strokeDashoffset: 0 });
+      gsap.set(strokes, { strokeDasharray: dash, strokeDashoffset: 0, strokeOpacity: 0 });
       gsap.set(wipe, { attr: frames.end });
       return undefined;
     }
@@ -77,8 +77,12 @@ const StrokeText = ({
     const mo = new MutationObserver(() => { if (!booting()) { mo.disconnect(); tl.play(); } });
     if (booting()) mo.observe(html, { attributes: true, attributeFilter: ['class'] });
     else tl.play();
-    tl.to(strokes, { strokeDashoffset: 0, duration: drawDuration, ease: 'power2.out', stagger }, 0);
-    tl.to(wipe, { attr: frames.end, duration: Math.max(0.4, drawDuration * 0.5), ease: 'power2.inOut' }, drawDuration + fillDelay);
+    // Outline draws, the fill wipes in while the last letters finish, then the
+    // outline fades so no hairline is left around the solid letters.
+    const fillAt = drawDuration * 0.55 + fillDelay;
+    tl.to(strokes, { strokeDashoffset: 0, duration: drawDuration, ease: 'power3.inOut', stagger }, 0);
+    tl.to(wipe, { attr: frames.end, duration: 1, ease: 'power3.inOut' }, fillAt);
+    tl.to(strokes, { strokeOpacity: 0, duration: 0.6, ease: 'power1.out' }, fillAt + 0.7);
     return () => { mo.disconnect(); tl.kill(); };
   }, [box, dash, drawDuration, fillDelay, stagger, delay]);
 
@@ -89,7 +93,7 @@ const StrokeText = ({
     <span
       ref={rootRef}
       className={`stroke-text ${className}`.trim()}
-      style={{ '--stroke-text-width': box ? box.width : 600 }}
+      style={{ '--stroke-text-width': box ? box.width : 600, '--stroke-text-below': box ? box.y + box.height : 0 }}
       role="img"
       aria-label={text}
     >

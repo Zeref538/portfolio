@@ -16,6 +16,7 @@ import { projectImages } from "./theme.js";
 import { flushSync } from "react-dom";
 import { profile, experience, projects, skills, certifications, education } from "./data.js";
 import TypeOn from "./components/TypeOn.jsx";
+import WordRise from "./components/WordRise.jsx";
 import StrokeText from "./components/StrokeText.jsx";
 import ProjectModal from "./components/ProjectModal.jsx";
 import ProjectLayouts, { LAYOUTS } from "./components/ProjectLayouts.jsx";
@@ -536,7 +537,7 @@ export default function App() {
           <TypedPrompt text="zeref@portfolio:~$ whoami" />
           <h1>
             <StrokeText text={profile.name.split(" ").slice(0, -1).join(" ")} />{" "}
-            <StrokeText text={profile.name.split(" ").slice(-1)[0]} delay={0.4} />
+            <StrokeText text={profile.name.split(" ").slice(-1)[0]} delay={0.35} />
             <span className="name-caret" aria-hidden="true" />
             <br />
             <span className="role-line">
@@ -898,7 +899,7 @@ export default function App() {
           <Reveal className="container">
             <div className="section-label" style={{ justifyContent: "center" }}><span className="prompt-sym" aria-hidden="true">❯</span> <TypeOn keepCaret text="ssh zeref@contact" /></div>
             <div className="section-out" style={{ textAlign: "center" }}># connection open · awaiting message</div>
-            <TypeOn as="h2" className="scroll-float scroll-float-text" text="Let's build something that matters." accentFrom={"Let's build something ".length} speed={40} />
+            <WordRise className="scroll-float scroll-float-text" text="Let's build something that matters." accentFrom={3} />
             <p>
               Open to <span className="contact-accent">AI / ML engineering</span> and <span className="contact-accent">data analytics</span> roles - internships or
               entry-level. I ship end-to-end and learn fast. Based in {profile.location}.
