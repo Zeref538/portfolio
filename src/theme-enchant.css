@@ -166,3 +166,7 @@ body.custom-cursor:has(.cursor-ring.hovering, .cursor-ring.linking) .cursor-dot 
 /* Project cards: hover only grows the card (the .pj3-glow scale); the details
    overlay is gone, the full write-up is one click away on the project page. */
 .pj3-overlay { display: none; }
+
+/* a little more air between project cards */
+.projects-grid { gap: 28px; }
+@media (max-width: 680px) { .projects-grid { gap: 12px; } }
