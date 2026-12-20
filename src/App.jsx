@@ -27,6 +27,7 @@ import ChatWidget, { ChatDial, askAbout } from "./components/ChatWidget.jsx";
 import { SkillIcon, IssuerIcon } from "./skillIcons.jsx";
 import { LuExternalLink, LuBadgeCheck, LuFileText, LuLinkedin, LuMail, LuCheck, LuPhone, LuSun, LuMoon } from "react-icons/lu";
 import { LinkIcon } from "./linkIcon.jsx";
+import { LuPlay, LuBookOpen } from "react-icons/lu";
 import { SiGithub } from "react-icons/si";
 
 const NAV = [
@@ -767,9 +768,9 @@ export default function App() {
                             const demo = p.live || (!isStudy && p.demo) || null;
                             const stop = (e) => e.stopPropagation();
                             return (<>
-                              {study ? <a className="slot-l" href={study} target="_blank" rel="noreferrer" onClick={stop} title="case study">study</a> : <span className="slot-l" />}
-                              {demo ? <a className="slot-m" href={demo} target="_blank" rel="noreferrer" onClick={stop} title="try it">demo</a> : <span className="slot-m" />}
-                              {p.link ? <a className="slot-r" href={p.link} target="_blank" rel="noreferrer" onClick={stop} title="source code">code</a> : <span className="slot-r" />}
+                              {study ? <a className="slot-l" href={study} target="_blank" rel="noreferrer" onClick={stop} title="case study"><LuBookOpen /><span>study</span></a> : <span className="slot-l" />}
+                              {demo ? <a className="slot-m" href={demo} target="_blank" rel="noreferrer" onClick={stop} title="try it"><LuPlay /><span>demo</span></a> : <span className="slot-m" />}
+                              {p.link ? <a className="slot-r" href={p.link} target="_blank" rel="noreferrer" onClick={stop} title="source code"><SiGithub /><span>code</span></a> : <span className="slot-r" />}
                             </>);
                           })()}
                         </div>
