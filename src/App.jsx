@@ -528,7 +528,7 @@ export default function App() {
         <div className="container">
           <div className="hero-status">
             <span className="dot" />
-            <span className="status-lead">completed - </span>Backend AI Engineering @ FlyRank AI
+            <span className="status-lead">open to </span>AI/ML internships · 2027 grad
           </div>
           <div className="boot-log" aria-hidden="true">
             <span><b className="ok">[ ok ]</b> modules loaded - cv · ml · data</span>

@@ -162,3 +162,7 @@ body.custom-cursor:has(.cursor-ring.hovering, .cursor-ring.linking) .cursor-dot 
 .about-photo { position: relative; z-index: 1; transform-origin: left center; transition: transform 0.45s var(--ease), box-shadow 0.45s var(--ease); cursor: zoom-in; }
 .about-photo:hover { transform: scale(2.4); z-index: 5; box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 35%, transparent), 0 18px 40px -12px rgba(0,0,0,0.6); }
 @media (prefers-reduced-motion: reduce) { .about-photo { transition: none; } }
+
+/* Project cards: hover only grows the card (the .pj3-glow scale); the details
+   overlay is gone, the full write-up is one click away on the project page. */
+.pj3-overlay { display: none; }
