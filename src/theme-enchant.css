@@ -170,3 +170,8 @@ body.custom-cursor:has(.cursor-ring.hovering, .cursor-ring.linking) .cursor-dot 
 /* a little more air between project cards */
 .projects-grid { gap: 28px; }
 @media (max-width: 680px) { .projects-grid { gap: 12px; } }
+
+/* role line: its own line height (not the name's tall one) so it sits close
+   under the name, and about 15% bigger than before */
+.hero h1 .role-line { font-size: clamp(1.5rem, 3.9vw, 2.75rem); line-height: 1.15; margin-top: 0.15em; }
+@media (max-width: 680px) { .hero h1 .role-line { font-size: 22px; margin-top: 6px; } }
