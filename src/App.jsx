@@ -512,8 +512,8 @@ export default function App() {
             <span className="status-lead">completed - </span>Backend AI Engineering @ FlyRank AI
           </div>
           <div className="boot-log" aria-hidden="true">
-            <span>[ ok ] modules loaded - cv · ml · data</span>
-            <span>[ ok ] models warm · pipeline ready</span>
+            <span><b className="ok">[ ok ]</b> modules loaded - cv · ml · data</span>
+            <span><b className="ok">[ ok ]</b> models warm · pipeline ready</span>
           </div>
           <TypedPrompt text="zeref@portfolio:~$ whoami" />
           <h1>

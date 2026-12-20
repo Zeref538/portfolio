@@ -6,8 +6,8 @@
    in main.jsx to undo the whole look. */
 
 :root, :root[data-theme="dark"] {
-  --signal: #7fd8a4;          /* 11.6:1 on black */
-  --signal-dim: rgba(127, 216, 164, 0.1);
+  --signal: #39ff88;          /* neon green, 15:1 on black */
+  --signal-dim: rgba(57, 255, 136, 0.1);
 }
 :root[data-theme="light"] {
   --signal: #1b7146;          /* 5.7:1 on the stone paper */
@@ -34,8 +34,8 @@
 }
 @keyframes enchant-caret { 0%, 40% { opacity: 1; } 55%, 85% { opacity: 0.15; } }
 
-/* boot checks: "[ ok ]" in amber, like a real init log */
-.boot-log span::first-letter { color: var(--signal); }
+/* boot checks: "[ ok ]" in green, like a real init log */
+.boot-log .ok { color: var(--signal); font-weight: inherit; }
 
 /* status bar: amber means live */
 .sb-mode { background: var(--signal); color: #1c1917; animation: none; }

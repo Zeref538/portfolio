@@ -159,7 +159,7 @@ html { scrollbar-color: var(--accent) var(--bg); scrollbar-width: thin; }
 
 .boot-log span { opacity: 0; animation: boot-in 0.4s var(--ease) forwards; }
 .boot-log span:nth-child(2) { animation-delay: 0.35s; }
-.boot-log span::first-letter { color: var(--accent-2); }
+.boot-log .ok { color: var(--accent-2); }
 
 @keyframes boot-in {
   from { opacity: 0; transform: translateY(4px); }
