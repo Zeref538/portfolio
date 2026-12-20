@@ -36,19 +36,26 @@ export default function Cursor() {
     };
 
     const loop = () => {
-      rx += (mx - rx) * 0.18;
-      ry += (my - ry) * 0.18;
+      rx += (mx - rx) * 0.35;
+      ry += (my - ry) * 0.35;
       // -50% self-translate centers the ring without reading offsetWidth (layout) every frame
       ring.style.transform = `translate(${rx}px, ${ry}px) translate(-50%, -50%)`;
       raf = requestAnimationFrame(loop);
     };
 
+    // hide both when the mouse leaves the window, so no ring is left stranded on screen
+    const onLeave = () => document.body.classList.add("cursor-out");
+    const onEnter = () => document.body.classList.remove("cursor-out");
+    document.documentElement.addEventListener("mouseleave", onLeave);
+    document.documentElement.addEventListener("mouseenter", onEnter);
     window.addEventListener("mousemove", onMove, { passive: true });
     window.addEventListener("mouseover", onOver, { passive: true });
     raf = requestAnimationFrame(loop);
 
     return () => {
       document.body.classList.remove("custom-cursor");
+      document.documentElement.removeEventListener("mouseleave", onLeave);
+      document.documentElement.removeEventListener("mouseenter", onEnter);
       window.removeEventListener("mousemove", onMove);
       window.removeEventListener("mouseover", onOver);
       cancelAnimationFrame(raf);
