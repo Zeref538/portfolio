@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 
-// Custom cursor: dot follows instantly, ring trails with lerp.
+// Custom cursor: dot and ring both sit exactly on the mouse (no trailing ring,
+// which looked stuck behind buttons).
 // Only active on fine pointers (mouse) and when reduced motion is off.
 export default function Cursor() {
   const dotRef = useRef(null);
@@ -15,13 +16,14 @@ export default function Cursor() {
     const dot = dotRef.current;
     const ring = ringRef.current;
     let mx = -100, my = -100;   // mouse position
-    let rx = -100, ry = -100;   // ring (lerped) position
-    let raf;
 
     const onMove = (e) => {
       mx = e.clientX;
       my = e.clientY;
-      dot.style.transform = `translate(${mx - 3.5}px, ${my - 3.5}px)`;
+      dot.style.transform = `translate(${mx - 3}px, ${my - 3}px)`;
+      // `translate`, not `transform`: the browser applies the hover `scale` on top of
+      // `transform`, which multiplied the position and threw the ring across the screen.
+      ring.style.translate = `${mx}px ${my}px`;
     };
 
     const onOver = (e) => {
@@ -35,13 +37,6 @@ export default function Cursor() {
       ring.classList.toggle("texting", !!text);
     };
 
-    const loop = () => {
-      rx += (mx - rx) * 0.35;
-      ry += (my - ry) * 0.35;
-      // -50% self-translate centers the ring without reading offsetWidth (layout) every frame
-      ring.style.transform = `translate(${rx}px, ${ry}px) translate(-50%, -50%)`;
-      raf = requestAnimationFrame(loop);
-    };
 
     // hide both when the mouse leaves the window, so no ring is left stranded on screen
     const onLeave = () => document.body.classList.add("cursor-out");
@@ -50,7 +45,6 @@ export default function Cursor() {
     document.documentElement.addEventListener("mouseenter", onEnter);
     window.addEventListener("mousemove", onMove, { passive: true });
     window.addEventListener("mouseover", onOver, { passive: true });
-    raf = requestAnimationFrame(loop);
 
     return () => {
       document.body.classList.remove("custom-cursor");
@@ -58,7 +52,6 @@ export default function Cursor() {
       document.documentElement.removeEventListener("mouseenter", onEnter);
       window.removeEventListener("mousemove", onMove);
       window.removeEventListener("mouseover", onOver);
-      cancelAnimationFrame(raf);
     };
   }, []);
 

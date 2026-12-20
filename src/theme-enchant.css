@@ -88,12 +88,21 @@ body.cursor-out .cursor-dot, body.cursor-out .cursor-ring { opacity: 0; }
 .type-on-accent { color: var(--accent); }
 .scroll-float.scroll-float-text { display: block; font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 700; text-align: center; line-height: 1.5; }
 
-/* footer: one quiet line, sign-off left, links middle, back to top right */
-footer.ft { margin-top: 40px; }
-footer.ft .ft-links { position: static !important; transform: none !important; }
-.ft-sign { font: 13px var(--font-mono); }
-.ft-links a, .ft-top { font: 500 13px var(--font-mono); color: var(--text-muted); text-decoration: none; transition: color .3s var(--ease); }
-.ft-links a:hover, .ft-top:hover { color: var(--accent); }
-.ft-top { background: none; border: 1px solid var(--border); border-radius: 8px; padding: 8px 14px; cursor: pointer; transition: color .3s var(--ease), border-color .3s var(--ease); }
-.ft-top:hover { border-color: var(--accent); }
-@media (max-width: 640px) { .ft-bottom { flex-direction: column; align-items: flex-start; } }
+/* back to top: floats above the chat button once you scroll past the hero */
+.ft-top { font: 500 13px var(--font-mono); color: var(--text-muted); background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 8px 14px; cursor: pointer; transition: color .3s var(--ease), border-color .3s var(--ease), opacity .4s var(--ease), translate .4s var(--ease); }
+.ft-top:hover { color: var(--accent); border-color: var(--accent); }
+.to-top { position: fixed; right: 32px; bottom: 112px; z-index: 50; opacity: 0; translate: 0 8px; pointer-events: none; }
+.to-top.on { opacity: 1; translate: 0 0; pointer-events: auto; }
+@media (max-width: 640px) { .to-top { right: 16px; bottom: 96px; } }
+
+/* cursor over buttons and links: a clear light outline that shows on any colour,
+   instead of a faint fill that vanished on purple buttons */
+body .cursor-ring.hovering, body .cursor-ring.linking {
+  border: 1.5px solid var(--text);
+  background: transparent;
+  scale: 1.35;
+}
+body.custom-cursor:has(.cursor-ring.hovering, .cursor-ring.linking) .cursor-dot { background: var(--text); }
+/* ring is centred with margins, so scaling on hover grows it in place */
+.cursor-ring { transform: none; translate: -100px -100px; margin: -13px 0 0 -13px; }
+.cursor-ring.texting { margin: -11px 0 0 -1px; }

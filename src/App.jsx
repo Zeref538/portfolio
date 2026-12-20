@@ -62,6 +62,23 @@ function TypedPrompt({ text }) {
   );
 }
 
+// Floating "back to top" button: appears once you have scrolled past the hero.
+function BackToTop() {
+  const [show, setShow] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setShow(window.scrollY > window.innerHeight);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+  const up = () => window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  return (
+    <button type="button" className={`ft-top to-top ${show ? "on" : ""}`} onClick={up} tabIndex={show ? 0 : -1} aria-hidden={!show}>
+      back to top ↑
+    </button>
+  );
+}
+
 function GlowCard({ className = "", children, ...rest }) {
   return (
     <BorderGlow {...GLOW_CARD_PROPS} className={className} {...rest}>
@@ -922,27 +939,7 @@ export default function App() {
         </section>
       </main>
 
-      <footer className="ft">
-        <div className="container ft-bottom">
-          <span className="ft-sign">
-            <span className="ft-prompt">zeref@portfolio:~$</span> exit <span className="ft-dim">· © {new Date().getFullYear()} {profile.name}</span>
-          </span>
-          <nav className="ft-links" aria-label="Footer">
-            {profile.links.map((l) => (
-              <a key={l.label} href={l.url} target="_blank" rel="noreferrer">{l.label}</a>
-            ))}
-            <a href="https://www.kaggle.com/johnandreimartinez" target="_blank" rel="noreferrer">Kaggle</a>
-            <a href={`mailto:${profile.email}`}>Email</a>
-          </nav>
-          <button
-            type="button"
-            className="ft-top"
-            onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })}
-          >
-            back to top ↑
-          </button>
-        </div>
-      </footer>
+      <BackToTop />
     </>
   );
 }
