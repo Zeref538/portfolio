@@ -1,0 +1,10 @@
+/* The SVG is drawn at a 128px font size; this scales it to the parent's font size. */
+.stroke-text { display: inline-block; vertical-align: baseline; max-width: 100%; margin: 0 -0.06em; }
+/* the SVG pads 0.1em each side so the stroke is not clipped; the margin takes it back */
+.stroke-text__svg {
+  display: block;
+  width: calc(var(--stroke-text-width) / 128 * 1em);
+  max-width: 100%;
+  height: auto;
+  overflow: visible;
+}

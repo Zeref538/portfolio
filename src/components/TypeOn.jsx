@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 
 // Types `text` out once, the first time it scrolls into view. Letters from
+// `keepCaret` leaves the blinking caret after typing ends. Letters from
 // `accentFrom` on get the purple accent. Screen readers get the full text at once.
-export default function TypeOn({ text, as: Tag = "span", className = "", accentFrom = -1, speed = 45 }) {
+export default function TypeOn({ text, as: Tag = "span", className = "", accentFrom = -1, speed = 45, keepCaret = false }) {
   const ref = useRef(null);
   const [n, setN] = useState(0);
   const [started, setStarted] = useState(false);
@@ -29,7 +30,7 @@ export default function TypeOn({ text, as: Tag = "span", className = "", accentF
       <span aria-hidden="true">
         {shown.slice(0, cut)}
         {cut < n && <span className="type-on-accent">{shown.slice(cut)}</span>}
-        {n < text.length && started && <span className="caret" />}
+        {started && (keepCaret || n < text.length) && <span className="caret" />}
         {/* invisible rest of the text holds the final width, so nothing shifts while typing */}
         <span style={{ visibility: "hidden" }}>{text.slice(n)}</span>
       </span>

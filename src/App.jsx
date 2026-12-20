@@ -16,6 +16,7 @@ import { projectImages } from "./theme.js";
 import { flushSync } from "react-dom";
 import { profile, experience, projects, skills, certifications, education } from "./data.js";
 import TypeOn from "./components/TypeOn.jsx";
+import StrokeText from "./components/StrokeText.jsx";
 import ProjectModal from "./components/ProjectModal.jsx";
 import ProjectLayouts, { LAYOUTS } from "./components/ProjectLayouts.jsx";
 import ContactForm from "./components/ContactForm.jsx";
@@ -534,8 +535,8 @@ export default function App() {
           </div>
           <TypedPrompt text="zeref@portfolio:~$ whoami" />
           <h1>
-            <span className="name-anim">{profile.name.split(" ").slice(0, -1).join(" ")}</span>{" "}
-            <span className="name-anim name-accent">{profile.name.split(" ").slice(-1)[0]}</span>
+            <StrokeText text={profile.name.split(" ").slice(0, -1).join(" ")} />{" "}
+            <StrokeText text={profile.name.split(" ").slice(-1)[0]} delay={0.4} />
             <span className="name-caret" aria-hidden="true" />
             <br />
             <span className="role-line">
@@ -577,7 +578,7 @@ export default function App() {
       <main>
         <section id="about">
           <Reveal className="container">
-            <div className="section-label"><span className="prompt-sym" aria-hidden="true">❯</span> <TypeOn text="cat about.md" /></div>
+            <div className="section-label"><span className="prompt-sym" aria-hidden="true">❯</span> <TypeOn keepCaret text="cat about.md" /></div>
             <div className="section-out"># identity · education · zeref-bot attached</div>
             <div className="about-grid">
               <div className="about-text">
@@ -633,7 +634,7 @@ export default function App() {
 
         <section id="experience">
           <Reveal className="container">
-            <div className="section-label"><span className="prompt-sym" aria-hidden="true">❯</span> <TypeOn text="git log --career" /></div>
+            <div className="section-label"><span className="prompt-sym" aria-hidden="true">❯</span> <TypeOn keepCaret text="git log --career" /></div>
             <div className="section-out"># {experience.length} commits on branch career/main</div>
             <div className="timeline" ref={timelineRef}>
               {experience.map((exp, idx) => (
@@ -678,7 +679,7 @@ export default function App() {
 
         <section id="projects">
           <Reveal className="container">
-            <div className="section-label"><span className="prompt-sym" aria-hidden="true">❯</span> <TypeOn text="ls projects/" /></div>
+            <div className="section-label"><span className="prompt-sym" aria-hidden="true">❯</span> <TypeOn keepCaret text="ls projects/" /></div>
             <div className="section-out"># {projects.length} repos · {projects.filter((p) => p.demo).length} live deployments</div>
             <div className="cert-filters">
               <button
@@ -838,7 +839,7 @@ export default function App() {
 
         <section id="certifications">
           <Reveal className="container">
-            <div className="section-label"><span className="prompt-sym" aria-hidden="true">❯</span> <TypeOn text="ls certs/" /></div>
+            <div className="section-label"><span className="prompt-sym" aria-hidden="true">❯</span> <TypeOn keepCaret text="ls certs/" /></div>
             <div className="section-out"># {certifications.length} credentials · all verified ✓</div>
             <div className="cert-filters">
               <button
@@ -873,7 +874,7 @@ export default function App() {
 
         <section id="skills">
           <Reveal className="container">
-            <div className="section-label"><span className="prompt-sym" aria-hidden="true">❯</span> <TypeOn text="nvidia-smi --skills" /></div>
+            <div className="section-label"><span className="prompt-sym" aria-hidden="true">❯</span> <TypeOn keepCaret text="nvidia-smi --skills" /></div>
             <div className="section-out"># {skills.reduce((n, g) => n + g.items.length, 0)} packages installed across {skills.length} groups</div>
             {skills.map((g) => (
               <div className="stack-group" key={g.group}>
@@ -895,7 +896,7 @@ export default function App() {
 
         <section id="contact" className="contact">
           <Reveal className="container">
-            <div className="section-label" style={{ justifyContent: "center" }}><span className="prompt-sym" aria-hidden="true">❯</span> <TypeOn text="ssh zeref@contact" /></div>
+            <div className="section-label" style={{ justifyContent: "center" }}><span className="prompt-sym" aria-hidden="true">❯</span> <TypeOn keepCaret text="ssh zeref@contact" /></div>
             <div className="section-out" style={{ textAlign: "center" }}># connection open · awaiting message</div>
             <TypeOn as="h2" className="scroll-float scroll-float-text" text="Let's build something that matters." accentFrom={"Let's build something ".length} speed={40} />
             <p>

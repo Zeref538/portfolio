@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 
-// Fades sections in on scroll via IntersectionObserver, once. Replaying the
-// entrance on every pass made content blink out and pop back while scrolling up.
+// Fades sections in on scroll via IntersectionObserver, and replays when you
+// scroll back up past them and down again.
 export default function Reveal({ children, as: Tag = "div", className = "", ...rest }) {
   const ref = useRef(null);
 
@@ -15,9 +15,11 @@ export default function Reveal({ children, as: Tag = "div", className = "", ...r
     // Any overlap (past the bottom 8%) reveals.
     const io = new IntersectionObserver(
       ([entry]) => {
-        if (!entry.isIntersecting) return;
-        el.classList.add("visible");
-        io.disconnect();
+        if (entry.isIntersecting) el.classList.add("visible");
+        // Reset only once it has dropped back below the screen (scrolling up), so it
+        // plays again on the way down. Sections above the screen stay shown: hiding
+        // those is what made content blink out while scrolling up before.
+        else if (entry.boundingClientRect.top > 0) el.classList.remove("visible");
       },
       { threshold: 0, rootMargin: "0px 0px -8% 0px" }
     );
