@@ -1,0 +1,207 @@
+{
+ "mode": "keyword",
+ "k": 6,
+ "chunks": 274,
+ "questions": [
+  {
+   "q": "what is FORGE?",
+   "want": "FORGE",
+   "rank": 1
+  },
+  {
+   "q": "which project tells real photos from AI-generated ones?",
+   "want": "FORGE",
+   "rank": 2
+  },
+  {
+   "q": "how did the image detector do on a generator it never saw?",
+   "want": "FORGE",
+   "rank": 1
+  },
+  {
+   "q": "what is CORD?",
+   "want": "TAB",
+   "rank": 1
+  },
+  {
+   "q": "which project reads receipts and checks the math?",
+   "want": "TAB",
+   "rank": 1
+  },
+  {
+   "q": "what's the silent error rate on the receipt tool?",
+   "want": "TAB",
+   "rank": 1
+  },
+  {
+   "q": "tell me about YODA",
+   "want": "YODA",
+   "rank": 4
+  },
+  {
+   "q": "did he build something that cleans messy spreadsheets offline?",
+   "want": "YODA",
+   "rank": 1
+  },
+  {
+   "q": "what is Alfred?",
+   "want": "Alfred",
+   "rank": 1
+  },
+  {
+   "q": "does he have a voice assistant that controls the computer?",
+   "want": "Alfred",
+   "rank": 4
+  },
+  {
+   "q": "how does Alfred stop a bad command?",
+   "want": "Alfred",
+   "rank": 1
+  },
+  {
+   "q": "what is DEFER?",
+   "want": "DEFER",
+   "rank": 1
+  },
+  {
+   "q": "did he test whether small models read the document or answer from memory?",
+   "want": "DEFER",
+   "rank": 1
+  },
+  {
+   "q": "what is LiitLLM?",
+   "want": "LiitLLM",
+   "rank": 1
+  },
+  {
+   "q": "has he trained a language model for Taglish?",
+   "want": "LiitLLM",
+   "rank": 2
+  },
+  {
+   "q": "what is Munti?",
+   "want": "Munti",
+   "rank": 1
+  },
+  {
+   "q": "tiny transformer trained on children's stories",
+   "want": "Munti",
+   "rank": 1
+  },
+  {
+   "q": "what is callback-ai?",
+   "want": "callback-ai",
+   "rank": 1
+  },
+  {
+   "q": "which project runs mock job interviews?",
+   "want": "callback-ai",
+   "rank": 2
+  },
+  {
+   "q": "what was the Spearman correlation with human grades?",
+   "want": "callback-ai",
+   "rank": 1
+  },
+  {
+   "q": "what is APAW?",
+   "want": "APAW",
+   "rank": 1
+  },
+  {
+   "q": "does he forecast dam water levels?",
+   "want": "APAW",
+   "rank": 1
+  },
+  {
+   "q": "what online learning library did the reservoir forecaster use?",
+   "want": "APAW",
+   "rank": 1
+  },
+  {
+   "q": "what is Aegix?",
+   "want": "Aegix",
+   "rank": 1
+  },
+  {
+   "q": "which project checks employment contracts against labor law?",
+   "want": "Aegix",
+   "rank": 1
+  },
+  {
+   "q": "refusal calibration results",
+   "want": "Refusal",
+   "rank": 1
+  },
+  {
+   "q": "did he teach a model to say I don't know?",
+   "want": "Refusal",
+   "rank": 1
+  },
+  {
+   "q": "what is Hangin?",
+   "want": "Hangin",
+   "rank": 1
+  },
+  {
+   "q": "air quality forecasting in the Philippines",
+   "want": "Hangin",
+   "rank": 1
+  },
+  {
+   "q": "what is Fix First?",
+   "want": "Fix",
+   "rank": 1
+  },
+  {
+   "q": "what did he build at the FlyRank internship capstone?",
+   "want": "Fix",
+   "rank": 3
+  },
+  {
+   "q": "what is CafeSync?",
+   "want": "CafeSync",
+   "rank": 1
+  },
+  {
+   "q": "coffee shop point of sale system",
+   "want": "CafeSync",
+   "rank": 1
+  },
+  {
+   "q": "what is ACRA?",
+   "want": "ACRA",
+   "rank": 1
+  },
+  {
+   "q": "color blindness thesis",
+   "want": "ACRA",
+   "rank": 1
+  },
+  {
+   "q": "Solmara resort booking site",
+   "want": "Solmara",
+   "rank": 1
+  },
+  {
+   "q": "what certifications does he have?",
+   "want": "certifications",
+   "rank": 5
+  },
+  {
+   "q": "what's his education?",
+   "want": "education",
+   "rank": 1
+  },
+  {
+   "q": "what are his top skills?",
+   "want": "skills",
+   "rank": 5
+  },
+  {
+   "q": "is he open to work and how do I contact him?",
+   "want": "faq",
+   "rank": 2
+  }
+ ]
+}
