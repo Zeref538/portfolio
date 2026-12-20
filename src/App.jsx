@@ -759,22 +759,19 @@ export default function App() {
                         <div className="tags pj3-tags">
                           {p.tags.slice(0, 5).map((t) => <span className="tag" key={t}>{t}</span>)}
                         </div>
-                        <div className="pj3-links pj3-icons">
-                          {p.live && (
-                            <a href={p.live} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()} aria-label="try it" title="try it">
-                              <LinkIcon label="try it" />
-                            </a>
-                          )}
-                          {p.demo && (
-                            <a href={p.demo} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()} aria-label={p.demoLabel || "try it"} title={p.demoLabel || "try it"}>
-                              <LinkIcon label={p.demoLabel || "try it"} />
-                            </a>
-                          )}
-                          {p.link && (
-                            <a href={p.link} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()} aria-label="source" title="source">
-                              <SiGithub />
-                            </a>
-                          )}
+                        <div className="pj3-links pj3-words">
+                          {(() => {
+                            // fixed slots: study left, demo middle, code right
+                            const isStudy = p.demo && /case study|paper/i.test(p.demoLabel || "");
+                            const study = isStudy ? p.demo : null;
+                            const demo = p.live || (!isStudy && p.demo) || null;
+                            const stop = (e) => e.stopPropagation();
+                            return (<>
+                              {study ? <a className="slot-l" href={study} target="_blank" rel="noreferrer" onClick={stop} title="case study">study</a> : <span className="slot-l" />}
+                              {demo ? <a className="slot-m" href={demo} target="_blank" rel="noreferrer" onClick={stop} title="try it">demo</a> : <span className="slot-m" />}
+                              {p.link ? <a className="slot-r" href={p.link} target="_blank" rel="noreferrer" onClick={stop} title="source code">code</a> : <span className="slot-r" />}
+                            </>);
+                          })()}
                         </div>
                       </div>
 

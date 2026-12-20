@@ -176,8 +176,10 @@ body.custom-cursor:has(.cursor-ring.hovering, .cursor-ring.linking) .cursor-dot 
 .hero h1 .role-line { font-size: clamp(1.5rem, 3.9vw, 2.75rem); line-height: 1.15; margin-top: 0.15em; }
 @media (max-width: 680px) { .hero h1 .role-line { font-size: 22px; margin-top: 6px; } }
 
-/* project card links: icons only, spread left / middle / right */
-.pj3-links.pj3-icons { display: flex; justify-content: space-between; align-items: center; gap: 0; padding: 0 4px; }
-.pj3-links.pj3-icons a { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; transition: background 0.2s var(--ease), color 0.2s var(--ease), transform 0.2s var(--ease); }
-.pj3-links.pj3-icons a:hover, .pj3-links.pj3-icons a:focus-visible { background: var(--accent-dim); color: var(--text); text-decoration: none; transform: translateY(-1px); }
-.pj3-links.pj3-icons svg { width: 20px; height: 20px; }
+/* project card links: one word each in fixed slots, study | demo | code */
+.pj3-links.pj3-words { display: grid; grid-template-columns: 1fr 1fr 1fr; align-items: center; gap: 0; }
+.pj3-words .slot-l { justify-self: start; }
+.pj3-words .slot-m { justify-self: center; }
+.pj3-words .slot-r { justify-self: end; }
+.pj3-words a { padding: 10px 14px; border-radius: 10px; font-family: var(--font-mono); font-size: 14px; letter-spacing: 0.02em; transition: background 0.2s var(--ease), color 0.2s var(--ease); }
+.pj3-words a:hover, .pj3-words a:focus-visible { background: var(--accent-dim); color: var(--text); text-decoration: none; }
