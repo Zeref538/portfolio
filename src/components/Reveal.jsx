@@ -1,8 +1,7 @@
 import { useEffect, useRef } from "react";
 
-// Fades sections in on scroll via IntersectionObserver.
-// Re-triggers: the class toggles off when the section leaves the viewport,
-// so entrances replay when scrolling back (in either direction).
+// Fades sections in on scroll via IntersectionObserver, once. Replaying the
+// entrance on every pass made content blink out and pop back while scrolling up.
 export default function Reveal({ children, as: Tag = "div", className = "", ...rest }) {
   const ref = useRef(null);
 
@@ -13,12 +12,14 @@ export default function Reveal({ children, as: Tag = "div", className = "", ...r
     // stays invisible forever. Projects on a phone is ~10x the screen height:
     // it was permanently stuck at opacity 0 while still taking up its full
     // height, which reads as "the page won't scroll".
-    // Any overlap reveals; only leaving the viewport entirely resets it.
+    // Any overlap (past the bottom 8%) reveals.
     const io = new IntersectionObserver(
       ([entry]) => {
-        el.classList.toggle("visible", entry.isIntersecting);
+        if (!entry.isIntersecting) return;
+        el.classList.add("visible");
+        io.disconnect();
       },
-      { threshold: 0 }
+      { threshold: 0, rootMargin: "0px 0px -8% 0px" }
     );
     io.observe(el);
     return () => io.disconnect();

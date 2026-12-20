@@ -49,9 +49,8 @@
 /* the switch: turn off the browser's default cross-fade so only our circle shows */
 ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 
-/* ---- square boxes everywhere (the rail's dots too) ---- */
-*, *::before, *::after { border-radius: 0 !important; }
-.chat-dot, .dot, .exp-track-dot, .bokeh i, .thought-line__pulse, .thought-line__dot { border-radius: 50% !important; }
+/* ---- corners: one scale. 8px small controls, 12px cards and buttons, 16px big panels ---- */
+.chat-dot, .dot, .exp-track-dot, .thought-line__pulse, .thought-line__dot { border-radius: 50%; }
 /* the loading screen's curved lift (index.html) is exempt from the square corners above */
 #loader::before { border-radius: 0 0 50% 50% / 0 0 6vh 6vh !important; }
 

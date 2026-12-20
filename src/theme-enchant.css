@@ -1,17 +1,21 @@
 /* TEST (branch try/enchant): a second colour next to the purple.
-   Amber is the old phosphor-terminal colour. It marks things that are
-   "live" or measured: boot checks, the caret, the clock, open-to-work, metrics.
+   Soft terminal green, the colour Linux prints for [ OK ] at boot. It marks
+   things that are live or measured: boot checks, the caret, the clock,
+   open-to-work, metrics.
    Purple stays for links, the role and the brand. Delete this file's import
    in main.jsx to undo the whole look. */
 
 :root, :root[data-theme="dark"] {
-  --signal: #f5b544;          /* 11:1 on black */
-  --signal-dim: rgba(245, 181, 68, 0.12);
+  --signal: #7fd8a4;          /* 11.6:1 on black */
+  --signal-dim: rgba(127, 216, 164, 0.1);
 }
 :root[data-theme="light"] {
-  --signal: #8a5300;          /* 5.6:1 on the stone paper */
-  --signal-dim: rgba(138, 83, 0, 0.1);
+  --signal: #1b7146;          /* 5.7:1 on the stone paper */
+  --signal-dim: rgba(27, 113, 70, 0.08);
 }
+
+/* one motion curve for the whole site: quick start, long soft landing */
+:root { --ease: cubic-bezier(0.16, 1, 0.3, 1); }
 
 /* the drifting purple glow blobs and heading glows read as generic AI styling */
 .bokeh { display: none; }
@@ -22,12 +26,13 @@
   display: inline-block;
   width: 0.42em;
   height: 0.78em;
+  border-radius: 3px;
   margin-left: 0.08em;
   vertical-align: -0.04em;
   background: var(--signal);
-  animation: enchant-caret 1.1s steps(1) infinite;
+  animation: enchant-caret 1.1s ease-in-out infinite;
 }
-@keyframes enchant-caret { 50% { opacity: 0; } }
+@keyframes enchant-caret { 0%, 40% { opacity: 1; } 55%, 85% { opacity: 0.15; } }
 
 /* boot checks: "[ ok ]" in amber, like a real init log */
 .boot-log span::first-letter { color: var(--signal); }

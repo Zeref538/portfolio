@@ -41,7 +41,7 @@
   border: none;
   padding: 0;
   cursor: pointer;
-  transition: transform 0.15s ease, filter 0.15s ease;
+  transition: transform 0.15s var(--ease), filter 0.15s var(--ease);
 }
 .chat-traffic-dot:hover { transform: scale(1.25); filter: brightness(1.35); }
 .chat-dot-red { background: rgba(255, 95, 87, 0.9); }
@@ -128,12 +128,12 @@
   font-family: inherit;
   font-size: 0.7rem;
   padding: 5px 11px;
-  border-radius: 999px;
+  border-radius: 8px;
   border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
   background: transparent;
   color: var(--accent);
   cursor: pointer;
-  transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease;
+  transition: background 0.15s var(--ease), color 0.15s var(--ease), transform 0.15s var(--ease);
 }
 .chat-suggestions button:hover {
   background: var(--accent);
@@ -176,7 +176,7 @@
   font-size: 0.8rem;
   padding: 4px 10px;
   cursor: pointer;
-  transition: background 0.15s ease, color 0.15s ease;
+  transition: background 0.15s var(--ease), color 0.15s var(--ease);
 }
 .chat-input button:not(:disabled):hover { background: var(--accent); color: #fff; }
 .chat-input button:disabled { opacity: 0.35; cursor: default; }
@@ -198,7 +198,7 @@
   font-weight: 600;
   cursor: pointer;
   box-shadow: 0 4px 24px rgba(0, 0, 0, 0.45), 0 0 18px color-mix(in srgb, var(--accent) 18%, transparent);
-  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.2s var(--ease), background 0.2s var(--ease), color 0.2s var(--ease), box-shadow 0.2s var(--ease);
 }
 .chat-fab:hover {
   transform: scale(1.1);
@@ -220,7 +220,7 @@
   border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
   border-radius: 12px;
   box-shadow: 0 12px 48px rgba(0, 0, 0, 0.55), 0 0 24px color-mix(in srgb, var(--accent) 12%, transparent);
-  animation: chat-pop 0.22s ease;
+  animation: chat-pop 0.22s var(--ease);
   overflow: hidden;
 }
 .chat-dial-panel .chat-terminal { flex: 1; min-height: 0; }
@@ -231,7 +231,7 @@
 
 /* minimize: collapse the panel itself to just the header bar's height */
 .chat-dial-panel {
-  transition: height 0.25s ease;
+  transition: height 0.25s var(--ease);
 }
 .chat-dial-panel:has(.chat-min) {
   height: auto;
@@ -266,7 +266,7 @@
   border-radius: 12px;
   padding: 14px 18px;
   cursor: pointer;
-  transition: border-color 0.2s ease, color 0.2s ease;
+  transition: border-color 0.2s var(--ease), color 0.2s var(--ease);
 }
 .chat-reopen:hover { border-color: var(--accent); color: var(--text); }
 .chat-reopen-dot {
@@ -294,7 +294,7 @@
   justify-content: center;
   padding: 24px;
   background: rgba(5, 7, 10, 0.92);
-  animation: chat-fullscreen-fade-in 0.2s ease;
+  animation: chat-fullscreen-fade-in 0.2s var(--ease);
 }
 .chat-terminal.chat-full {
   width: min(760px, 92vw);

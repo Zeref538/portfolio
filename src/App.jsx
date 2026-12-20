@@ -17,6 +17,7 @@ import { projectImages } from "./theme.js";
 import { flushSync } from "react-dom";
 import { profile, experience, projects, skills, certifications, education } from "./data.js";
 import ProjectModal from "./components/ProjectModal.jsx";
+import ProjectLayouts, { LAYOUTS } from "./components/ProjectLayouts.jsx";
 import ContactForm from "./components/ContactForm.jsx";
 import GradualBlur from "./components/GradualBlur.jsx";
 import StatusBar from "./components/StatusBar.jsx";
@@ -379,6 +380,7 @@ export default function App() {
       : projects.filter((p) => p.groups?.includes(projFilter));
   // collapse only applies to the unfiltered "All" view; a category filter shows all its matches
   const collapsing = projFilter === "All" && !showAllProjects && filteredProjects.length > PROJ_PREVIEW;
+  const layoutN = typeof window !== "undefined" ? Number(new URLSearchParams(window.location.search).get("layout")) || 0 : 0;
   const visibleProjects = collapsing ? filteredProjects.slice(0, PROJ_PREVIEW) : filteredProjects;
 
   const [certFilter, setCertFilter] = useState("All");
@@ -683,6 +685,17 @@ export default function App() {
                 </button>
               ))}
             </div>
+            {layoutN > 0 && (
+              <div className="pl-switch" role="navigation" aria-label="Layout preview">
+                <a href="?layout=0#projects">current</a>
+                {LAYOUTS.map((name, i) => (
+                  <a key={name} href={`?layout=${i + 1}#projects`} className={layoutN === i + 1 ? "on" : ""}>{i + 1} {name}</a>
+                ))}
+              </div>
+            )}
+            {layoutN > 0 ? (
+              <ProjectLayouts key={layoutN + projFilter} layout={layoutN} projects={visibleProjects} onOpen={setOpenProject} />
+            ) : (
             <div className="projects-grid">
               {visibleProjects.map((p, i) => (
                 <Reveal key={p.title} className="pj-item" style={{ "--i": i }}>
@@ -791,6 +804,7 @@ export default function App() {
                 </Reveal>
               ))}
             </div>
+            )}
             {projFilter === "All" && filteredProjects.length > PROJ_PREVIEW && (
               <button
                 type="button"
