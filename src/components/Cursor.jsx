@@ -26,7 +26,7 @@ export default function Cursor() {
 
     const onOver = (e) => {
       const link = e.target.closest("a");
-      const interactive = !link && e.target.closest("button, .card");
+      const interactive = !link && e.target.closest("button, .card, [role=\"button\"], label, select, summary");
       const text =
         !link && !interactive &&
         e.target.closest("p, h1, h2, h3, h4, li, blockquote, code, pre, td, label, input, textarea");

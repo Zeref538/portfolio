@@ -12,10 +12,10 @@ import RotatingText from "./components/RotatingText.jsx";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 // GSAP (~29KB) only animates the contact heading at the bottom of the page, so it
 // loads after the first paint instead of in front of it.
-const ScrollFloat = lazy(() => import("./components/ScrollFloat.jsx"));
 import { projectImages } from "./theme.js";
 import { flushSync } from "react-dom";
 import { profile, experience, projects, skills, certifications, education } from "./data.js";
+import TypeOn from "./components/TypeOn.jsx";
 import ProjectModal from "./components/ProjectModal.jsx";
 import ProjectLayouts, { LAYOUTS } from "./components/ProjectLayouts.jsx";
 import ContactForm from "./components/ContactForm.jsx";
@@ -560,7 +560,7 @@ export default function App() {
       <main>
         <section id="about">
           <Reveal className="container">
-            <div className="section-label"><span className="prompt-sym" aria-hidden="true">❯</span> cat about.md</div>
+            <div className="section-label"><span className="prompt-sym" aria-hidden="true">❯</span> <TypeOn text="cat about.md" /></div>
             <div className="section-out"># identity · education · zeref-bot attached</div>
             <div className="about-grid">
               <div className="about-text">
@@ -616,7 +616,7 @@ export default function App() {
 
         <section id="experience">
           <Reveal className="container">
-            <div className="section-label"><span className="prompt-sym" aria-hidden="true">❯</span> git log --career</div>
+            <div className="section-label"><span className="prompt-sym" aria-hidden="true">❯</span> <TypeOn text="git log --career" /></div>
             <div className="section-out"># {experience.length} commits on branch career/main</div>
             <div className="timeline" ref={timelineRef}>
               {experience.map((exp, idx) => (
@@ -661,7 +661,7 @@ export default function App() {
 
         <section id="projects">
           <Reveal className="container">
-            <div className="section-label"><span className="prompt-sym" aria-hidden="true">❯</span> ls projects/</div>
+            <div className="section-label"><span className="prompt-sym" aria-hidden="true">❯</span> <TypeOn text="ls projects/" /></div>
             <div className="section-out"># {projects.length} repos · {projects.filter((p) => p.demo).length} live deployments</div>
             <div className="cert-filters">
               <button
@@ -821,7 +821,7 @@ export default function App() {
 
         <section id="certifications">
           <Reveal className="container">
-            <div className="section-label"><span className="prompt-sym" aria-hidden="true">❯</span> ls certs/</div>
+            <div className="section-label"><span className="prompt-sym" aria-hidden="true">❯</span> <TypeOn text="ls certs/" /></div>
             <div className="section-out"># {certifications.length} credentials · all verified ✓</div>
             <div className="cert-filters">
               <button
@@ -856,7 +856,7 @@ export default function App() {
 
         <section id="skills">
           <Reveal className="container">
-            <div className="section-label"><span className="prompt-sym" aria-hidden="true">❯</span> nvidia-smi --skills</div>
+            <div className="section-label"><span className="prompt-sym" aria-hidden="true">❯</span> <TypeOn text="nvidia-smi --skills" /></div>
             <div className="section-out"># {skills.reduce((n, g) => n + g.items.length, 0)} packages installed across {skills.length} groups</div>
             {skills.map((g) => (
               <div className="stack-group" key={g.group}>
@@ -878,21 +878,9 @@ export default function App() {
 
         <section id="contact" className="contact">
           <Reveal className="container">
-            <div className="section-label" style={{ justifyContent: "center" }}><span className="prompt-sym" aria-hidden="true">❯</span> ssh zeref@contact</div>
+            <div className="section-label" style={{ justifyContent: "center" }}><span className="prompt-sym" aria-hidden="true">❯</span> <TypeOn text="ssh zeref@contact" /></div>
             <div className="section-out" style={{ textAlign: "center" }}># connection open · awaiting message</div>
-            {/* until the animation code arrives, the same words as a plain heading, so nothing jumps */}
-            <Suspense fallback={<h2 className="scroll-float"><span className="scroll-float-text">Let's build something that matters.</span></h2>}>
-            <ScrollFloat
-              animationDuration={1}
-              ease="back.inOut(2)"
-              scrollStart="top bottom-=10%"
-              scrollEnd="center center+=20%"
-              stagger={0.03}
-              accentFrom={"Let's build something ".length}
-            >
-              Let's build something that matters.
-            </ScrollFloat>
-            </Suspense>
+            <TypeOn as="h2" className="scroll-float scroll-float-text" text="Let's build something that matters." accentFrom={"Let's build something ".length} speed={40} />
             <p>
               Open to <span className="contact-accent">AI / ML engineering</span> and <span className="contact-accent">data analytics</span> roles - internships or
               entry-level. I ship end-to-end and learn fast. Based in {profile.location}.

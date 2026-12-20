@@ -60,17 +60,8 @@
   --border: #2c3136;
 }
 
-/* neon green in every section: prompt marks, output lines, live filters, done dots */
-.prompt-sym, .section-out, .pj-shot-metric, .pl-metric, .pl-signal, .pl4-metric { color: var(--signal); }
-.cert-filter.active { border-color: var(--signal); color: var(--text); }
-.cert-filter.active .cert-count { background: var(--signal); border-color: var(--signal); color: #0f1113; }
-.exp-track-dot.done { background: var(--signal); }
-.exp-track-dot.wip { border-color: var(--signal); }
-.timeline-marker { border-color: var(--signal); }
-.badge-verify { color: var(--signal); border-color: color-mix(in srgb, var(--signal) 55%, transparent); }
-.badge-verify:hover { background: var(--signal); border-color: var(--signal); color: #0f1113; }
-:root[data-theme="light"] .cert-filter.active .cert-count,
-:root[data-theme="light"] .badge-verify:hover { color: #fff; }
+/* green only supports purple: measured results and live/ok signals stay green, everything else purple */
+.pl-metric, .pl-signal, .pl4-metric { color: var(--signal); }
 
 /* typing carets: thin green bar that blinks on and off */
 .typed-prompt .caret, .name-caret {
@@ -82,9 +73,17 @@
 }
 .name-caret { width: 0.06em; min-width: 3px; height: 0.78em; margin-left: 0.1em; }
 
-/* cursor: smaller green ring that keeps up with the mouse */
-.cursor-dot { width: 6px; height: 6px; background: var(--signal); }
-.cursor-ring { width: 26px; height: 26px; border-color: color-mix(in srgb, var(--signal) 55%, transparent); }
-.cursor-ring.hovering, .cursor-ring.linking { width: 26px; height: 26px; border-color: var(--signal); background: var(--signal-dim); }
+/* cursor: smaller purple ring that keeps up with the mouse; green only as the text caret */
+.cursor-dot { width: 6px; height: 6px; }
+.cursor-ring { width: 26px; height: 26px; }
+.cursor-ring.hovering, .cursor-ring.linking { width: 26px; height: 26px; }
 .cursor-ring.texting { width: 2px; height: 22px; }
 body.cursor-out .cursor-dot, body.cursor-out .cursor-ring { opacity: 0; }
+/* the native cursor stays hidden on everything clickable, not just <a> and <button>,
+   so clickable cards no longer show two cursors at once */
+@media (pointer: fine) { body.custom-cursor [role="button"], body.custom-cursor label, body.custom-cursor summary, body.custom-cursor select { cursor: none !important; } }
+
+/* section headings and the contact line type themselves in when scrolled to */
+.type-on .caret { display: inline-block; width: 2px; height: 0.9em; margin-left: 3px; vertical-align: -0.08em; border-radius: 1px; background: var(--signal); animation: caret-blink 1s steps(1) infinite; }
+.type-on-accent { color: var(--accent); }
+.scroll-float.scroll-float-text { display: block; font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 700; text-align: center; line-height: 1.5; }
