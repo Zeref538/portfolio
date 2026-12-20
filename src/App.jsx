@@ -922,6 +922,27 @@ export default function App() {
         </section>
       </main>
 
+      <footer className="ft">
+        <div className="container ft-bottom">
+          <span className="ft-sign">
+            <span className="ft-prompt">zeref@portfolio:~$</span> exit <span className="ft-dim">· © {new Date().getFullYear()} {profile.name}</span>
+          </span>
+          <nav className="ft-links" aria-label="Footer">
+            {profile.links.map((l) => (
+              <a key={l.label} href={l.url} target="_blank" rel="noreferrer">{l.label}</a>
+            ))}
+            <a href="https://www.kaggle.com/johnandreimartinez" target="_blank" rel="noreferrer">Kaggle</a>
+            <a href={`mailto:${profile.email}`}>Email</a>
+          </nav>
+          <button
+            type="button"
+            className="ft-top"
+            onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })}
+          >
+            back to top ↑
+          </button>
+        </div>
+      </footer>
     </>
   );
 }
