@@ -680,7 +680,7 @@ export default function App() {
 
         <section id="projects">
           <Reveal className="container">
-            <div className="section-label"><span className="prompt-sym" aria-hidden="true">❯</span> <TypeOn keepCaret text="ls projects/" /></div>
+            <div className="section-label"><span className="prompt-sym" aria-hidden="true">❯</span> <TypeOn keepCaret text="ls projects" /></div>
             <div className="section-out"># {projects.length} repos · {projects.filter((p) => p.demo).length} live deployments</div>
             <div className="cert-filters">
               <button

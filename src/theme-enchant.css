@@ -29,7 +29,7 @@
   border-radius: 3px;
   margin-left: 0.08em;
   vertical-align: -0.04em;
-  background: var(--signal);
+  background: var(--text);
   animation: caret-blink 1s steps(1) infinite;
 }
 
@@ -68,7 +68,7 @@
   width: 2px;
   height: 0.9em;
   border-radius: 1px;
-  background: var(--signal);
+  background: var(--text);
   animation: caret-blink 1s steps(1) infinite;
 }
 .name-caret { width: 0.06em; min-width: 3px; height: 0.78em; margin-left: 0.1em; }
@@ -84,7 +84,7 @@ body.cursor-out .cursor-dot, body.cursor-out .cursor-ring { opacity: 0; }
 @media (pointer: fine) { body.custom-cursor [role="button"], body.custom-cursor label, body.custom-cursor summary, body.custom-cursor select { cursor: none !important; } }
 
 /* section headings and the contact line type themselves in when scrolled to */
-.type-on .caret { display: inline-block; width: 2px; height: 0.9em; margin-left: 3px; vertical-align: -0.08em; border-radius: 1px; background: var(--signal); animation: caret-blink 1s steps(1) infinite; }
+.type-on .caret { display: inline-block; width: 2px; height: 0.9em; margin-left: 3px; vertical-align: -0.08em; border-radius: 1px; background: var(--text); animation: caret-blink 1s steps(1) infinite; }
 .type-on-accent { color: var(--accent); }
 .scroll-float.scroll-float-text { display: block; font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 700; text-align: center; line-height: 1.5; }
 
@@ -122,3 +122,15 @@ body.custom-cursor:has(.cursor-ring.hovering, .cursor-ring.linking) .cursor-dot 
 @media (prefers-reduced-motion: reduce) {
   .word-rise span { opacity: 1; filter: none; transform: none; transition: none; }
 }
+
+/* category buttons: press in on click, then the newly picked one pops and a ring pulses out */
+.cert-filter { position: relative; transition: scale 0.15s var(--ease), background 0.25s var(--ease), color 0.25s var(--ease), border-color 0.25s var(--ease); }
+.cert-filter:active { scale: 0.94; }
+.cert-filter.active { animation: filter-pop 0.45s var(--ease); }
+.cert-filter.active::after {
+  content: ""; position: absolute; inset: -1px; border-radius: inherit; pointer-events: none;
+  border: 1.5px solid var(--accent); animation: filter-ring 0.6s var(--ease) forwards;
+}
+@keyframes filter-pop { 0% { scale: 0.94; } 55% { scale: 1.06; } 100% { scale: 1; } }
+@keyframes filter-ring { from { opacity: 0.8; transform: scale(1); } to { opacity: 0; transform: scale(1.25, 1.6); } }
+@media (prefers-reduced-motion: reduce) { .cert-filter.active, .cert-filter.active::after { animation: none; } .cert-filter.active::after { display: none; } }
