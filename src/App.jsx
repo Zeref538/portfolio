@@ -665,6 +665,7 @@ export default function App() {
                       }}
                       style={{ cursor: "pointer" }}
                     >
+                      {p.badge && <span className="pj-badge">{p.badge}</span>}
                       {/* cover: screenshot / gif of the live app */}
                       <div className="pj3-cover">
                         <div className="pj3-ph">
@@ -680,7 +681,7 @@ export default function App() {
 
                       {/* always-visible details under the cover */}
                       <div className="pj3-info">
-                        <h3>{p.title}{p.badge && <span className="pj-badge">{p.badge}</span>}</h3>
+                        <h3>{p.title}</h3>
                         <span className="pj3-meta">{p.category}</span>
                         <p className="pj3-desc">{p.description}</p>
                         <div className="tags pj3-tags">
@@ -704,7 +705,7 @@ export default function App() {
 
                       {/* hover: full details */}
                       <div className="pj3-overlay">
-                        <h3>{p.title}{p.badge && <span className="pj-badge">{p.badge}</span>}</h3>
+                        <h3>{p.title}</h3>
                         <span className="pj3-meta">{p.category} · {p.date}</span>
                         {p.metric && <div className="pj3-stat">▸ {p.metric}</div>}
                         <p className="pj3-desc">{p.description}</p>
