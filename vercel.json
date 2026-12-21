@@ -44,6 +44,11 @@
   ],
   "redirects": [
     {
+      "source": "/case-study",
+      "destination": "/case-study/",
+      "permanent": true
+    },
+    {
       "source": "/projects/which-page-do-you-fix-first",
       "destination": "/projects/fix-first",
       "permanent": true

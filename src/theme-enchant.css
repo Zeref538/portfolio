@@ -215,3 +215,11 @@ body.custom-cursor:has(.cursor-ring.hovering, .cursor-ring.linking) .cursor-dot 
   .nav-sections a { flex: none; padding: 5px 3px; border-radius: 6px; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: -0.02em; color: var(--text-muted); text-decoration: none; transition: color 0.25s var(--ease), background 0.25s var(--ease); }
   .nav-sections a.current { color: var(--accent); background: var(--accent-dim); }
 }
+
+/* About photo: a small grow on hover, in place */
+.about-photo { transition: transform 0.45s var(--ease); }
+.about-photo:hover { transform: scale(1.1); }
+/* zeref-bot panel: a slight lift on hover */
+.about-chat > * { transition: transform 0.45s var(--ease); }
+.about-chat > *:hover { transform: translate3d(0, 0, 0.01px) scale(1.02); }
+@media (prefers-reduced-motion: reduce) { .about-photo:hover, .about-chat > *:hover { transform: none; } }

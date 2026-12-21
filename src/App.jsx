@@ -31,9 +31,9 @@ import { LuPlay, LuBookOpen } from "react-icons/lu";
 import { SiGithub } from "react-icons/si";
 
 const NAV = [
+  ["Projects", "#projects"],
   ["About", "#about"],
   ["Experience", "#experience"],
-  ["Projects", "#projects"],
   ["Certifications", "#certifications"],
   ["Skills", "#skills"],
   ["Contact", "#contact"],
@@ -592,107 +592,6 @@ export default function App() {
       </header>
 
       <main>
-        <section id="about">
-          <Reveal className="container">
-            <div className="section-label"><span className="prompt-sym" aria-hidden="true">❯</span> <TypeOn keepCaret text="cat about.md" /></div>
-            <div className="section-out"># identity · education · zeref-bot attached</div>
-            <div className="about-grid">
-              <div className="about-text">
-                {/* One card: the photo and name used to float above it, which
-                    read as two unrelated blocks next to a single chat panel.
-                    Education was also its own section further down, and the bio
-                    prose repeated what the card already showed - so all of it
-                    collapsed into this. */}
-                {education.map((ed) => (
-                  <GlowCard key={ed.school} className="edu-glow">
-                    <div className="card-body edu-card">
-                      <div className="about-id">
-                        <img
-                          className="about-photo"
-                          src={profile.photo}
-                          alt={profile.name}
-                          width="320"
-                          height="320"
-                          loading="lazy"
-                        />
-                        <div>
-                          <div className="about-id-name">{profile.name}</div>
-                          <div className="about-id-role">{profile.role} · {profile.location}</div>
-                        </div>
-                      </div>
-                      <div className="edu-main">
-                        <div className="timeline-period">{ed.period}</div>
-                        <h3 className="edu-school-big">{ed.school}</h3>
-                        <div className="edu-degree">{ed.degree}</div>
-                      </div>
-                      {ed.highlights.length > 0 && (
-                        <div className="edu-side">
-                          <div className="edu-side-label"># honors &amp; awards</div>
-                          <div className="edu-highlights">
-                            {ed.highlights.map((h) => (
-                              <div className="hon" key={h}>- {h}</div>
-                            ))}
-                          </div>
-                        </div>
-                      )}
-                    </div>
-                  </GlowCard>
-                ))}
-              </div>
-              <div className="about-chat">
-                <GlowCard>
-                  <ChatWidget />
-                </GlowCard>
-              </div>
-            </div>
-          </Reveal>
-        </section>
-
-        <section id="experience">
-          <Reveal className="container">
-            <div className="section-label"><span className="prompt-sym" aria-hidden="true">❯</span> <TypeOn keepCaret text="git log --career" /></div>
-            <div className="section-out"># {experience.length} commits on branch career/main</div>
-            <div className="timeline" ref={timelineRef}>
-              {experience.map((exp, idx) => (
-                <div
-                  className={`timeline-item ${idx % 2 === 0 ? "left" : "right"}`}
-                  key={exp.role + exp.company}
-                >
-                  <div className="timeline-marker" />
-                  <BorderGlow
-                    edgeSensitivity={20}
-                    glowColor="258 90 76"
-                    backgroundColor="var(--surface)"
-                    borderRadius={16}
-                    glowRadius={30}
-                    glowIntensity={1.0}
-                    coneSpread={25}
-                    colors={["var(--accent)", "var(--accent-2)", "var(--accent)"]}
-                    className="timeline-card"
-                  >
-                    <div className="timeline-content">
-                      <div className="timeline-period">
-                        {exp.period} · {exp.location}
-                      </div>
-                      <h3 className="exp-role">{exp.role}</h3>
-                      <div className="exp-company">{exp.company}</div>
-                      {exp.tracks ? (
-                        <div className="exp-tracks">
-                          {exp.tracks.map((t) => <ExpTrack key={t.name} t={t} />)}
-                        </div>
-                      ) : (
-                        <ul className="exp-bullets">
-                          {exp.bullets.map((b, i) => <li key={i}>{b}</li>)}
-                        </ul>
-                      )}
-                    </div>
-                  </BorderGlow>
-                </div>
-              ))}
-            </div>
-          </Reveal>
-        </section>
-
         <section id="projects">
           <Reveal className="container">
             <div className="section-label"><span className="prompt-sym" aria-hidden="true">❯</span> <TypeOn keepCaret text="ls projects" /></div>
@@ -847,6 +746,107 @@ export default function App() {
                   : `show ${filteredProjects.length - PROJ_PREVIEW} more`}
               </button>
             )}
+          </Reveal>
+        </section>
+
+        <section id="about">
+          <Reveal className="container">
+            <div className="section-label"><span className="prompt-sym" aria-hidden="true">❯</span> <TypeOn keepCaret text="cat about.md" /></div>
+            <div className="section-out"># identity · education · zeref-bot attached</div>
+            <div className="about-grid">
+              <div className="about-text">
+                {/* One card: the photo and name used to float above it, which
+                    read as two unrelated blocks next to a single chat panel.
+                    Education was also its own section further down, and the bio
+                    prose repeated what the card already showed - so all of it
+                    collapsed into this. */}
+                {education.map((ed) => (
+                  <GlowCard key={ed.school} className="edu-glow">
+                    <div className="card-body edu-card">
+                      <div className="about-id">
+                        <img
+                          className="about-photo"
+                          src={profile.photo}
+                          alt={profile.name}
+                          width="320"
+                          height="320"
+                          loading="lazy"
+                        />
+                        <div>
+                          <div className="about-id-name">{profile.name}</div>
+                          <div className="about-id-role">{profile.role} · {profile.location}</div>
+                        </div>
+                      </div>
+                      <div className="edu-main">
+                        <div className="timeline-period">{ed.period}</div>
+                        <h3 className="edu-school-big">{ed.school}</h3>
+                        <div className="edu-degree">{ed.degree}</div>
+                      </div>
+                      {ed.highlights.length > 0 && (
+                        <div className="edu-side">
+                          <div className="edu-side-label"># honors &amp; awards</div>
+                          <div className="edu-highlights">
+                            {ed.highlights.map((h) => (
+                              <div className="hon" key={h}>- {h}</div>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  </GlowCard>
+                ))}
+              </div>
+              <div className="about-chat">
+                <GlowCard>
+                  <ChatWidget />
+                </GlowCard>
+              </div>
+            </div>
+          </Reveal>
+        </section>
+
+        <section id="experience">
+          <Reveal className="container">
+            <div className="section-label"><span className="prompt-sym" aria-hidden="true">❯</span> <TypeOn keepCaret text="git log --career" /></div>
+            <div className="section-out"># {experience.length} commits on branch career/main</div>
+            <div className="timeline" ref={timelineRef}>
+              {experience.map((exp, idx) => (
+                <div
+                  className={`timeline-item ${idx % 2 === 0 ? "left" : "right"}`}
+                  key={exp.role + exp.company}
+                >
+                  <div className="timeline-marker" />
+                  <BorderGlow
+                    edgeSensitivity={20}
+                    glowColor="258 90 76"
+                    backgroundColor="var(--surface)"
+                    borderRadius={16}
+                    glowRadius={30}
+                    glowIntensity={1.0}
+                    coneSpread={25}
+                    colors={["var(--accent)", "var(--accent-2)", "var(--accent)"]}
+                    className="timeline-card"
+                  >
+                    <div className="timeline-content">
+                      <div className="timeline-period">
+                        {exp.period} · {exp.location}
+                      </div>
+                      <h3 className="exp-role">{exp.role}</h3>
+                      <div className="exp-company">{exp.company}</div>
+                      {exp.tracks ? (
+                        <div className="exp-tracks">
+                          {exp.tracks.map((t) => <ExpTrack key={t.name} t={t} />)}
+                        </div>
+                      ) : (
+                        <ul className="exp-bullets">
+                          {exp.bullets.map((b, i) => <li key={i}>{b}</li>)}
+                        </ul>
+                      )}
+                    </div>
+                  </BorderGlow>
+                </div>
+              ))}
+            </div>
           </Reveal>
         </section>
 
