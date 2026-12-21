@@ -147,7 +147,7 @@ export const projects = [
   },
   {
     title: "Hangin' - PH Air Quality Forecaster",
-    groups: ["ML & Forecasting", "Web & Apps"],
+    groups: ["ML & Forecasting", "Full Stack"],
     description:
       "PM2.5 forecasting dashboard for 29 Philippine cities, 1-24 hours ahead, with plain-language health advice instead of raw pollutant numbers. Most PH air trackers only show the current reading; Hangin' predicts where it's heading and shows its own accuracy honestly, tested on a full year of air it never saw (43,685 hours per horizon, 3 seeds) against a naive \"same as now\" guess. A pooled HistGradientBoostingRegressor (one model per horizon) trained on hourly Open-Meteo history since 2022, tuned with a 160-trial randomized search, retrained monthly behind a gate that only ships a better model, and served through a full-bleed Leaflet map with a live land-clipped PM2.5 heat overlay, geolocation, and a Simple/Expert toggle so the same accuracy numbers read for a recruiter or a commuter.",
     tags: ["Python", "scikit-learn", "Pandas", "Time-Series", "Open-Meteo", "React", "Leaflet"],
@@ -193,7 +193,7 @@ export const projects = [
   },
   {
     title: "FORGE - Fake Or Real Image Examiner",
-    groups: ["ML & Forecasting", "Web & Apps"],
+    groups: ["ML & Forecasting", "Full Stack"],
     description:
       "Drop in a photo and it tells you how likely it is that a generator made it, with the whole model running inside your browser - nothing is uploaded, and hosting costs nothing. It scores 95.7% across 13 generator families and 93.2% on real photographs, but the number the site leads with is the one that hurts: on a generator family deliberately held out of training, it scored 0%, calling all 2,500 fakes real. That is the honest state of AI-image detection, and hiding it would have made the tool look finished when it is not. Seven fixes were tried; one seemed to work and got published, then re-measuring properly showed it swinging between 0.5% and 31% depending on which checkpoint happened to be saved. It was luck rather than a fix, and the page was corrected to say so.",
     tags: ["Computer Vision", "ONNX", "PyTorch", "Kaggle", "GitHub Actions", "JavaScript"],
@@ -296,7 +296,7 @@ export const projects = [
   },
   {
     title: "Fox, Not Wolf - Matching Images to Blog Posts by Meaning",
-    groups: ["Backend"],
+    groups: ["Full Stack"],
     description:
       "FlyRank backend capstone: a service that looks at an image library, works out what is in each photo, and matches images to blog posts by meaning instead of filenames. A red-fox post gets a red-fox photo; a wolf that looks similar is refused with a reason, and when nothing fits it says 'no confident match' and explains why. A local vision model (qwen3.5:4b through Ollama, $0, no API key) describes every image as validated JSON with a confidence read from its own token probabilities, posts and images become embeddings, and a mismatch guard checks each candidate for the wrong animal, a weak match or a doubtful label before anything is suggested. The numbers that mattered were the ones against me: similarity alone cannot separate the animals - 28 of 52 wolf and coyote pairings scored above the weakest real fox image - so the refusals come from the guard's kind check, not a threshold. Thresholds were tuned on 9 posts only and the result is reported with its sample size: 13 of 13 correct first suggestions on 16 posts and six well-separated animals, which shows the pipeline works end to end, not that it would score 100% on a real blog.",
     tags: ["FastAPI", "PostgreSQL", "Ollama", "Embeddings", "Computer Vision", "Docker", "Python"],
@@ -319,7 +319,7 @@ export const projects = [
   },
   {
     title: "Count Once - Usage Metering & Billing Engine",
-    groups: ["Backend"],
+    groups: ["Full Stack"],
     description:
       "FlyRank backend capstone: the backend every paid API needs - how much has this customer used, what does it cost, and have they hit their limit. Every billable request carries an idempotency key and is decided under a per-tenant row lock, with a UNIQUE constraint as the backstop, so a retried request is never billed twice: ten simultaneous retries of the same call record exactly one event. Over-quota requests get honest answers - 402 when upgrading would fix it, 429 with Retry-After when nothing higher exists - and every refusal says which limit, how much is used and when it resets. AI tokens are priced in integer micro-dollars with the real cached-input and reasoning rules, because summing all four counts as input would have billed less than half (5,400 instead of 12,100 micro-dollars on the worked example). Plans stay in sync with Stripe test mode through signature-checked, deduplicated webhooks applied by a background worker with retries and alerts.",
     tags: ["FastAPI", "PostgreSQL", "Stripe", "Idempotency", "Webhooks", "Docker", "Python"],
@@ -503,7 +503,7 @@ export const projects = [
   },
   {
     title: "TAB - Receipts Into a Checked Ledger",
-    groups: ["Agentic AI", "Web & Apps"],
+    groups: ["Agentic AI", "Full Stack"],
     description:
       "Point it at a folder of receipts and it reads each one, checks that the numbers actually add up, and writes a row to your ledger - quietly. Only the ones that fail their own arithmetic reach you. The idea it is built on is that asking a model how confident it is tells you nothing: it will state a wrong total with total conviction. So TAB never asks. It re-adds the receipt instead - line items against the subtotal, subtotal plus VAT against the printed total, VAT against 12% of VATable sales - and a receipt that disagrees with itself was misread, which you know without any model being involved. Measured on 100 photographed Indonesian receipts with a free local model: 89 of 100 totals read correctly, and the arithmetic alone caught 10 of the 11 wrong ones. It is also a step other software can call: one HTTP endpoint takes a receipt and returns a verdict to branch on, with an importable n8n workflow that files the ones that reconcile to a spreadsheet and sends the rest to a person with the disputed line named. Everything runs on your own machine and the review screen binds to localhost only, because receipts are personal data and there is nowhere for them to go.",
     tags: ["Agentic AI", "Automation", "n8n", "Ollama", "OCR", "SQLite", "Python"],
@@ -603,7 +603,7 @@ export const projects = [
   },
   {
     title: "Solmara Resort & Villas - AI-Concierge Booking Platform",
-    groups: ["RAG", "Web & Apps"],
+    groups: ["RAG", "Full Stack"],
     description:
       "A modern-luxury resort platform with Selene, a RAG concierge grounded in a curated knowledge base (rooms, rates, events, policies) via Azure OpenAI embeddings + chat, with an offline extractive fallback. Full booking flow with live availability, conflict detection (no double-booking), 15-minute payment holds, and Stripe Checkout (PHP). The concierge answers live availability questions straight from the booking system and doubles as a time-blocked itinerary planner.",
     tags: ["RAG", "Azure OpenAI", "Stripe", "React", "Node.js"],
@@ -629,7 +629,7 @@ export const projects = [
   },
   {
     title: "CafèSync - Smart Coffee Shop Operations",
-    groups: ["ML & Forecasting", "Web & Apps"],
+    groups: ["ML & Forecasting", "Full Stack"],
     description:
       "Centralized coffee shop management for orders, inventory, and sales analytics. Node.js backend synced live via Firebase Firestore (zero-refresh multi-screen updates), PayMongo payments, and a Python AI insights layer generating operational alerts - ingredient reorder triggers and staffing recommendations from order-volume forecasting.",
     tags: ["Forecasting", "Python", "Firebase", "TypeScript", "Node.js", "PayMongo"],
@@ -650,7 +650,7 @@ export const projects = [
   },
   {
     title: "Portfolio - ML Terminal Website",
-    groups: ["RAG", "Web & Apps"],
+    groups: ["RAG", "Full Stack"],
     description:
       "This site. A React + Vite portfolio with an 'ML terminal' personality - boot log, CRT scanlines, tmux-style status bar - plus zeref-bot: a RAG chatbot (Azure OpenAI gpt-5-mini) that embeds each question and retrieves over a vector index of the whole site - projects, READMEs, and a recruiter FAQ - through a rate-limited Vercel serverless function.",
     tags: ["RAG", "Azure OpenAI", "React", "Vite", "Vercel"],
@@ -674,7 +674,7 @@ export const projects = [
   },
   {
     title: "CLICKSILOG - Self-Ordering & Kitchen Display",
-    groups: ["Web & Apps"],
+    groups: ["Full Stack"],
     description:
       "Self-ordering and kitchen display system replacing manual order-taking. Built the order-routing logic linking customer orders to a real-time Kitchen Display System, integrated PayMongo for online payments, and automated inventory deduction on each order - keeping ordering, kitchen, and stock fully in sync.",
     tags: ["JavaScript", "Node.js", "Express", "REST APIs", "React"],
@@ -698,7 +698,7 @@ export const projects = [
   },
   {
     title: "Smart Scheduling System",
-    groups: ["Web & Apps"],
+    groups: ["Full Stack"],
     description:
       "Desktop class-scheduling platform in Java that auto-generates a conflict-free weekly timetable from courses, professors, rooms, and sections. A constraint-driven engine searches candidate day/time/room combinations and validates each against professor double-booking, room clashes, load balancing, and room optimization - with a live generation log and one-click CSV export.",
     tags: ["Algorithms", "Java 21", "MySQL", "Swing", "JDBC"],

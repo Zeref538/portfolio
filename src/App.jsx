@@ -403,7 +403,7 @@ export default function App() {
   // projects are ordered strongest-first, so collapsing the tail hides only the
   // weakest cards (currently CafèSync, Portfolio, CLICKSILOG, Smart Scheduling)
   const PROJ_PREVIEW = projects.length - 4;
-  const projGroups = ["Agentic AI", "RAG", "Building LLMs", "Fine-Tuning LLMs", "ML & Forecasting", "Backend", "Web & Apps"];
+  const projGroups = ["Agentic AI", "RAG", "Building LLMs", "Fine-Tuning LLMs", "ML & Forecasting", "Full Stack"];
   const filteredProjects =
     projFilter === "All"
       ? projects
