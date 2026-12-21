@@ -577,9 +577,9 @@ export default function App() {
                 {nameDone && <RotatingText
                 animatePresenceInitial
                 texts={[
-                  "Data Analyst",
                   "AI Engineer",
                   "Machine Learning Engineer",
+                  "Data Analyst",
                 ]}
                 mainClassName="rotating-role"
                 staggerFrom="last"
