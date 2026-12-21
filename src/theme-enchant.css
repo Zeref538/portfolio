@@ -264,3 +264,7 @@ html.intro .hero .container > h1 { animation: none; }
 /* the reserved slot matches the rotating words' bottom padding, so the line
    doesn't grow 2px when they mount */
 .rotating-placeholder { padding-bottom: 0.08em; }
+
+/* section rail: the fill glides to the next dot instead of jumping */
+.section-rail::after { transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+@media (prefers-reduced-motion: reduce) { .section-rail::after { transition: none; } }

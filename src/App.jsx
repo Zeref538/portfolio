@@ -379,11 +379,6 @@ export default function App() {
         const p = Math.min(1, Math.max(0, (anchor - rect.top) / rect.height));
         el.style.setProperty("--tl-progress", p.toFixed(4));
       }
-      if (railRef.current) {
-        const max = document.documentElement.scrollHeight - window.innerHeight;
-        const rp = max > 0 ? Math.min(1, window.scrollY / max) : 0;
-        railRef.current.style.setProperty("--rail-progress", rp.toFixed(4));
-      }
     };
     const onScroll = () => {
       if (raf == null) raf = requestAnimationFrame(update);
@@ -539,7 +534,13 @@ export default function App() {
       })()}
       <ChatDial />
 
-      <aside className="section-rail" aria-label="Section progress" ref={railRef}>
+      {/* the fill runs from the first dot to the current one, not by page scroll */}
+      <aside
+        className="section-rail"
+        aria-label="Section progress"
+        ref={railRef}
+        style={{ "--rail-progress": Math.max(0, NAV.findIndex(([, h]) => h === activeSection)) / (NAV.length - 1) }}
+      >
         {NAV.map(([label, href], i) => {
           const activeIdx = NAV.findIndex(([, h]) => h === activeSection);
           const state =
@@ -872,7 +873,7 @@ export default function App() {
                 className={`cert-filter ${certFilter === "All" ? "active" : ""}`}
                 onClick={() => setCertFilter("All")}
               >
-                All <span className="cert-count">{certifications.length}</span>
+                All
               </button>
               {issuers.map((iss) => (
                 <button
@@ -883,9 +884,6 @@ export default function App() {
                 >
                   <IssuerIcon issuer={iss} />
                   {iss}
-                  <span className="cert-count">
-                    {certifications.filter((c) => c.issuer === iss).length}
-                  </span>
                 </button>
               ))}
             </div>
