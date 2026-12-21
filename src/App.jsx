@@ -617,7 +617,7 @@ export default function App() {
                 className={`cert-filter ${projFilter === "All" ? "active" : ""}`}
                 onClick={() => setProjFilter("All")}
               >
-                All <span className="cert-count">{projects.length}</span>
+                All
               </button>
               {projGroups.map((g) => (
                 <button
@@ -627,9 +627,6 @@ export default function App() {
                   onClick={() => setProjFilter(g)}
                 >
                   {g}
-                  <span className="cert-count">
-                    {projects.filter((p) => p.groups?.includes(g)).length}
-                  </span>
                 </button>
               ))}
             </div>
