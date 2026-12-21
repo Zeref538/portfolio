@@ -254,3 +254,13 @@ body.custom-cursor:has(.cursor-ring.hovering, .cursor-ring.linking) .cursor-dot 
 
 /* phone: give the About chat room to breathe (was 340px tall) */
 @media (max-width: 680px) { .about-chat .chat-terminal:not(.chat-min) { min-height: min(560px, 72vh); } }
+
+/* hero opening: lines fade in where they sit instead of rising 24px each, so
+   nothing changes position. The name has no fade at all: its letter drawing is
+   its entrance. */
+@keyframes intro-fade { from { opacity: 0; filter: blur(6px); } }
+html.intro .hero .container > * { animation-name: intro-fade; }
+html.intro .hero .container > h1 { animation: none; }
+/* the reserved slot matches the rotating words' bottom padding, so the line
+   doesn't grow 2px when they mount */
+.rotating-placeholder { padding-bottom: 0.08em; }
