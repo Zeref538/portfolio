@@ -331,6 +331,12 @@ function ThemeToggle() {
 
 export default function App() {
   const [activeSection, setActiveSection] = useState("");
+  // phone nav: slide the current section's link into view when it changes
+  useEffect(() => {
+    const row = document.querySelector(".nav-sections");
+    const cur = row?.querySelector(".current");
+    if (row && cur) row.scrollTo({ left: cur.offsetLeft - (row.clientWidth - cur.offsetWidth) / 2, behavior: "smooth" });
+  }, [activeSection]);
   // Sections start at a guessed height (content-visibility in theme-mix.css) and
   // grow to their real one as you scroll. ScrollTrigger only re-measures on a
   // window resize, so without this the contact heading's animation fired at the
@@ -447,6 +453,14 @@ export default function App() {
             <a href="#" className="nav-logo">
               zeref<span>.</span>
             </a>
+            {/* phone only: section links take the place of the social icons */}
+            <div className="nav-sections">
+              {NAV.map(([label, href]) => (
+                <a key={href} href={href} className={href === activeSection ? "current" : ""}>
+                  {label === "Experience" ? "Work" : label === "Certifications" ? "Certs" : label}
+                </a>
+              ))}
+            </div>
             <div className="nav-actions">
               <ThemeToggle />
               <a
@@ -567,7 +581,7 @@ export default function App() {
           </h1>
           <p className="tagline">{profile.tagline}</p>
           <div className="hero-actions">
-            <Magnet padding={60} magnetStrength={4}>
+            <Magnet padding={40} magnetStrength={8}>
               <a href="#contact" className="btn btn-primary">Get in Touch</a>
             </Magnet>
             <a href="/cv.pdf" className="btn btn-ghost btn-cv" download="John-Andrei-Martinez-CV.pdf">
@@ -880,12 +894,12 @@ export default function App() {
                 <h3 className="stack-group-title">{g.group}</h3>
                 <div className="stack-grid">
                   {g.items.map((s, i) => (
-                    <GlowCard key={s} className="stack-glow">
+                    <div key={s} className="stack-glow stack-bare">
                       <div className="stack-tile" style={{ "--i": i }}>
                         <SkillIcon name={s} />
                         <span className="stack-tile-name">{s}</span>
                       </div>
-                    </GlowCard>
+                    </div>
                   ))}
                 </div>
               </div>
