@@ -181,8 +181,10 @@ export const projects = [
     image: "/projects/acra.jpg",
     images: ["/projects/acra.jpg", "/projects/acra-2.jpg", "/projects/acra-3.jpg"],
     imagesLight: ["/projects/acra-light-1.jpg", "/projects/acra-light-2.jpg", "/projects/acra-light-3.jpg"],
-    link: "",
-    demo: "https://acra-sandy.vercel.app/dashboard",
+    link: "https://github.com/Zeref538/ACRA",
+    live: "https://acra-sandy.vercel.app/dashboard",
+    demo: "https://zeref538.github.io/ACRA/case-study.html",
+    demoLabel: "case study",
     highlights: [
       "Trained YOLOv8m on 33,774 custom-annotated boxes → 0.740 mAP50",
       "Built the re-encoding core: CLAHE → CIELAB → Fuzzy C-Means → CIEDE2000",
