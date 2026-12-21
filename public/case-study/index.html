@@ -1,0 +1,1255 @@
+<!doctype html>
+<html lang="en" data-view="plain">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio: A Site That Answers Questions About Itself</title>
+<meta name="description" content="Case study: the portfolio website and its RAG chatbot. Hybrid search over a 274-chunk index, a Vercel serverless function with deadlines and a token budget, the response headers, and an honest list of what is untested.">
+<style>
+  /* Self-hosted (SIL OFL, fonts/OFL.txt): no request to Google Fonts. */
+  @font-face { font-family: "Schibsted Grotesk"; font-weight: 400; font-display: swap;
+    src: url("fonts/schibsted-grotesk-latin-400-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Schibsted Grotesk"; font-weight: 500; font-display: swap;
+    src: url("fonts/schibsted-grotesk-latin-500-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Newsreader"; font-style: italic; font-weight: 400; font-display: swap;
+    src: url("fonts/newsreader-latin-400-italic.woff2") format("woff2"); }
+  @font-face { font-family: "Schibsted Grotesk"; font-weight: 600; font-display: swap;
+    src: url("fonts/schibsted-grotesk-latin-600-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Sora"; font-weight: 700; font-display: swap;
+    src: url("fonts/sora-latin-700-normal.woff2") format("woff2"); } /* logo only, SIL OFL */
+  @font-face { font-family: "Schibsted Grotesk"; font-weight: 700; font-display: swap;
+    src: url("fonts/schibsted-grotesk-latin-700-normal.woff2") format("woff2"); }
+  :root {
+    color-scheme: light;
+    --paper: #f5f5f4; --card: #fafaf9; --sunk: #e7e5e4;
+    --ink: #1c1917; --ink-2: #57534e; --ink-3: #6b645f;
+    --rule: #d6d3d1; --rule-2: #a8a29e;
+    --proj: #3f6b00; --proj-rgb: 63 107 0; --proj-w: #e3efcc;
+    --tide: #808080; --switch: #000000; --ash: #6b645f;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:where(:not([data-theme="light"])) {
+      color-scheme: dark;
+      --paper: #000000; --card: #141414; --sunk: #1c1c1c;
+      --ink: #ffffff; --ink-2: #c8c8c8; --ink-3: #8f8f8f;
+      --rule: #262626; --rule-2: #3a3a3a;
+      --proj: #9ad94a; --proj-rgb: 154 217 74; --proj-w: #1c2b0c;
+      --tide: #8a8a8a; --switch: #ffffff; --ash: #8f8f8f;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --paper: #000000; --card: #141414; --sunk: #1c1c1c;
+    --ink: #ffffff; --ink-2: #c8c8c8; --ink-3: #8f8f8f;
+    --rule: #262626; --rule-2: #3a3a3a;
+    --proj: #9ad94a; --proj-rgb: 154 217 74; --proj-w: #1c2b0c;
+    --tide: #8a8a8a; --switch: #ffffff; --ash: #8f8f8f;
+  }
+
+  :root {
+    --sans: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --mono: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+  }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font-family: var(--sans); font-size: 16.5px; line-height: 1.66;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 800px; margin: 0 auto; padding: 0 26px; }
+  @media (max-width: 560px) { .wrap { padding: 0 17px; } }
+
+  a { color: var(--switch); text-underline-offset: 2px; }
+  a:focus-visible, button:focus-visible, [contenteditable]:focus-visible {
+    outline: 2px solid var(--switch); outline-offset: 2px; border-radius: 3px;
+  }
+
+  /* ---------------- sticky bar ---------------- */
+  .bar {
+    position: sticky; top: 0; z-index: 40;
+    background: color-mix(in srgb, var(--paper) 88%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--rule);
+  }
+  .bar .wrap { display: flex; align-items: center; gap: 12px; height: 54px; }
+  .brand {
+    font-weight: 800; letter-spacing: -.02em; margin-right: auto;
+    font-size: 15.5px;
+  }
+  .brand span { color: var(--switch); }
+  .seg {
+    display: inline-flex; border: 1px solid var(--rule-2); border-radius: 999px;
+    overflow: hidden; background: var(--card);
+  }
+  .seg button {
+    font: inherit; font-size: 12.5px; font-weight: 600;
+    padding: 5px 12px; border: 0; background: transparent; color: var(--ink-3);
+    cursor: pointer; white-space: nowrap;
+  }
+  .seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+  .iconbtn {
+    font: inherit; width: 32px; height: 32px; border-radius: 999px;
+    border: 1px solid var(--rule-2); background: var(--card); color: var(--ink-2);
+    cursor: pointer; line-height: 1;
+  }
+  @media (max-width: 480px) { .seg button { padding: 5px 9px; font-size: 11.5px; } }
+
+  /* ---------------- type ---------------- */
+  h1 {
+    font-size: clamp(30px, 6.2vw, 47px); line-height: 1.06;
+    letter-spacing: -.033em; font-weight: 830; margin: 0 0 14px;
+  }
+  h2 {
+    font-size: clamp(21px, 3.4vw, 27px); line-height: 1.2;
+    letter-spacing: -.022em; font-weight: 780; margin: 0 0 16px;
+  }
+  h3 {
+    font-size: 16px; font-weight: 730; letter-spacing: -.008em;
+    margin: 32px 0 8px;
+  }
+  p { margin: 0 0 16px; }
+  .kicker {
+    font-family: var(--mono); font-size: 11px; font-weight: 600;
+    letter-spacing: .15em; text-transform: uppercase; color: var(--ink-3);
+    margin: 0 0 8px;
+  }
+  .lede { font-size: 18.5px; color: var(--ink-2); }
+  section { padding: 64px 0; border-top: 1px solid var(--rule); }
+  @media (max-width: 620px) { section { padding: 48px 0; } }
+  section:first-of-type { border-top: 0; }
+  .muted { color: var(--ink-3); }
+  .small { font-size: 14px; }
+  b, strong { font-weight: 700; }
+
+  /* ---------------- hero ---------------- */
+  .hero { padding: 64px 0 48px; }
+
+
+  /* ---------------- blocks ---------------- */
+  .card {
+    background: var(--card); border: 1px solid var(--rule-2);
+    border-radius: 12px; padding: 16px 24px; margin: 24px 0;
+  }
+  .note {
+    border-left: 3px solid var(--switch); background: var(--card);
+    padding: 16px 24px; margin: 24px 0; border-radius: 0 8px 8px 0;
+  }
+  .note.warn { border-left-color: var(--ash); }
+  .note .kicker { color: var(--switch); }
+  .note.warn .kicker { color: var(--ash); }
+
+  table { width: 100%; border-collapse: collapse; margin: 24px 0; font-size: 14.5px; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--rule); }
+  th { font-family: var(--mono); font-size: 11px; letter-spacing: .08em;
+       text-transform: uppercase; color: var(--ink-3); font-weight: 600; }
+  td.num, th.num { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; }
+  .tw { overflow-x: auto; }
+
+  code {
+    font-family: var(--mono); font-size: .88em;
+    background: var(--sunk); padding: 1.5px 5px; border-radius: 4px;
+  }
+  pre {
+    font-family: var(--mono); font-size: 13px; line-height: 1.6;
+    background: var(--card); border: 1px solid var(--rule-2);
+    border-radius: 10px; padding: 14px 16px; overflow-x: auto;
+  }
+  pre code { background: none; padding: 0; }
+
+  blockquote {
+    margin: 0 0 16px; padding: 12px 16px; border-radius: 0 8px 8px 0;
+    background: var(--card); border-left: 3px solid var(--rule-2);
+    font-size: 15.5px;
+  }
+  blockquote.clay { border-left-color: var(--proj); }
+  blockquote.tide { border-left-color: var(--tide); }
+  blockquote.fail { border-left-color: var(--ash); color: var(--ink-2); }
+  .gen-tag {
+    font-family: var(--mono); font-size: 11px; color: var(--ink-3);
+    display: block; margin-bottom: 6px;
+  }
+  .gen-tag em { color: var(--proj); font-style: normal; }
+  .gen-tag i  { color: var(--tide); font-style: normal; }
+
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 620px) { .two { grid-template-columns: 1fr; } }
+
+  .big {
+    font-family: var(--mono); font-size: clamp(30px, 7vw, 42px);
+    font-weight: 700; letter-spacing: -.03em; line-height: 1;
+  }
+  .big.clay { color: var(--proj); } .big.tide { color: var(--tide); }
+
+  figure { margin: 32px 0; }
+  figcaption { font-size: 13px; color: var(--ink-3); margin-top: 9px; }
+  svg { display: block; max-width: 100%; height: auto; }
+  .legend {
+    display: flex; gap: 16px; flex-wrap: wrap; font-size: 12.5px;
+    font-family: var(--mono); color: var(--ink-3); margin-bottom: 8px;
+  }
+  .legend i { width: 11px; height: 3px; border-radius: 2px; display: inline-block;
+              vertical-align: middle; margin-right: 6px; }
+
+  ul { margin: 0 0 15px; padding-left: 21px; }
+  li { margin-bottom: 7px; }
+
+  footer { padding: 40px 0 64px; border-top: 1px solid var(--rule); color: var(--ink-3); font-size: 14px; }
+
+  /* ---------------- plain / technical ---------------- */
+  [data-mode] { display: none; }
+  html[data-view="plain"] [data-mode="plain"],
+  html[data-view="expert"] [data-mode="expert"] { display: block; }
+  html[data-view="plain"] span[data-mode="plain"],
+  html[data-view="expert"] span[data-mode="expert"] { display: inline; }
+  html[data-view="plain"] li[data-mode="plain"],
+  html[data-view="expert"] li[data-mode="expert"] { display: list-item; }
+
+
+  .kicker {
+    font-family: var(--sans); font-size: 13.5px; font-weight: 600;
+    letter-spacing: 0; text-transform: none; color: var(--proj);
+  }
+
+
+  .headline-num {
+    display: flex; align-items: baseline; gap: 22px; flex-wrap: wrap;
+    margin: 24px 0 32px;
+  }
+  .headline-num .x {
+    font-size: clamp(60px, 9vw, 104px); font-weight: 700; line-height: .85;
+    letter-spacing: -.05em; color: var(--proj);
+  }
+  .headline-num p { font-size: 18px; color: var(--ink-2); max-width: 30ch; margin: 0; }
+  .pair { gap: 22px; margin-top: 8px; }
+  .pair > div { display: flex; flex-direction: column; }
+  .pair blockquote { flex: 1; }
+
+
+  /* ---------------- brand mark, stats, about, footer ---------------- */
+  .mark { font-family: "Sora", var(--sans); font-weight: 700; font-size: 17px;
+          color: var(--ink); text-decoration: none; letter-spacing: -.01em; }
+  .mark span { color: var(--proj); } /* the dot takes each project's colour */
+  .brand { margin-right: auto; font-weight: 700; }
+  .brand .sep { color: var(--rule-2); margin: 0 6px 0 2px; font-weight: 400; }
+
+
+
+  .site-foot { border-top: 2px solid var(--ink); padding: 48px 0 32px; margin-top: 0; }
+  .site-foot a { color: var(--ink); }
+  .site-foot code { background: transparent; color: inherit; padding: 0; }
+  .foot-grid { max-width: 1040px; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 32px; }
+  .foot-grid nav a { display: block; margin: 0 0 8px; text-decoration: none; opacity: .85; }
+  .foot-grid nav a:hover { opacity: 1; text-decoration: underline; }
+  .foot-h { font-weight: 700; margin-bottom: 12px; }
+  .foot-base { max-width: 1040px; margin-top: 36px; padding-top: 18px; opacity: .6;
+               border-top: 1px solid var(--rule); }
+  @media (max-width: 700px) { .foot-grid { grid-template-columns: 1fr 1fr; }
+                              .foot-grid > div:first-child { grid-column: 1 / -1; } }
+
+  /* ---------------- console layout (after LiquidAI's LFM2.5 demo) ---------------- */
+  :root { --grid: rgba(28, 25, 23, .045); --serif: "Newsreader", Georgia, serif; }
+  :root[data-theme="dark"] { --grid: rgba(255, 255, 255, .04); }
+  @media (prefers-color-scheme: dark) {
+    :root:where(:not([data-theme="light"])) { --grid: rgba(255, 255, 255, .04); }
+  }
+  body {
+    background-image: linear-gradient(var(--grid) 1px, transparent 1px),
+                      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  h1, h2, .display { font-weight: 500; letter-spacing: -.05em; }
+  h2 { font-size: clamp(28px, 4vw, 40px); line-height: 1.02; }
+  .it { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: 0; }
+  .caps { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+          color: var(--ink-3); margin: 0; }
+  .kicker { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+            color: var(--ink-3); display: flex; align-items: center; gap: 12px; }
+  .kicker::before { content: ""; width: 32px; height: 1px; background: var(--ink); }
+
+  .hero { padding: 32px 24px 64px; }
+  .console { max-width: 1360px; margin: 0 auto; border: 1px solid var(--ink); border-radius: 16px;
+             background: color-mix(in srgb, var(--paper) 88%, transparent); overflow: hidden; }
+  .console-head { display: flex; align-items: center; gap: 12px; padding: 20px 32px;
+                  border-bottom: 1px solid var(--rule); }
+  .step-no { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 999px;
+             border: 1px solid var(--rule-2); font-size: 11px; font-weight: 700; color: var(--ink-3); }
+  .status { margin-left: auto; color: var(--ink); display: flex; align-items: center; gap: 8px; }
+  .status i { width: 6px; height: 6px; border-radius: 99px; background: var(--ink); }
+  .console-body { display: grid; grid-template-columns: minmax(300px, 1fr) 2fr; }
+  .console-side { padding: 32px; border-right: 1px solid var(--rule); display: flex; flex-direction: column; }
+  .console-main { padding: 32px; min-width: 0; }
+  .lined { display: flex; align-items: center; gap: 12px; color: var(--ink); }
+  .lined::before { content: ""; width: 32px; height: 1px; background: var(--ink); }
+  .console h1 { font-size: clamp(56px, 7vw, 80px); line-height: .86; margin: 32px 0 12px; }
+  .spec { font-size: 24px; margin: 0 0 24px; }
+  .side-lede { font-size: 17px; color: var(--ink-2); margin-bottom: 24px; }
+  .specs { margin: 0 0 32px; border-top: 1px solid var(--rule); }
+  .specs div { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0;
+               border-bottom: 1px solid var(--rule); font-size: 14px; }
+  .specs dt { color: var(--ink-3); }
+  .specs dd { margin: 0; font-weight: 700; text-align: right; }
+  .side-cta { margin-top: auto; }
+  .pill { display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px;
+          border-radius: 999px; background: var(--ink); color: var(--paper); font-weight: 700;
+          letter-spacing: -.01em; text-decoration: none; }
+  .pill:hover { opacity: .88; }
+  .side-cta p { margin: 12px 0 0; }
+  .display { font-size: clamp(28px, 3.4vw, 44px); line-height: 1; margin: 12px 0 32px; max-width: 18ch; }
+  .display .it { letter-spacing: -.01em; }
+  .steps { list-style: none; padding: 0; margin: 0 0 32px; display: grid; grid-template-columns: repeat(3, 1fr);
+           border: 1px solid var(--rule-2); border-radius: 12px; overflow: hidden; }
+  .steps li { margin: 0; padding: 20px; font-size: 14px; color: var(--ink-3); line-height: 1.55; position: relative; }
+  .steps li + li { border-left: 1px solid var(--rule-2); }
+  .steps .it { position: absolute; top: 16px; right: 20px; color: var(--ink-3); }
+  .steps b { display: block; margin: 24px 0 6px; font-size: 17px; color: var(--ink); }
+  .try { display: flex; align-items: baseline; gap: 12px; margin-bottom: 12px; }
+  .try .it { text-transform: none; font-size: 16px; }
+  .console .scorer { border: 1px solid var(--rule-2); border-radius: 12px; }
+
+  .closing { border-top: 0; padding: 96px 24px 64px; max-width: 1360px; margin: 0 auto; }
+  .display.closing-line { font-size: clamp(36px, 4.8vw, 60px); max-width: 16ch; margin: 0; }
+  .foot-strip { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+                max-width: 1360px; margin: 40px auto 0; padding: 20px 24px 0; border-top: 1px solid var(--rule); }
+  .rail a span { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 15px; }
+
+  @media (max-width: 900px) {
+    .console-body { grid-template-columns: 1fr; }
+    .console-side { border-right: 0; border-bottom: 1px solid var(--rule); }
+    .steps { grid-template-columns: 1fr; }
+    .steps li + li { border-left: 0; border-top: 1px solid var(--rule-2); }
+    .console-head, .console-side, .console-main { padding-left: 20px; padding-right: 20px; }
+    .hero { padding: 16px 12px 48px; }
+  }
+  .bar .wrap { max-width: 1408px; padding: 0 57px; }
+  @media (max-width: 900px) { .bar .wrap { padding: 0 32px; } }
+  .foot-grid, .foot-base { max-width: 1408px; padding-left: 57px; padding-right: 57px; }
+  .foot-strip { max-width: 1408px; padding-left: 57px; padding-right: 57px; }
+  @media (max-width: 900px) { .foot-grid, .foot-base, .foot-strip { padding-left: 20px; padding-right: 20px; } }
+  @media (max-width: 560px) {
+    .bar .brand { display: none; }
+    .bar .wrap { padding: 0 12px; gap: 8px; }
+    .console-head .status { display: none; }
+  }
+
+  /* ---------------- every section is a console panel ---------------- */
+  .panel-sec { padding: 0 0 24px; border-top: 0; }
+  .panel-sec .console-side { display: block; }
+  .side-stick { position: sticky; top: 88px; }
+  .panel-sec .console-side h2 { font-size: clamp(28px, 3vw, 40px); line-height: 1.02; margin: 0; }
+  .console-main > p, .console-main > ul, .console-main > h3, .console-main > .note,
+  .console-main > blockquote { max-width: 68ch; }
+  .console-main > h3:first-child, .console-main > p:first-child { margin-top: 0; }
+
+  /* cards: notes, quotes, tables and code share the steps' bordered look */
+  .note, blockquote, .card, pre, .tw, .doc-fig img {
+    background: var(--card); border: 1px solid var(--rule-2); border-radius: 12px; }
+  .note { border-left: 1px solid var(--rule-2); padding: 20px 24px; }
+  blockquote { border-left: 3px solid var(--rule-2); border-radius: 0 12px 12px 0; }
+  blockquote.clay { border-left-color: var(--proj); }
+  blockquote.tide { border-left-color: var(--tide); }
+  .tw { padding: 4px 16px; }
+  .tw table { margin: 0; }
+  .doc-fig img { display: block; width: 100%; height: auto; padding: 12px; }
+
+
+  @media (max-width: 900px) {
+    .panel-sec { padding: 0 12px 16px; }
+    .side-stick { position: static; }
+  }
+
+  /* ---------------- two columns: contents rail | panels ---------------- */
+  .page-grid { max-width: 1408px; margin: 0 auto; padding: 0 24px; }
+  @media (min-width: 1100px) {
+    .page-grid { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 32px; }
+    .page-grid > .rail {
+      display: block; position: sticky; top: 88px; align-self: start; left: auto; width: auto;
+      opacity: 1 !important; pointer-events: auto !important; font-size: 13px; line-height: 1.35;
+    }
+    .page-grid > .rail a { display: flex; gap: 12px; padding: 8px 0 8px 14px; color: var(--ink-3);
+      text-decoration: none; border-left: 1px solid var(--rule); }
+    .page-grid > .rail a:hover { color: var(--ink); }
+    .page-grid > .rail a[aria-current="true"] { color: var(--ink); font-weight: 600;
+      border-left: 2px solid var(--ink); padding-left: 13px; }
+    .page-grid > .rail a span { min-width: 1.6em; }
+  }
+  .rail-h { margin: 0 0 12px 14px; }
+  @media (max-width: 1099px) { .page-grid > .rail { display: none; } .page-grid { padding: 0 12px; } }
+
+  /* background: fine dots instead of grid lines */
+  body { background-image: radial-gradient(var(--dot) 1px, transparent 1.2px); background-size: 22px 22px; }
+  :root { --dot: rgba(28, 25, 23, .13); }
+  :root[data-theme="dark"] { --dot: rgba(255, 255, 255, .09); }
+  @media (prefers-color-scheme: dark) { :root:where(:not([data-theme="light"])) { --dot: rgba(255, 255, 255, .09); } }
+
+  /* inside each section card: title band on top, content gets the full width */
+  .panel-sec .console-body { display: block; }
+  .panel-sec .console-side { border-right: 0; border-bottom: 1px solid var(--rule); padding: 40px 48px 32px; }
+  .panel-sec .side-stick { position: static; }
+  .panel-sec .console-side h2 { font-size: clamp(26px, 2.8vw, 38px); max-width: 28ch; }
+  .panel-sec .console-main { padding: 40px 48px 48px; }
+  @media (max-width: 900px) {
+    .panel-sec .console-side { padding: 24px 20px; }
+    .panel-sec .console-main { padding: 24px 20px 32px; }
+  }
+
+
+  /* hero: open on the page, no frame. Oversized title, statement beside the story, then the live filter. */
+  .hero { max-width: 1408px; margin: 0 auto; padding: 48px 24px 64px; }
+  .hero .console { max-width: none; }
+  .hero .console-body { padding: 48px 48px 48px; }
+  .hero .console-head { display: none; }
+  .hero .console-body { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: 64px;
+    align-items: start;
+    grid-template-areas: "kick spec" "title title" "show lede" "steps steps" "try try" "tool specs" "tool cta"; }
+  .hero .console-side, .hero .console-main { display: contents; }
+  .hero .console-main > .caps:first-child { display: none; }
+  .hero .hero-kick { grid-area: kick; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; }
+  .hero .spec { grid-area: spec; justify-self: end; margin: 0; }
+  .hero h1 { grid-area: title; font-size: clamp(72px, 10vw, 144px); line-height: .82; letter-spacing: -.07em;
+    margin: 24px 0 40px; }
+  .hero .display { grid-area: show; margin: 0; max-width: 16ch; }
+  .hero .side-lede { grid-area: lede; max-width: none; margin: 8px 0 0; }
+  .hero .steps { grid-area: steps; margin: 48px 0; border: 0; border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--rule); border-radius: 0; background: none; }
+  .hero .steps li { padding: 20px 24px 24px 0; }
+  .hero .steps li + li { border-left: 0; padding-left: 24px; }
+  .hero .steps .it { position: static; font-size: 28px; color: var(--proj); }
+  .hero .steps b { margin: 8px 0 4px; }
+  .hero .try { grid-area: try; }
+  .hero .scorer { grid-area: tool; }
+  .hero .specs { grid-area: specs; margin: 0 0 32px; }
+  .hero .side-cta { grid-area: cta; margin: 0; }
+  @media (max-width: 900px) {
+    .hero { padding: 16px 12px 48px; }
+    .hero .console-body { padding: 24px 20px 32px; }
+    .hero .console-body { grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: "kick" "spec" "title" "show" "lede" "steps" "specs" "cta" "try" "tool"; }
+    .hero .spec { justify-self: start; margin-top: 8px; }
+    .hero .side-lede { margin-top: 24px; }
+    .hero .steps li, .hero .steps li + li { padding: 16px 0; }
+    .hero .side-cta { margin-bottom: 40px; }
+  }
+
+  /* footer: a plain full-width band, not a card */
+  .closing { max-width: 1408px; margin: 0 auto; padding: 96px 24px 64px; }
+  .site-foot { background: var(--paper); border-top: 1px solid var(--ink); padding: 48px 0 24px; }
+  .site-foot .foot-grid, .site-foot .foot-strip, .site-foot .foot-base {
+    max-width: 1408px; margin-left: auto; margin-right: auto; padding-left: 24px; padding-right: 24px; }
+  .site-foot .foot-strip { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--rule); }
+  .site-foot .foot-base { margin-top: 16px; padding-top: 0; }
+  @media (max-width: 900px) {
+    .closing { padding: 64px 16px 48px; }
+    .site-foot .foot-grid, .site-foot .foot-strip, .site-foot .foot-base { padding-left: 16px; padding-right: 16px; }
+  }
+
+  /* hero, compact: fits one laptop screen. Title beside the headline, story beside the live filter. */
+  .hero { padding: 16px 24px 48px; }
+  .hero .console-body { padding: 32px 40px 0; column-gap: 56px; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-rows: none;
+    grid-template-areas: "kick spec" "title show" "lede try" "lede tool" "specs tool" "cta tool" "steps steps"; }
+  .hero .spec { font-size: 18px; }
+  .hero h1 { font-size: clamp(60px, 7vw, 104px); margin: 8px 0 16px; align-self: end; }
+  .hero .display { align-self: end; margin: 0 0 16px; max-width: 22ch; }
+  .hero .side-lede { font-size: 15.5px; line-height: 1.6; margin: 0 0 20px; border-top: 1px solid var(--rule); padding-top: 20px; }
+  .hero .try { margin: 0 0 12px; border-top: 1px solid var(--rule); padding-top: 20px; }
+  .hero .specs { display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; margin: 0 0 20px; }
+  .hero .specs div { padding: 8px 0; }
+  .hero .side-cta .pill { min-height: 44px; }
+  .hero .side-cta p { margin-top: 8px; }
+  .hero .steps { margin: 20px -40px 0; border-top: 1px solid var(--rule); border-bottom: 0; }
+  .hero .steps li { padding: 14px 24px 16px 40px; font-size: 13.5px; }
+  .hero .steps li + li { padding-left: 24px; border-left: 1px solid var(--rule); }
+  .hero .steps .it { font-size: 18px; margin-right: 8px; }
+  .hero .steps b { display: inline; margin: 0 0 0 0; font-size: 15px; }
+  .hero .steps b::after { content: ""; display: block; height: 4px; }
+  @media (max-width: 900px) {
+    .hero { padding: 16px 12px 40px; }
+    .hero .console-body { padding: 24px 20px 0; grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: "kick" "spec" "title" "show" "lede" "specs" "cta" "try" "tool" "steps"; }
+    .hero .side-cta { margin-bottom: 28px; }
+    .hero .steps { margin: 28px -20px 0; }
+    .hero .steps li, .hero .steps li + li { padding: 14px 20px; border-left: 0; }
+  }
+
+  /* border glow, ported from the portfolio's BorderGlow: the edge nearest the pointer lights up.
+     --edge (0-100) = how close the pointer is to the edge; --angle = which side it is on. */
+  .console { position: relative; isolation: isolate; overflow: visible; --edge: 0; --angle: 45deg; }
+  .console::before, .console > .edge-light {
+    content: ""; position: absolute; border-radius: inherit; pointer-events: none;
+    opacity: calc((var(--edge) - 30) / 70); transition: opacity .25s ease-out; }
+  .console:not(:hover)::before, .console:not(:hover) > .edge-light { opacity: 0; transition: opacity .75s ease-in-out; }
+  /* the lit border: a clay mesh, cut to a 2px ring, then to a wedge facing the pointer */
+  .console::before { inset: -1px; padding: 2px; z-index: 2;
+    background: radial-gradient(at 80% 55%, var(--proj), transparent 50%), radial-gradient(at 8% 6%, var(--proj), transparent 50%),
+                radial-gradient(at 51% 4%, var(--proj), transparent 50%), var(--proj);
+    mask: conic-gradient(from var(--angle), #000 25%, transparent 40%, transparent 60%, #000 75%),
+          linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: intersect, exclude; }
+  /* the soft halo outside the border, same wedge */
+  .console > .edge-light { inset: -40px; z-index: 1;
+    mask: conic-gradient(from var(--angle), #000 2.5%, transparent 10%, transparent 90%, #000 97.5%); }
+  .console > .edge-light::before { content: ""; position: absolute; inset: 40px; border-radius: inherit;
+    box-shadow: 0 0 2px 0 rgb(var(--proj-rgb) / 60%), 0 0 8px 0 rgb(var(--proj-rgb) / 35%),
+                0 0 24px 2px rgb(var(--proj-rgb) / 20%), 0 0 48px 4px rgb(var(--proj-rgb) / 10%); }
+  @media (hover: none) { .console::before, .console > .edge-light { display: none; } }
+
+  /* the card halos reach 40px past the cards; never let that widen the page */
+  html, body { overflow-x: clip; }
+  /* interactive dot field (ported from the portfolio's ParticleField) replaces the CSS dots */
+  body { background-image: none; }
+  .dot-field { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+
+  .fig-open { display: block; }
+  @media (max-width: 700px) { .fig-open::after { content: "Tap to open full size"; display: block;
+    font-size: 12.5px; color: var(--ink-3); margin-top: 6px; } }
+  @media (max-width: 560px) { .hero .specs { grid-template-columns: 1fr; } }
+
+  /* softer glow: lights up only close to the edge, narrower wedge, fainter halo */
+  .console::before, .console > .edge-light { opacity: calc((var(--edge) - 55) / 45 * .7); }
+  .console::before { padding: 1.5px;
+    mask: conic-gradient(from var(--angle), #000 12%, transparent 26%, transparent 74%, #000 88%),
+          linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: intersect, exclude; }
+  .console > .edge-light { inset: -24px;
+    mask: conic-gradient(from var(--angle), #000 1.5%, transparent 7%, transparent 93%, #000 98.5%); }
+  .console > .edge-light::before { inset: 24px;
+    box-shadow: 0 0 2px 0 rgb(var(--proj-rgb) / 35%), 0 0 8px 0 rgb(var(--proj-rgb) / 18%), 0 0 18px 1px rgb(var(--proj-rgb) / 8%); }
+
+  /* footer author block: photo beside name, one line about him, one link */
+  .author { display: flex; gap: 16px; align-items: flex-start; max-width: 420px; }
+  .author img { width: 56px; height: 56px; border-radius: 999px; object-fit: cover; flex: none;
+                border: 1px solid var(--rule-2); }
+  .author p { margin: 0; }
+  .author-name { font-weight: 700; font-size: 16px; color: var(--ink); }
+  .author-role { font-size: 14px; color: var(--ink-3); margin: 4px 0 10px !important; line-height: 1.5; }
+  .site-foot a.author-link { font-size: 14px; font-weight: 600; color: var(--ink);
+    text-decoration: underline; text-decoration-color: var(--proj); text-underline-offset: 4px; }
+  .site-foot a.author-link:hover { text-decoration-thickness: 2px; }
+  /* ---------------- this page: tokens and the live search box ---------------- */
+  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .scorer { background: var(--card); border: 1px solid var(--rule-2); border-radius: 12px; overflow: hidden; }
+  .scorer-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 14px;
+    border-bottom: 1px solid var(--rule); background: var(--sunk); }
+  .chips { margin-left: auto; display: flex; gap: 6px; flex-wrap: wrap; }
+  .chip { font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; padding: 3px 10px; border-radius: 999px;
+    border: 1px solid var(--rule-2); background: var(--card); color: var(--ink-2); }
+  .chip:hover { border-color: var(--ink); color: var(--ink); }
+  #q { display: block; width: 100%; font: inherit; font-size: 16px; padding: 9px 14px; border: 0;
+    border-bottom: 1px solid var(--rule); background: transparent; color: var(--ink); outline: none; border-radius: 0; }
+  #q:focus-visible { box-shadow: inset 0 0 0 2px var(--proj); }
+  .hits { list-style: none; margin: 0; padding: 0; min-height: 204px; }
+  .hits li { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 10px; align-items: center;
+    padding: 6px 14px; margin: 0; border-bottom: 1px solid var(--rule); font-size: 13.5px; line-height: 1.3; min-height: 34px; }
+  .hits li:last-child { border-bottom: 0; }
+  .hits .n { font-family: var(--serif); font-style: italic; color: var(--proj); font-size: 16px; }
+  .hits .t { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .hits .t small { color: var(--ink-3); margin-left: 6px; font-size: 12px; }
+  .hits .s { font-family: var(--mono); font-size: 12px; color: var(--ink-3); }
+  .hits .empty { display: block; color: var(--ink-3); border: 0; padding: 14px; }
+  ol { margin: 0 0 15px; padding-left: 21px; }
+  @media (max-width: 900px) { .hits { min-height: 0; } }
+
+</style>
+</head>
+<body>
+<canvas class="dot-field" aria-hidden="true"></canvas>
+
+<div class="bar">
+  <div class="wrap">
+    <a class="mark" href="https://johnandrei.vercel.app" aria-label="zeref. portfolio home">zeref<span>.</span></a>
+    <div class="brand"><span class="sep">/</span> Portfolio</div>
+    <div class="seg" role="group" aria-label="Reading level">
+      <button type="button" id="m-plain" aria-pressed="true">Simple</button>
+      <button type="button" id="m-expert" aria-pressed="false">Technical</button>
+    </div>
+    <button type="button" class="iconbtn" id="theme" aria-label="Switch colour theme">&#9680;</button>
+  </div>
+</div>
+
+<header class="hero">
+<div class="console">
+  <div class="console-body">
+    <div class="console-side">
+      <div class="hero-kick">
+        <p class="caps lined">The site and its chatbot</p>
+      </div>
+      <h1>Portfolio</h1>
+      <p class="spec it">React 18 &middot; Vite &middot; Vercel</p>
+  <p class="lede side-lede" data-mode="plain">
+    This is the website you are reading. Its chat window, zeref-bot, first looks up the
+    most relevant pieces of my own writing, then answers only from those. This page covers
+    how the lookup works, what keeps it standing, and where it is still weak.
+  </p>
+  <p class="lede side-lede" data-mode="expert">
+    A retrieval-augmented chatbot on a React site. A Vercel function runs hybrid search
+    (BM25 plus cosine, fused by reciprocal rank) over a prebuilt index of the site's own
+    content, grounds Azure OpenAI <code>gpt-5-mini</code> on the top 6 chunks and streams the
+    answer. Deadlines, a rate limit and a token budget keep it standing.
+  </p>
+
+      <dl class="specs">
+        <div><dt>Chunks in the index</dt><dd>274</dd></div>
+        <div><dt>Chunks read per question</dt><dd>6</dd></div>
+        <div><dt>Answer deadline</dt><dd>25 s</dd></div>
+        <div><dt>Per visitor</dt><dd>15 a day</dd></div>
+      </dl>
+      <div class="side-cta">
+        <a class="pill" href="https://johnandrei.vercel.app">Open the live site</a>
+        <p class="small muted">The chat button is bottom right. No login.</p>
+      </div>
+    </div>
+    <div class="console-main">
+      <p class="caps">What this project shows</p>
+      <p class="display">A portfolio that can answer questions about itself. <span class="it">And says so when it cannot.</span></p>
+      <ol class="steps">
+        <li><span class="it">01</span><b>Search</b>Find the pieces of the site that match the question.</li>
+        <li><span class="it">02</span><b>Ground</b>Hand the model only those pieces and the project list.</li>
+        <li><span class="it">03</span><b>Stream</b>Send the answer word by word, with a deadline.</li>
+      </ol>
+      <p class="caps try">The keyword half of the search, running live <span class="it">ask anything</span></p>
+  <div class="scorer">
+    <div class="scorer-head">
+      <p class="small muted" style="margin:0" id="kw-count">Loading the index&hellip;</p>
+      <div class="chips">
+        <button type="button" class="chip" data-q="what is FORGE?">What is FORGE?</button>
+        <button type="button" class="chip" data-q="receipts and checking the math">Receipts</button>
+        <button type="button" class="chip" data-q="dam water level forecast">Dams</button>
+      </div>
+    </div>
+    <label class="visually-hidden" for="q">Type a question about the portfolio</label>
+    <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Type a question, for example: which project reads receipts?">
+    <ol class="hits" id="hits" aria-live="polite"></ol>
+  </div>
+    </div>
+  </div>
+</div>
+</header>
+
+<div class="page-grid">
+<nav class="rail" aria-label="Chapters"><p class="caps rail-h">Contents</p></nav>
+<main>
+
+<section class="panel-sec" id="result">
+<div class="console">
+  <div class="console-head"><span class="step-no">01</span><span class="caps">The result</span></div>
+  <div class="console-body">
+    <div class="console-side"><div class="side-stick">
+    <h2 data-mode="plain">A keyword lookup alone finds the right page for all 40 test questions</h2>
+    <h2 data-mode="expert">Keyword mode: 40/40 in the top 6, 31/40 ranked first</h2>
+    </div></div>
+    <div class="console-main">
+
+  <div class="headline-num">
+    <span class="x">40/40</span>
+    <p>test questions where the right source reached the bot's top 6 chunks, using keyword search only.</p>
+  </div>
+
+  <p data-mode="plain">
+    I wrote 40 questions, each with the project or topic that holds the answer. Half name
+    the thing outright ("what is FORGE?"), half describe it ("which project tells real
+    photos from AI-generated ones?"). For each one I counted where the right source
+    showed up in the six chunks the bot gets to read.
+  </p>
+  <p data-mode="expert">
+    <code>scripts/eval-search.mjs</code> runs 40 fixed questions through
+    <code>api/_search.js</code>, the same code the live function imports, and counts a hit when
+    a chunk from the expected source is in the top 6. This page's numbers come from its
+    <code>--offline</code> mode: keyword (BM25) only, because the meaning and hybrid modes
+    need one embedding call to Azure.
+  </p>
+
+  <figure class="doc-fig">
+    <a href="img/keyword.png" class="fig-open"><img src="img/keyword.png" alt="Bar chart: 31 questions found the right chunk first, 4 second, 1 third, 2 fourth, 2 fifth, none missed" loading="lazy"></a>
+    <figcaption>Position of the first chunk from the right source, 40 questions, keyword search only.</figcaption>
+  </figure>
+
+  <div class="note warn">
+    <p class="kicker">What this number does not prove</p>
+    <p style="margin:0">
+      I wrote the questions myself and I know what is in the index, so they are friendlier than a stranger's.
+      I did <b>not</b> run the meaning or hybrid modes for this page, so I have no measured
+      claim that hybrid beats keyword. The comments in the code argue it should; the
+      script exists to check, and I found no recorded result of a full run in the repo.
+    </p>
+  </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="panel-sec" id="flow">
+<div class="console">
+  <div class="console-head"><span class="step-no">02</span><span class="caps">One question, start to finish</span></div>
+  <div class="console-body">
+    <div class="console-side"><div class="side-stick">
+    <h2 data-mode="plain">Look it up first, then answer</h2>
+    <h2 data-mode="expert">A single POST: sanitise, retrieve, ground, stream</h2>
+    </div></div>
+    <div class="console-main">
+
+  <div data-mode="plain">
+    <p>
+      When you press send, your question goes to a small program on Vercel. It does five
+      things in order.
+    </p>
+    <ol>
+      <li>Checks you have not asked too much already (5 a minute, 15 a day per visitor).</li>
+      <li>Keeps only your last 8 messages, cut to 500 characters each.</li>
+      <li>Searches my notes for the six pieces that best match your question.</li>
+      <li>Gives the model those pieces plus a short list of all 22 projects, and tells it to answer only about me.</li>
+      <li>Sends the reply back a few words at a time, so you are not staring at an empty box.</li>
+    </ol>
+    <p>
+      The Azure key lives only in that program. The browser never sees it.
+    </p>
+  </div>
+  <div data-mode="expert">
+    <p><code>api/chat.js</code> is 303 lines. One request goes through:</p>
+    <ol>
+      <li><b>Gate.</b> POST only (405 otherwise); in-memory per-IP buckets, 5 a minute and 15 a day (429).</li>
+      <li><b>Sanitise.</b> Last 8 turns, <code>user</code>/<code>assistant</code> roles only, 500 characters each. A <code>project</code> field is accepted only if it equals an existing card title, so a visitor cannot write into the system prompt through it.</li>
+      <li><b>Retrieve.</b> Embed the question (8 s deadline), run hybrid search, take 6 chunks. If embedding fails, keyword search answers alone.</li>
+      <li><b>Ground.</b> System prompt = persona rules, the slim project roster, and the 6 chunks. Called with <code>max_completion_tokens: 600</code> and <code>reasoning_effort: "minimal"</code>.</li>
+      <li><b>Stream.</b> Azure's server-sent events are unwrapped and only the text deltas are written, so the client appends bytes straight into the bubble.</li>
+    </ol>
+  </div>
+
+  <div class="note">
+    <p class="kicker">Where the model is told no</p>
+    <p style="margin:0" data-mode="plain">
+      The instructions say to answer only about me, keep it to a few sentences, never invent
+      facts, and suggest emailing me when it does not know. That is a request to the model,
+      not a lock. Section 07 lists what I have not tested.
+    </p>
+    <p style="margin:0" data-mode="expert">
+      Scope, length and "never invent facts" are system-prompt instructions, not enforced
+      constraints. The only hard limits are the ones in code: history length, token ceiling,
+      deadlines and the rate limit.
+    </p>
+  </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="panel-sec" id="search">
+<div class="console">
+  <div class="console-head"><span class="step-no">03</span><span class="caps">The search</span></div>
+  <div class="console-body">
+    <div class="console-side"><div class="side-stick">
+    <h2 data-mode="plain">Two ways of searching, merged into one list</h2>
+    <h2 data-mode="expert">BM25 and cosine similarity, fused with reciprocal rank fusion</h2>
+    </div></div>
+    <div class="console-main">
+
+  <div data-mode="plain">
+    <p>
+      Searching by <b>words</b> is good at exact names. "CORD" or "RA 10911" are rare, so a
+      page containing them is almost certainly the right one. It is bad at rewording: a
+      question that shares no words with the answer finds nothing.
+    </p>
+    <p>
+      Searching by <b>meaning</b> turns the question and every page into a list of numbers
+      that capture what they are about, then compares them. It handles rewording, and it
+      blurs exact names.
+    </p>
+    <p>
+      The bot runs both and merges the two ranked lists. A page earns points for its
+      position in each list, so a page that ranks well in both wins. Only positions are
+      used, so the two searches never need their scores matched up.
+    </p>
+  </div>
+  <div data-mode="expert">
+    <p>
+      <code>api/_search.js</code> (97 lines, no dependencies) builds a BM25 index at cold
+      start with the textbook constants <code>k1 = 1.2</code>, <code>b = 0.75</code>. Rare terms
+      get a high IDF, so exact names outrank common words.
+    </p>
+    <p>
+      The semantic side is cosine similarity between the query embedding
+      (<code>text-embedding-3-small</code>, 1,536 dimensions) and each stored vector. A
+      chunk with no vector, or a vector of a different length, is scored <code>-Infinity</code>
+      and can only be found by keywords.
+    </p>
+    <p>
+      The two rankings are merged with reciprocal rank fusion: each list contributes
+      <code>1 / (60 + rank)</code> per chunk and the sums are sorted. Rank-only fusion means
+      no score normalisation between BM25 and cosine.
+    </p>
+  </div>
+
+  <h3>The "ask about this project" buttons</h3>
+  <p data-mode="plain">
+    Each project card has an ask button. It sends the project's title along with the
+    question. The search then looks only inside that project's pages, and the project's
+    own summary card is always put first, so "what did it score?" is never answered from
+    the wrong project.
+  </p>
+  <p data-mode="expert">
+    A <code>focus</code> title restricts the candidate set to chunks whose title, source or first
+    300 characters contain the project key, falls back to everything if nothing matches, pins
+    the project's own card chunk to position 1, and prefixes the query with the title for both
+    searches.
+  </p>
+
+  <h3>Try the keyword half</h3>
+  <p>
+    The box at the top of this page runs the same BM25 code over the page's own copy of the
+    chunks (255 of the 274: the recruiter FAQ and the contact chunk are left out because they are
+    not shown on the site). It does not call any server.
+  </p>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="panel-sec" id="index">
+<div class="console">
+  <div class="console-head"><span class="step-no">04</span><span class="caps">The index</span></div>
+  <div class="console-body">
+    <div class="console-side"><div class="side-stick">
+    <h2 data-mode="plain">274 pieces of text, three quarters of them project write-ups</h2>
+    <h2 data-mode="expert">274 chunks, 74.6% of the text from 15 mirrored READMEs</h2>
+    </div></div>
+    <div class="console-main">
+
+  <p data-mode="plain">
+    A script, <code>npm run index</code>, reads everything the bot may talk about, cuts it into
+    pieces of about 900 characters (a few paragraphs), and asks Azure to turn each piece into
+    its list of numbers. The result is one file the serverless function loads at start-up.
+  </p>
+  <p data-mode="expert">
+    <code>scripts/build-index.mjs</code> gathers <code>src/data.js</code> (profile, 3 experience
+    entries, 22 projects, skills, certifications, education), the 2 files in
+    <code>knowledge/</code>, and 15 project READMEs mirrored under <code>source-assets/</code>.
+    Chunks target 900 characters with a 150 overlap, split on blank lines, embedded 16 at a
+    time. Output is <code>api/_index.json</code>: 7.9 MB, built 2026-11-16.
+  </p>
+
+  <figure class="doc-fig">
+    <a href="img/index.png" class="fig-open"><img src="img/index.png" alt="Two bar charts: chunks by source (227 readme, 22 project, 18 knowledge, 3 experience, 1 each of profile, skills, certifications, education) and each source's share of the text (readme 74.6 percent)" loading="lazy"></a>
+    <figcaption>What is in the index, counted from <code>api/_index.json</code>.</figcaption>
+  </figure>
+
+  <h3>Small fixes that came from real faults</h3>
+  <ul>
+    <li><b>Windows line endings.</b> A README saved with CRLF never matched the blank-line split and came back as one giant chunk. Line endings are normalised first.</li>
+    <li><b>Em dashes.</b> The mirrored READMEs are copies of the GitHub originals and contain them. Stripping in the chunker, the one funnel every source passes through, survives the next sync. The chat function also swaps any the model writes while streaming.</li>
+    <li><b>Rate-limited embeddings.</b> One 429 from Azure used to throw away a whole run of 250 chunks. The script now waits and retries up to 5 times.</li>
+    <li><b>An offline mode.</b> <code>--offline</code> re-syncs the text and reuses an old vector when a chunk is unchanged, so a typo fix needs no Azure call.</li>
+  </ul>
+
+  <div class="note warn">
+    <p class="kicker">The offline mode has a cost, and it shows</p>
+    <p style="margin:0">
+      A chunk whose text changed offline gets no vector. In the committed index, <b>14 of the
+      274 chunks have none</b> (the profile, the three experience entries, six project cards and
+      four FAQ chunks). Meaning search cannot see them; keyword search still can. Running
+      <code>npm run index</code> with the Azure variables set would fill them in.
+    </p>
+  </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="panel-sec" id="standing">
+<div class="console">
+  <div class="console-head"><span class="step-no">05</span><span class="caps">Keeping it standing</span></div>
+  <div class="console-body">
+    <div class="console-side"><div class="side-stick">
+    <h2 data-mode="plain">Every failure here was a real one</h2>
+    <h2 data-mode="expert">Deadlines, a token budget, and errors that finish the sentence</h2>
+    </div></div>
+    <div class="console-main">
+
+  <p data-mode="plain">
+    A chatbot on a free-tier budget fails in dull ways: a slow reply, a quota, a crash on
+    unexpected data. Each of these is a comment in the code that says what went wrong.
+  </p>
+  <p data-mode="expert">
+    Each item below is documented in a comment next to the fix in <code>api/chat.js</code>,
+    and the commit history carries the date.
+  </p>
+
+  <h3>A deadline on every call</h3>
+  <p>
+    Without one, a slow Azure response left the visitor watching a blinking cursor until Vercel
+    killed the function, with no reply and no error. Now the embedding call has 8 seconds and
+    the whole streamed answer has 25. A normal answer takes about 6 seconds (from the code
+    comment, not re-measured here).
+  </p>
+
+  <h3>A token budget the prompt must fit</h3>
+  <p>
+    The chat deployment is limited to 8,000 tokens a minute, and Azure counts the whole prompt
+    plus the answer ceiling up front. The full project descriptions came to about 6,000 tokens,
+    so one question booked about 8,700 and a second visitor in the same minute got "model
+    unavailable". The prompt now carries a slim roster (titles, headline metric, links) of all
+    22 projects and leaves the detail to the retrieved chunks.
+  </p>
+
+  <h3>A crash on data that changed shape</h3>
+  <p>
+    The function assumed every experience entry had a <code>bullets</code> list. When the
+    internship entry moved to <code>tracks</code>, the function failed to start
+    (<code>FUNCTION_INVOCATION_FAILED</code>) and the live chat was down. A helper now handles
+    both shapes. Fix: commit <code>ca5433a</code>, 2026-09-13.
+  </p>
+
+  <h3>An error after the answer has started</h3>
+  <p>
+    Once words are streaming, the status line is already sent, so a JSON error is impossible.
+    If the deadline hits mid-answer, the function writes "[answer cut off - took too long. try
+    again?]" into the same stream instead of failing twice. Before the stream starts, the
+    visitor gets one of four plain-English replies: rate limit reached, model unavailable, took too long, or something broke.
+  </p>
+
+  <h3>Only the first lines of defence are real</h3>
+  <p class="small muted">
+    The rate limit is a per-instance memory map: it resets on a cold start, and a visitor
+    routed to a different instance gets a fresh count. The code comment calls it best effort,
+    and the Azure quota is the hard cap behind it.
+  </p>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="panel-sec" id="ship">
+<div class="console">
+  <div class="console-head"><span class="step-no">06</span><span class="caps">Shipping the site</span></div>
+  <div class="console-body">
+    <div class="console-side"><div class="side-stick">
+    <h2 data-mode="plain">One config file decides what the browser is allowed to do</h2>
+    <h2 data-mode="expert">vercel.json: 5 response headers, 1 rewrite, 1 redirect, clean URLs</h2>
+    </div></div>
+    <div class="console-main">
+
+  <p data-mode="plain">
+    The site is a React app with one real page and one page per project. A small config
+    file tells Vercel how to serve it and adds a few safety headers to every response.
+  </p>
+  <p data-mode="expert">
+    <code>vercel.json</code> is 52 lines. <code>cleanUrls</code> is on. One rewrite sends any path
+    without a dot (and not under <code>api/</code>, <code>assets/</code> or <code>case-study</code>) to
+    <code>index.html</code>, which is how the single-page app's routes work. One permanent redirect
+    keeps an old project URL alive. This page is a real file at <code>/case-study/</code>, so the rewrite
+    names it as an exception rather than relying on file matching alone.
+  </p>
+
+  <div class="tw"><table>
+    <thead><tr><th>Header on every response</th><th>What it stops</th></tr></thead>
+    <tbody>
+      <tr><td><code>X-Content-Type-Options: nosniff</code></td><td>The browser guessing a file's type</td></tr>
+      <tr><td><code>X-Frame-Options: DENY</code></td><td>Another site putting this one in a frame</td></tr>
+      <tr><td><code>Content-Security-Policy: frame-ancestors 'none'</code></td><td>The same, in the modern form</td></tr>
+      <tr><td><code>Referrer-Policy: strict-origin-when-cross-origin</code></td><td>Leaking full URLs to other sites</td></tr>
+      <tr><td><code>Permissions-Policy: camera=(), microphone=(), geolocation=()</code></td><td>Using the camera, mic or location</td></tr>
+    </tbody>
+  </table></div>
+
+  <p>
+    A sixth header applies only to <code>/cv.pdf</code>: it forces a download named
+    <code>John-Andrei-Martinez-CV.pdf</code>, so a recruiter's saved copy has a proper name.
+  </p>
+
+  <h3>One page per project, for search engines</h3>
+  <p data-mode="plain">
+    Because the site is one app, Google once read every project URL as a copy of the home page.
+    After the normal build, <code>scripts/prerender-meta.mjs</code> writes a small HTML file for
+    each project with that project's own title and description, and a sitemap that lists them.
+  </p>
+  <p data-mode="expert">
+    The build is <code>vite build &amp;&amp; node scripts/prerender-meta.mjs</code>. The script
+    rewrites the head tags of <code>dist/index.html</code> once per project and throws if a tag it
+    expects is missing, so a renamed tag fails the build instead of shipping 22 pages with the
+    home page's metadata. Last build: 22 project pages and a 23-URL sitemap.
+  </p>
+
+  <div class="note">
+    <p class="kicker">What it is not</p>
+    <p style="margin:0">
+      The policy is <b>not</b> a full Content Security Policy: it only blocks framing, it does not
+      restrict where scripts or images load from. It is a short list of cheap, safe headers, not
+      a hardened setup.
+    </p>
+  </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="panel-sec" id="limits">
+<div class="console">
+  <div class="console-head"><span class="step-no">07</span><span class="caps">What it cannot do</span></div>
+  <div class="console-body">
+    <div class="console-side"><div class="side-stick">
+    <h2 data-mode="plain">No automated tests, and several things I have not measured</h2>
+    <h2 data-mode="expert">Counted gaps in verification</h2>
+    </div></div>
+    <div class="console-main">
+
+  <figure class="doc-fig">
+    <a href="img/parts.png" class="fig-open"><img src="img/parts.png" alt="Table of the seven files that make up the chatbot and delivery, with their line counts" loading="lazy"></a>
+    <figcaption>The moving parts. 303 lines of function, 97 of search, 196 to build the index.</figcaption>
+  </figure>
+
+  <ul>
+    <li><b>There is no test suite.</b> The repo has no test files and <code>package.json</code> has no test script. The only automated check of the chatbot is the 40-question search script, run by hand.</li>
+    <li><b>Hybrid is unproven here.</b> Only keyword mode was run for this page. The meaning and hybrid numbers need an Azure key and are not recorded in the repo.</li>
+    <li><b>The question set is mine.</b> 40 questions, written by the person who built the index, with the answer's source named. It measures "did the right source reach the bot", not "was the answer correct".</li>
+    <li><b>Answer quality is unmeasured.</b> Nothing scores whether a reply is faithful or complete. The "answer only about Andrei" rule is a prompt, not a guard.</li>
+    <li><b>The index can go stale.</b> It was built on 2026-11-16; <code>src/data.js</code> has changed since. Edit content, then run <code>npm run index</code> and commit the file, or the bot answers from old text.</li>
+    <li><b>The README is out of date on size.</b> It says about 77 KB of gzipped JavaScript. The current build's main chunk alone is 105 KB gzipped (296 KB raw), and the React and motion chunks add 45 KB and 35 KB.</li>
+    <li><b>The rate limit resets</b> on a cold start and is per instance.</li>
+  </ul>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="panel-sec" id="repro">
+<div class="console">
+  <div class="console-head"><span class="step-no">08</span><span class="caps">Run it yourself</span></div>
+  <div class="console-body">
+    <div class="console-side"><div class="side-stick">
+    <h2>Run it yourself</h2>
+    </div></div>
+    <div class="console-main">
+
+  <h3>The site</h3>
+  <pre><code>git clone https://github.com/Zeref538/portfolio &amp;&amp; cd portfolio
+npm install
+npm run dev       # http://localhost:5173
+npm run build     # vite build, then one HTML page per project</code></pre>
+
+  <h3>The search check, no key needed</h3>
+  <pre><code>node scripts/eval-search.mjs --offline   # keyword mode, writes public/case-study/data/
+python scripts/make_figures.py           # redraws the three images on this page</code></pre>
+
+  <h3>The full check and the index, with an Azure key</h3>
+  <pre><code>node --env-file=.env.local scripts/eval-search.mjs   # keyword, meaning and hybrid
+npm run index                                         # rebuild api/_index.json</code></pre>
+  <p class="small muted">
+    <b>Stack:</b> React 18, Vite, GSAP, a Vercel serverless function, Azure OpenAI
+    (<code>gpt-5-mini</code> for chat, <code>text-embedding-3-small</code> for meaning search).
+    The key is read from the server's environment only; nothing in this repo contains it.
+  </p>
+    </div>
+  </div>
+</div>
+</section>
+
+</main>
+</div>
+
+<section class="closing">
+  <p class="display closing-line">A portfolio you can ask. <span class="it">With its limits written down.</span></p>
+</section>
+
+<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <div>
+      <div class="author">
+        <img src="img/john.jpg" alt="" width="56" height="56">
+        <div>
+          <p class="author-name">John Andrei Martinez</p>
+          <p class="author-role">Builds and measures small language models. This page is one of his case studies.</p>
+          <a class="author-link" href="https://johnandrei.vercel.app">Visit my portfolio</a>
+        </div>
+      </div>
+    </div>
+    <nav aria-label="More">
+      <p class="foot-h">This project</p>
+      <a href="https://github.com/Zeref538/portfolio">Source code</a>
+      <a href="https://johnandrei.vercel.app">Live site</a>
+    </nav>
+    <nav aria-label="Elsewhere">
+      <p class="foot-h">More work</p>
+      <a href="https://johnandrei.vercel.app">Portfolio</a>
+      <a href="https://github.com/Zeref538">GitHub</a>
+    </nav>
+  </div>
+  <div class="foot-strip caps">
+    <span>Portfolio case study</span><span>React &middot; Vite &middot; Vercel &middot; Azure OpenAI</span><span>Index built 2026-11-16</span>
+  </div>
+  <div class="wrap foot-base small">
+    Fonts: Schibsted Grotesk, Newsreader and Sora, SIL OFL.
+  </div>
+</footer>
+
+<script>
+/* ---------- live keyword search: the same BM25 as api/_search.js, run on this page's copy of the chunks ---------- */
+const K1 = 1.2, B = 0.75;
+const words = s => (s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").match(/[a-z0-9]+/g) || []);
+let KW = null, CH = [];
+function buildKw(records) {
+  const docs = records.map(r => {
+    const tf = new Map(); let len = 0;
+    for (const w of words(r.t + " " + r.x)) { tf.set(w, (tf.get(w) || 0) + 1); len++; }
+    return { tf, len };
+  });
+  const df = new Map();
+  for (const d of docs) for (const w of d.tf.keys()) df.set(w, (df.get(w) || 0) + 1);
+  return { docs, df, avg: docs.reduce((s, d) => s + d.len, 0) / docs.length, n: docs.length };
+}
+function search(query) {
+  const q = [...new Set(words(query))];
+  return KW.docs.map((d, i) => {
+    let s = 0;
+    for (const w of q) {
+      const f = d.tf.get(w); if (!f) continue;
+      const idf = Math.log(1 + (KW.n - KW.df.get(w) + 0.5) / (KW.df.get(w) + 0.5));
+      s += idf * ((f * (K1 + 1)) / (f + K1 * (1 - B + (B * d.len) / KW.avg)));
+    }
+    return [i, s];
+  }).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]).slice(0, 6);
+}
+const qBox = document.getElementById("q"), hitsEl = document.getElementById("hits"), countEl = document.getElementById("kw-count");
+function showHits() {
+  hitsEl.replaceChildren();
+  if (!KW) return;
+  const text = qBox.value.trim();
+  const rows = text ? search(text) : [];
+  if (!rows.length) {
+    const li = document.createElement("li"); li.className = "empty";
+    li.textContent = text ? "No chunk shares a word with that question. Keyword search alone would hand the bot nothing." : "The six best chunks appear here.";
+    hitsEl.appendChild(li); return;
+  }
+  rows.forEach(([i, s], k) => {
+    const r = CH[i], li = document.createElement("li");
+    const n = document.createElement("span"); n.className = "n"; n.textContent = k + 1;
+    const t = document.createElement("span"); t.className = "t"; t.textContent = r.t;
+    const src = document.createElement("small"); src.textContent = r.s; t.appendChild(src);
+    const sc = document.createElement("span"); sc.className = "s"; sc.textContent = s.toFixed(1);
+    li.append(n, t, sc); hitsEl.appendChild(li);
+  });
+}
+qBox.addEventListener("input", showHits);
+document.querySelectorAll(".chip").forEach(b => b.addEventListener("click", () => { qBox.value = b.dataset.q; showHits(); }));
+fetch("data/chunks.json").then(r => r.json()).then(d => {
+  CH = d; KW = buildKw(d);
+  countEl.textContent = d.length + " chunks loaded, searched in your browser";
+  qBox.value = "what is FORGE?"; showHits();
+}).catch(() => { countEl.textContent = "Could not load the chunks."; });
+
+
+/* ---------- controls ---------- */
+const root = document.documentElement;
+function setView(v) {
+  root.dataset.view = v;
+  document.getElementById("m-plain").setAttribute("aria-pressed", v === "plain");
+  document.getElementById("m-expert").setAttribute("aria-pressed", v === "expert");
+  try { localStorage.setItem("pf-view", v); } catch (e) {}
+}
+document.getElementById("m-plain").addEventListener("click", () => setView("plain"));
+document.getElementById("m-expert").addEventListener("click", () => setView("expert"));
+
+document.getElementById("theme").addEventListener("click", () => {
+  const dark = matchMedia("(prefers-color-scheme: dark)").matches;
+  const cur = root.dataset.theme || (dark ? "dark" : "light");
+  const next = cur === "dark" ? "light" : "dark";
+  root.dataset.theme = next;
+  try { localStorage.setItem("pf-theme", next); } catch (e) {}
+});
+
+try {
+  const v = localStorage.getItem("pf-view"); if (v) setView(v);
+  const t = localStorage.getItem("pf-theme"); if (t) root.dataset.theme = t;
+} catch (e) {}
+
+// Chapter rail: built from each section's label, current one highlighted.
+(() => {
+  const rail = document.querySelector(".rail");
+  const secs = [...document.querySelectorAll("main section[id]")];
+  const links = secs.map(sec => {
+    const no = sec.querySelector(".console-head .step-no");
+    const title = sec.querySelector(".console-head .caps");
+    if (!no || !title) return null;
+    const a = document.createElement("a");
+    a.href = "#" + sec.id;
+    a.innerHTML = `<span>${no.textContent.trim()}</span>${title.textContent.trim()}`;
+    rail.appendChild(a);
+    return [sec, a];
+  }).filter(Boolean);
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    links.forEach(([sec, a]) => a.setAttribute("aria-current", sec === e.target));
+  }), { rootMargin: "-45% 0px -50% 0px" });
+  links.forEach(([sec]) => io.observe(sec));
+})();
+
+// Border glow: same maths as the portfolio's BorderGlow.jsx, one listener for every card.
+document.querySelectorAll(".console").forEach(card => {
+  card.prepend(Object.assign(document.createElement("span"), { className: "edge-light" }));
+  card.addEventListener("pointermove", e => {
+    const r = card.getBoundingClientRect();
+    const dx = e.clientX - r.left - r.width / 2, dy = e.clientY - r.top - r.height / 2;
+    // 0 at the centre, 1 on the edge, whichever edge is nearer in proportion
+    const edge = Math.min(Math.max(Math.abs(dx) / (r.width / 2), Math.abs(dy) / (r.height / 2)), 1);
+    let angle = Math.atan2(dy, dx) * 180 / Math.PI + 90;
+    if (angle < 0) angle += 360;
+    card.style.setProperty("--edge", (edge * 100).toFixed(1));
+    card.style.setProperty("--angle", angle.toFixed(1) + "deg");
+  });
+});
+
+// Dot field: a grid of dots that grow, turn lime and lean toward the pointer.
+// Same approach as the portfolio's ParticleField.jsx; sleeps when the pointer is still.
+(() => {
+  const canvas = document.querySelector(".dot-field");
+  const ctx = canvas.getContext("2d");
+  const dpr = Math.min(devicePixelRatio || 1, 2), GAP = 22, RADIUS = 140;
+  let dots = [], mouse = { x: -9999, y: -9999 }, raf = null, idle = 0, colours;
+  const readColours = () => {
+    const cs = getComputedStyle(document.documentElement);
+    colours = { dot: cs.getPropertyValue("--dot").trim() || "rgba(28,25,23,.13)",
+                hot: cs.getPropertyValue("--proj").trim() || "#3f6b00" };
+  };
+  const build = () => {
+    canvas.width = innerWidth * dpr; canvas.height = innerHeight * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    dots = [];
+    for (let x = GAP / 2; x < innerWidth; x += GAP)
+      for (let y = GAP / 2; y < innerHeight; y += GAP) dots.push({ ox: x, oy: y, x, y });
+  };
+  const draw = () => {
+    ctx.clearRect(0, 0, innerWidth, innerHeight);
+    let moving = false;
+    for (const d of dots) {
+      const dx = mouse.x - d.ox, dy = mouse.y - d.oy, dist = Math.hypot(dx, dy);
+      const t = dist < RADIUS ? 1 - dist / RADIUS : 0;           // 0 far away, 1 under the pointer
+      const tx = d.ox + dx * 0.08 * t, ty = d.oy + dy * 0.08 * t;
+      d.x += (tx - d.x) * 0.2; d.y += (ty - d.y) * 0.2;
+      if (Math.abs(tx - d.x) > 0.05 || Math.abs(ty - d.y) > 0.05) moving = true;
+      const size = 2 + t * 2;
+      ctx.globalAlpha = t ? 0.35 + t * 0.65 : 1;
+      ctx.fillStyle = t ? colours.hot : colours.dot;
+      ctx.beginPath(); ctx.arc(d.x, d.y, size / 2, 0, 7); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    idle = mouse.x === -9999 && !moving ? idle + 1 : 0;
+    raf = idle > 30 ? null : requestAnimationFrame(draw);
+  };
+  const wake = () => { if (raf === null) raf = requestAnimationFrame(draw); };
+  readColours(); build(); draw();
+  addEventListener("resize", () => { build(); wake(); });
+  // theme switch changes the colours: re-read them
+  new MutationObserver(() => { readColours(); wake(); })
+    .observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;   // static dots only
+  addEventListener("pointermove", e => { mouse.x = e.clientX; mouse.y = e.clientY; wake(); }, { passive: true });
+  document.addEventListener("pointerleave", () => { mouse.x = mouse.y = -9999; });
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) wake(); });
+})();
+</script>
+</body>
+</html>

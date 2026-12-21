@@ -2,6 +2,8 @@
 
 **Live site: [johnandrei.vercel.app](https://johnandrei.vercel.app)**
 
+**Case study: [johnandrei.vercel.app/case-study/](https://johnandrei.vercel.app/case-study/)** (how the chatbot and the site work, with the limits written down)
+
 AI/ML portfolio with an "ML terminal" personality - boot log, CRT scanlines, tmux-style status bar - and **zeref-bot**, a **RAG** chatbot (Azure OpenAI gpt-5-mini) that answers recruiter questions about me by retrieving over an embedded index of the whole site - projects, READMEs, and a recruiter FAQ - served through a rate-limited Vercel serverless function.
 
 React 18 + Vite, no UI libraries, ~77 KB gzipped JS.

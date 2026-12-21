@@ -4,8 +4,10 @@
 // top 6 chunks, which is what the bot actually gets to read.
 //
 //   node --env-file=.env.local scripts/eval-search.mjs
+//   node scripts/eval-search.mjs --offline   (keyword mode only, no Azure; writes public/case-study/data/)
 //
 // Needs the Azure key only to embed the 40 questions (one batched call).
+import fs from "node:fs";
 import { createRequire } from "node:module";
 import { buildKeywordIndex, search, projectKey, belongs } from "../api/_search.js";
 
@@ -67,25 +69,28 @@ const hit = (rec, want) =>
 const endpoint = process.env.AZURE_OPENAI_ENDPOINT?.replace(/\/$/, "");
 const key = process.env.AZURE_OPENAI_KEY;
 const dep = process.env.AZURE_OPENAI_EMBED_DEPLOYMENT || "text-embedding-3-small";
-if (!endpoint || !key) {
-  console.error("Missing AZURE_OPENAI_ENDPOINT / AZURE_OPENAI_KEY. Run with --env-file=.env.local");
+const offline = process.argv.includes("--offline");
+if (!offline && (!endpoint || !key)) {
+  console.error("Missing AZURE_OPENAI_ENDPOINT / AZURE_OPENAI_KEY. Run with --env-file=.env.local, or pass --offline");
   process.exit(1);
 }
-const r = await fetch(`${endpoint}/openai/deployments/${dep}/embeddings?api-version=2024-02-01`, {
+const r = offline ? null : await fetch(`${endpoint}/openai/deployments/${dep}/embeddings?api-version=2024-02-01`, {
   method: "POST",
   headers: { "Content-Type": "application/json", "api-key": key },
   body: JSON.stringify({ input: QUESTIONS.map(([q]) => q) }),
 });
-if (!r.ok) throw new Error(`embed ${r.status}: ${(await r.text()).slice(0, 200)}`);
-const vecs = (await r.json()).data.sort((a, b) => a.index - b.index).map((d) => d.embedding);
+if (r && !r.ok) throw new Error(`embed ${r.status}: ${(await r.text()).slice(0, 200)}`);
+const vecs = r ? (await r.json()).data.sort((a, b) => a.index - b.index).map((d) => d.embedding) : [];
 
-const modes = ["keyword", "meaning", "hybrid"];
+const modes = offline ? ["keyword"] : ["keyword", "meaning", "hybrid"];
+const perQuestion = [];
 const score = Object.fromEntries(modes.map((m) => [m, { hit: 0, first: 0 }]));
 const misses = Object.fromEntries(modes.map((m) => [m, []]));
 QUESTIONS.forEach(([q, want], i) => {
   for (const m of modes) {
     const top = search(records, kw, q, vecs[i], { mode: m, k: 6 });
     const at = top.findIndex((rec) => hit(rec, want));
+    if (offline) perQuestion.push({ q, want, rank: at < 0 ? null : at + 1 });
     if (at >= 0) score[m].hit++;
     if (at === 0) score[m].first++;
     else if (at < 0) misses[m].push(q);
@@ -97,3 +102,12 @@ console.log(`\n${n} questions, ${records.length} chunks. "in top 6" = the answer
 console.log("mode      in top 6        ranked first");
 for (const m of modes) console.log(`${m.padEnd(9)} ${String(score[m].hit).padStart(2)}/${n} (${Math.round((100 * score[m].hit) / n)}%)    ${String(score[m].first).padStart(2)}/${n}`);
 for (const m of modes) if (misses[m].length) console.log(`\n${m} missed:\n  - ${misses[m].join("\n  - ")}`);
+
+if (offline) {
+  const out = new URL("../public/case-study/data/keyword-eval.json", import.meta.url);
+  fs.mkdirSync(new URL(".", out), { recursive: true });
+  fs.writeFileSync(out, JSON.stringify({ mode: "keyword", k: 6, chunks: records.length, questions: perQuestion }, null, 1) + "\n");
+  // the page's live search box reads this: chunk text without the 1,536-number vectors,
+  // and without the private-ish FAQ and contact chunks, which are not on the public site
+  fs.writeFileSync(new URL("chunks.json", out), JSON.stringify(records.filter((r) => r.source !== "profile" && !r.source.startsWith("knowledge/")).map((r) => ({ s: r.source, t: r.title, x: r.text }))));
+}
