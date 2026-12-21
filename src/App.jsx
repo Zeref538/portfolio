@@ -567,7 +567,7 @@ export default function App() {
           <TypedPrompt text="zeref@portfolio:~$ whoami" />
           <h1>
             <StrokeText text={profile.name.split(" ").slice(0, -1).join(" ")} />{" "}
-            <StrokeText text={profile.name.split(" ").slice(-1)[0]} delay={0.35} onDone={() => setNameDone(true)} />
+            <StrokeText text={profile.name.split(" ").slice(-1)[0]} delay={0.15} onDone={() => setNameDone(true)} />
             {nameDone && <span className="name-caret" aria-hidden="true" />}
             <br />
             <span className="role-line">

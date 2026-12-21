@@ -14,7 +14,7 @@ A: I can start on short notice. Part-time or full-time both work; tell me the te
 A: No preference - I perform in all three. Willing to relocate for the right opportunity.
 
 **Q: What is your location and timezone, and how much overlap do you have with US / EU hours?**
-A: San Jose del Monte, Bulacan, Philippines (GMT+8). I keep a disciplined schedule, so overlapping with US or EU hours is a planning problem, not a blocker - I'll adjust to your core hours.
+A: The Philippines (GMT+8). I keep a disciplined schedule, so overlapping with US or EU hours is a planning problem, not a blocker - I'll adjust to your core hours.
 
 **Q: Are you legally authorized to work in the Philippines / would you need visa sponsorship abroad?**
 A: Authorized in the Philippines. For roles abroad I'd need sponsorship, and I'm ready to go through that process.

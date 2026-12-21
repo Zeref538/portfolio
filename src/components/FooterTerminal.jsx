@@ -60,7 +60,7 @@ export default function FooterTerminal() {
 
         <div className="ft-bottom">
           <span className="ft-copy">
-            © {new Date().getFullYear()} {profile.name} · Bulacan, PH
+            © {new Date().getFullYear()} {profile.name} · Philippines
           </span>
           <div className="ft-links">
             {github && (

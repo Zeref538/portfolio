@@ -268,3 +268,18 @@ html.intro .hero .container > h1 { animation: none; }
 /* section rail: the fill glides to the next dot instead of jumping */
 .section-rail::after { transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
 @media (prefers-reduced-motion: reduce) { .section-rail::after { transition: none; } }
+
+/* the loading screen is the wait: hero lines fade in quickly right after it */
+html.intro .hero .container > * { animation-duration: 0.5s; }
+html.intro .hero .container > :nth-child(1) { animation-delay: 0s; }
+html.intro .hero .container > :nth-child(2) { animation-delay: 0.05s; }
+html.intro .hero .container > :nth-child(3) { animation-delay: 0.1s; }
+html.intro .hero .container > :nth-child(5) { animation-delay: 0.15s; }
+html.intro .hero .container > :nth-child(6) { animation-delay: 0.2s; }
+
+/* About: both cards share one width, and the left card stretches to the chat's height */
+.about-grid { grid-template-columns: 1fr 1fr; }
+.about-text { display: flex; flex-direction: column; }
+.about-text > .edu-glow { flex: 1; }
+.about-text > .edu-glow .border-glow-inner, .about-text > .edu-glow .edu-card { height: 100%; }
+@media (max-width: 900px) { .about-grid { grid-template-columns: 1fr; } }

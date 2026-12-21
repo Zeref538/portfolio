@@ -1,7 +1,7 @@
 # About John Andrei Martinez
 
 John Andrei Martinez is a Computer Science student at Our Lady of Fatima University, based
-in San Jose del Monte, Bulacan, Philippines. He works across AI/ML - RAG, forecasting,
+in the Philippines. He works across AI/ML - RAG, forecasting,
 computer vision, data analytics, and full-stack products - and cares about shipping complete
 systems, not just training models: he owns the whole pipeline from data through modeling,
 evaluation, and deployment.

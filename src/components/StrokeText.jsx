@@ -15,9 +15,9 @@ const StrokeText = ({
   strokeColor = '#A78BFA',
   fillColor = 'currentColor',
   strokeWidth = 1.2,
-  drawDuration = 1.3,
+  drawDuration = 0.8,
   fillDelay = 0,
-  stagger = 0.04,
+  stagger = 0.025,
   delay = 0,
   fontSize = 128,
   fontWeight = 700,
@@ -85,8 +85,8 @@ const StrokeText = ({
     // outline fades so no hairline is left around the solid letters.
     const fillAt = drawDuration * 0.55 + fillDelay;
     tl.to(strokes, { strokeDashoffset: 0, duration: drawDuration, ease: 'power3.inOut', stagger }, 0);
-    tl.to(wipe, { attr: frames.end, duration: 1, ease: 'power3.inOut' }, fillAt);
-    tl.to(strokes, { strokeOpacity: 0, duration: 0.6, ease: 'power1.out' }, fillAt + 0.7);
+    tl.to(wipe, { attr: frames.end, duration: 0.6, ease: 'power3.inOut' }, fillAt);
+    tl.to(strokes, { strokeOpacity: 0, duration: 0.35, ease: 'power1.out' }, fillAt + 0.45);
     return () => { mo.disconnect(); tl.kill(); };
   }, [box, dash, drawDuration, fillDelay, stagger, delay]);
 

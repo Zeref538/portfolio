@@ -8,7 +8,7 @@ export const profile = {
   role: "AI/ML Engineer",
   tagline:
     "Computer Science student building AI/ML systems end-to-end - agentic AI and RAG, LLMs written from scratch and fine-tuned, forecasting and computer vision - then shipped as full-stack apps and automation that keep running without me.",
-  location: "San Jose del Monte, Bulacan",
+  location: "Philippines",
   photo: "/john-andrei-martinez.jpg",
   email: "martinezjandrei8425@gmail.com",
   links: [
