@@ -197,24 +197,52 @@ body.custom-cursor:has(.cursor-ring.hovering, .cursor-ring.linking) .cursor-dot 
 /* project hover: slower, softer grow and shrink in both directions */
 .pj3-glow { transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); will-change: transform; }
 
-/* phone nav: section links replace the social icons (those stay in the contact section) */
-.nav-sections { display: none; }
+/* phone nav: logo, a menu button naming the current section, theme switch.
+   The button opens a panel of big, thumb-sized section links. */
+.nav-menu-btn, .nav-menu { display: none; }
 @media (max-width: 680px) {
   .nav-bar .nav-icon:not(.nav-theme) { display: none; }
-  .nav-sections { display: flex; flex: 1; min-width: 0; gap: 2px; overflow-x: auto; scrollbar-width: none; }
-  .nav-sections::-webkit-scrollbar { display: none; }
-  /* soft fade on both edges hints the row scrolls sideways */
-  .nav-sections { mask-image: linear-gradient(90deg, transparent, #000 10px, #000 calc(100% - 14px), transparent); }
-  .nav-bar { gap: 8px; }
-  .nav-sections { gap: 0; }
-  .nav-actions { flex: none; order: 2; }
-  .nav-sections { order: 1; }
   .nav-glow, .nav-glow .border-glow-inner, .nav-bar { width: 100%; min-width: 0; box-sizing: border-box; }
+  .nav-bar { gap: 10px; padding: 0 6px 0 14px; }
   .nav-logo { font-size: 15px; }
-  .nav-bar { padding: 0 4px 0 12px; }
-  .nav-sections a { flex: none; padding: 5px 3px; border-radius: 6px; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: -0.02em; color: var(--text-muted); text-decoration: none; transition: color 0.25s var(--ease), background 0.25s var(--ease); }
-  .nav-sections a.current { color: var(--accent); background: var(--accent-dim); }
+  .nav-actions { flex: none; order: 2; }
+
+  .nav-menu-btn {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    order: 1; flex: 1; min-width: 0; height: 36px; margin-left: 4px; padding: 0 12px;
+    border: 1px solid var(--border); border-radius: 10px; background: var(--accent-dim);
+    color: var(--text); font: 500 12.5px var(--font-mono); cursor: pointer;
+  }
+  .nav-menu-cur { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .nav-menu-cur::before { content: "~/"; color: var(--accent); }
+  .nav-menu-bars { position: relative; width: 14px; height: 10px; flex: none; }
+  .nav-menu-bars i { position: absolute; left: 0; width: 100%; height: 1.5px; border-radius: 2px; background: currentColor; transition: transform 0.3s var(--ease), top 0.3s var(--ease); }
+  .nav-menu-bars i:first-child { top: 1px; }
+  .nav-menu-bars i:last-child { top: 7px; }
+  .nav-menu-btn.open .nav-menu-bars i:first-child { top: 4px; transform: rotate(45deg); }
+  .nav-menu-btn.open .nav-menu-bars i:last-child { top: 4px; transform: rotate(-45deg); }
+
+  .nav-menu {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+    margin-top: 8px; padding: 8px; border: 1px solid var(--border); border-radius: 16px;
+    background: color-mix(in srgb, var(--bg) 97%, transparent);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 18px 40px -18px rgb(0 0 0 / 0.5);
+    animation: nav-menu-in 0.28s var(--ease);
+  }
+  .nav-menu[hidden] { display: none; }
+  .nav-menu a {
+    display: flex; align-items: center; min-height: 46px; padding: 0 14px; border-radius: 10px;
+    font: 500 14px var(--font-mono); color: var(--text-muted); text-decoration: none;
+    transition: color 0.2s var(--ease), background 0.2s var(--ease);
+  }
+  .nav-menu a::before { content: "❯"; margin-right: 8px; color: var(--accent); opacity: 0.4; }
+  .nav-menu a:active, .nav-menu a:hover { background: var(--accent-dim); color: var(--text); }
+  .nav-menu a.current { color: var(--accent); background: var(--accent-dim); }
+  .nav-menu a.current::before { opacity: 1; }
 }
+@keyframes nav-menu-in { from { opacity: 0; transform: translateY(-6px); } }
+@media (prefers-reduced-motion: reduce) { .nav-menu { animation: none; } }
 
 /* About photo: a small grow on hover, in place */
 .about-photo { transition: transform 0.45s var(--ease); }
@@ -223,3 +251,6 @@ body.custom-cursor:has(.cursor-ring.hovering, .cursor-ring.linking) .cursor-dot 
 .about-chat > * { transition: transform 0.45s var(--ease); }
 .about-chat > *:hover { transform: translate3d(0, 0, 0.01px) scale(1.02); }
 @media (prefers-reduced-motion: reduce) { .about-photo:hover, .about-chat > *:hover { transform: none; } }
+
+/* phone: give the About chat room to breathe (was 340px tall) */
+@media (max-width: 680px) { .about-chat .chat-terminal:not(.chat-min) { min-height: min(560px, 72vh); } }

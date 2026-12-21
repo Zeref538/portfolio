@@ -22,8 +22,11 @@ const StrokeText = ({
   fontSize = 128,
   fontWeight = 700,
   letterSpacing = -2.56,
-  className = ''
+  className = '',
+  onDone
 }) => {
+  const onDoneRef = useRef(onDone);
+  onDoneRef.current = onDone;
   const rootRef = useRef(null);
   const strokeTextRef = useRef(null);
   const wipeRectRef = useRef(null);
@@ -65,12 +68,13 @@ const StrokeText = ({
     if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
       gsap.set(strokes, { strokeDasharray: dash, strokeDashoffset: 0, strokeOpacity: 0 });
       gsap.set(wipe, { attr: frames.end });
+      onDoneRef.current?.();
       return undefined;
     }
 
     gsap.set(strokes, { strokeDasharray: dash, strokeDashoffset: dash });
     gsap.set(wipe, { attr: frames.start });
-    const tl = gsap.timeline({ delay, paused: true });
+    const tl = gsap.timeline({ delay, paused: true, onComplete: () => onDoneRef.current?.() });
     // index.html's boot screen covers the hero until it drops these classes from <html>.
     const html = document.documentElement;
     const booting = () => html.classList.contains('pre-intro') || html.classList.contains('loading');

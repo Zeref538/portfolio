@@ -331,12 +331,16 @@ function ThemeToggle() {
 
 export default function App() {
   const [activeSection, setActiveSection] = useState("");
-  // phone nav: slide the current section's link into view when it changes
+  // phone nav: the section menu, closed by Escape or picking a link
+  const [menuOpen, setMenuOpen] = useState(false);
   useEffect(() => {
-    const row = document.querySelector(".nav-sections");
-    const cur = row?.querySelector(".current");
-    if (row && cur) row.scrollTo({ left: cur.offsetLeft - (row.clientWidth - cur.offsetWidth) / 2, behavior: "smooth" });
-  }, [activeSection]);
+    if (!menuOpen) return;
+    const onKey = (e) => e.key === "Escape" && setMenuOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [menuOpen]);
+  // the role line waits until the name has finished drawing
+  const [nameDone, setNameDone] = useState(false);
   // Sections start at a guessed height (content-visibility in theme-mix.css) and
   // grow to their real one as you scroll. ScrollTrigger only re-measures on a
   // window resize, so without this the contact heading's animation fired at the
@@ -453,14 +457,17 @@ export default function App() {
             <a href="#" className="nav-logo">
               zeref<span>.</span>
             </a>
-            {/* phone only: section links take the place of the social icons */}
-            <div className="nav-sections">
-              {NAV.map(([label, href]) => (
-                <a key={href} href={href} className={href === activeSection ? "current" : ""}>
-                  {label === "Experience" ? "Work" : label === "Certifications" ? "Certs" : label}
-                </a>
-              ))}
-            </div>
+            {/* phone only: a menu button that names the current section */}
+            <button
+              type="button"
+              className={`nav-menu-btn ${menuOpen ? "open" : ""}`}
+              aria-expanded={menuOpen}
+              aria-controls="nav-menu"
+              onClick={() => setMenuOpen((o) => !o)}
+            >
+              <span className="nav-menu-cur">{(NAV.find(([, h]) => h === activeSection) || ["Menu"])[0]}</span>
+              <span className="nav-menu-bars" aria-hidden="true"><i /><i /></span>
+            </button>
             <div className="nav-actions">
               <ThemeToggle />
               <a
@@ -505,6 +512,13 @@ export default function App() {
             </div>
           </div>
         </BorderGlow>
+        <div id="nav-menu" className={`nav-menu ${menuOpen ? "open" : ""}`} hidden={!menuOpen}>
+          {NAV.map(([label, href]) => (
+            <a key={href} href={href} className={href === activeSection ? "current" : ""} onClick={() => setMenuOpen(false)}>
+              {label}
+            </a>
+          ))}
+        </div>
       </nav>
 
       <StatusBar section={activeSection} />
@@ -552,7 +566,7 @@ export default function App() {
           <TypedPrompt text="zeref@portfolio:~$ whoami" />
           <h1>
             <StrokeText text={profile.name.split(" ").slice(0, -1).join(" ")} />{" "}
-            <StrokeText text={profile.name.split(" ").slice(-1)[0]} delay={0.35} />
+            <StrokeText text={profile.name.split(" ").slice(-1)[0]} delay={0.35} onDone={() => setNameDone(true)} />
             <span className="name-caret" aria-hidden="true" />
             <br />
             <span className="role-line">
@@ -560,7 +574,8 @@ export default function App() {
                 <span className="rotating-placeholder" aria-hidden="true">
                   Machine Learning Engineer
                 </span>
-                <RotatingText
+                {nameDone && <RotatingText
+                animatePresenceInitial
                 texts={[
                   "Data Analyst",
                   "AI Engineer",
@@ -575,7 +590,7 @@ export default function App() {
                 splitLevelClassName="rotating-role-split"
                 transition={{ type: "spring", damping: 30, stiffness: 400 }}
                   rotationInterval={4200}
-                />
+                />}
               </span>
             </span>
           </h1>
