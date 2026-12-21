@@ -567,7 +567,7 @@ export default function App() {
           <h1>
             <StrokeText text={profile.name.split(" ").slice(0, -1).join(" ")} />{" "}
             <StrokeText text={profile.name.split(" ").slice(-1)[0]} delay={0.35} onDone={() => setNameDone(true)} />
-            <span className="name-caret" aria-hidden="true" />
+            {nameDone && <span className="name-caret" aria-hidden="true" />}
             <br />
             <span className="role-line">
               <span className="rotating-slot">
