@@ -283,3 +283,6 @@ html.intro .hero .container > :nth-child(6) { animation-delay: 0.2s; }
 .about-text > .edu-glow { flex: 1; }
 .about-text > .edu-glow .border-glow-inner, .about-text > .edu-glow .edu-card { height: 100%; }
 @media (max-width: 900px) { .about-grid { grid-template-columns: 1fr; } }
+
+/* small label beside a project title: Thesis, Capstone */
+.pj-badge { display: inline-block; margin-left: 8px; padding: 2px 7px; font-family: var(--font-mono, monospace); font-size: 10.5px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; vertical-align: middle; color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); border-radius: 4px; }
