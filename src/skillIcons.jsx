@@ -12,7 +12,6 @@ import {
   SiSupabase,
   SiFirebase,
   SiPytorch,
-  SiTensorflow,
   SiScikitlearn,
   SiHuggingface,
   SiOpencv,
@@ -35,23 +34,23 @@ import {
   SiVercel,
   SiGit,
   SiGithub,
-  SiFigma,
   SiNotion,
   SiKaggle,
   SiLangchain,
   SiRender,
   SiNetlify,
-  SiUnity,
   SiN8N,
-  SiGooglecloud,
   SiOllama,
   SiNvidia,
   SiGithubactions,
   SiSqlite,
+  SiDuckdb,
+  SiModelcontextprotocol,
+  SiSpringboot,
 } from "react-icons/si";
 import { VscAzure } from "react-icons/vsc";
 import { FaJava } from "react-icons/fa6";
-import { TbAdjustmentsHorizontal, TbBinary, TbChartLine, TbDatabaseSearch, TbGridPattern, TbMatrix, TbRepeat, TbRobot, TbScan, TbSeo, TbSql, TbTargetArrow, TbTopologyStar3 } from "react-icons/tb";
+import { TbAdjustmentsHorizontal, TbBinary, TbChartLine, TbDatabaseSearch, TbGridPattern, TbMatrix, TbRepeat, TbRobot, TbScan, TbSql, TbTargetArrow, TbTopologyStar3 } from "react-icons/tb";
 import {
   LuBrain,
   LuScanSearch,
@@ -60,12 +59,10 @@ import {
   LuDatabase,
   LuFilter,
   LuChartScatter,
-  LuChartColumn,
   LuNetwork,
   LuShieldCheck,
   LuCloud,
   LuKanban,
-  LuChartPie,
   LuLayers,
   LuBot,
   LuSlidersHorizontal,
@@ -87,7 +84,6 @@ import {
 const ICONS = {
   "Python": [SiPython, "#3776AB"],
   "PyTorch": [SiPytorch, "#EE4C2C"],
-  "TensorFlow": [SiTensorflow, "#FF6F00"],
   "scikit-learn": [SiScikitlearn, "#F7931E"],
   "Hugging Face": [SiHuggingface, "#FFD21E"],
   "OpenCV": [SiOpencv, "#5C3EE8"],
@@ -110,8 +106,6 @@ const ICONS = {
   "Vercel": [SiVercel, "var(--text)"],
   "Render": [SiRender, "var(--text)"],
   "Netlify": [SiNetlify, "#00C7B7"],
-  "SEO": [TbSeo, ["#facc15", "#a16207"]], // no official logo: an icon + its own colour (dark, light)
-  "Google Cloud": [SiGooglecloud, "#4285F4"],
   "LangChain": [SiLangchain, "var(--text)"],
   "RAG": [TbDatabaseSearch, ["#2dd4bf", "#0d9488"]], // no official logo: an icon + its own colour (dark, light)
   "Agentic AI": [TbRobot, ["#fb923c", "#c2410c"]], // no official logo: an icon + its own colour (dark, light)
@@ -119,10 +113,12 @@ const ICONS = {
   "LoRA": [TbMatrix, ["#f472b6", "#be185d"]], // no official logo: an icon + its own colour (dark, light)
   "QLoRA": [TbBinary, ["#4ade80", "#15803d"]], // no official logo: an icon + its own colour (dark, light)
   "Computer Vision": [TbScan, ["#fb7185", "#be123c"]], // no official logo: an icon + its own colour (dark, light)
+  "MCP": [SiModelcontextprotocol, "var(--text)"],
+  "DuckDB": [SiDuckdb, "#FFF000"],
+  "Spring Boot": [SiSpringboot, "#6DB33F"],
   "SQLite": [SiSqlite, "#003B57"],
   "Automation": [LuWorkflow, "var(--text-muted)"],
   "n8n": [SiN8N, "#EA4B71"],
-  "Unity": [SiUnity, "var(--text)"],
   "Transformers": [TbTopologyStar3, ["#fbbf24", "#b45309"]], // no official logo: an icon + its own colour (dark, light)
   "NLP": [LuLanguages, "var(--accent)"],
   "Code-Switching": [LuMessagesSquare, "var(--text-muted)"],
@@ -132,10 +128,8 @@ const ICONS = {
   "NVIDIA NIM": [SiNvidia, "#76B900"],
   "Azure": [VscAzure, "#0078D4"],
   "Kaggle": [SiKaggle, "#20BEFF"],
-  "Power BI": [LuChartPie, "#F2C811"],
   "Git": [SiGit, "#F05032"],
   "GitHub": [SiGithub, "var(--text)"],
-  "Figma": [SiFigma, "#F24E1E"],
   "Notion": [SiNotion, "var(--text)"],
   "YOLOv8": [LuScanSearch, "var(--text-muted)"],
   "CNNs": [TbGridPattern, ["#e879f9", "#a21caf"]], // no official logo: an icon + its own colour (dark, light)
@@ -151,7 +145,6 @@ const ICONS = {
   "Leaflet": [SiLeaflet, "#199900"],
   "SQL": [TbSql, ["#818cf8", "#4338ca"]], // no official logo: an icon + its own colour (dark, light)
   "R": [SiR, "#276DC3"],
-  "Tableau": [LuChartColumn, "#E97627"],
   "PostgreSQL": [SiPostgresql, "#4169E1"],
   "Data Analysis": [LuFilter, "var(--text-muted)"],
   "Regression": [LuChartScatter, "var(--accent)"],

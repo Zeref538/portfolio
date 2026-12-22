@@ -17,7 +17,7 @@ export const profile = {
   ],
   about: [
     "Computer Science student at Our Lady of Fatima University, Dean's Lister since 2023. I completed three tracks at FlyRank AI: AI Fluency, ML Engineering, and Backend AI Engineering. I own the whole pipeline - data, model, evaluation, deployment.",
-    "My projects span applied ML, agentic AI, and backend engineering, including a 12.5M-parameter language model written from scratch in PyTorch, a 32.8M-parameter Taglish model, a receipt checker that runs inside an n8n workflow, and an air-quality forecaster for 29 Philippine cities.",
+    "My projects span applied ML, agentic AI, and backend engineering, including a 12.5M-parameter language model written from scratch in PyTorch, a 32.8M-parameter Taglish model, a receipt checker that runs inside an n8n workflow, and an air-quality forecaster for 29 Philippine cities. I do data analysis too: SQL over 86,251 market prices, ending in a one-page recommendation.",
     "What ties them together is the second number. My FlyRank model scored 0.88 to a hand-written five-line rule's 0.86 on 9 test clients - a gap a bootstrap put at [-0.26, +0.14], so I reported a tie. Then I re-tested on all 29 clients with the pass mark written down first: a blend of the rule and the model beat the rule on every seed, 0.853 to 0.764. Looking for internship or entry-level AI/ML engineering roles.",
   ],
 };
@@ -92,6 +92,37 @@ export const experience = [
 
 export const projects = [
   {
+    title: "LLM Observability - What My AI Coding Really Costs",
+    groups: ["LLMOps", "Data"],
+    description:
+      "A dashboard of what my own AI coding assistant costs, how long it makes me wait and how often its tools fail. A small Python script reads the assistant's local logs, counts each reply once, prices the tokens and builds a static page. Reusing earlier input (prompt caching) cut the list price of the same tokens from $641.79 to $99.15. I pay a flat subscription, so the dollars are what this work would have cost on the API, not a bill.",
+    tags: ["LLM Observability", "Python", "SQLite", "Data Analysis", "Prompt Caching"],
+    metric: "Caching cuts list price 85% · 1,619 replies",
+    category: "LLMOps · Cost · Latency",
+    date: "2026",
+    image: "/projects/llm-observability-1.jpg",
+    images: [
+      "/projects/llm-observability-1.jpg",
+      "/projects/llm-observability-2.jpg",
+      "/projects/llm-observability-3.jpg",
+      "/projects/llm-observability-4.jpg",
+    ],
+    imagesLight: [
+      "/projects/llm-observability-light-1.jpg",
+      "/projects/llm-observability-light-2.jpg",
+      "/projects/llm-observability-light-3.jpg",
+      "/projects/llm-observability-light-4.jpg",
+    ],
+    link: "https://github.com/Zeref538/llm-observability",
+    live: "https://zeref538.github.io/llm-observability/",
+    highlights: [
+      "Adding up every log line counts tokens 2.3 times over, because one reply is written on several lines; counting each reply once gives 176.6M tokens instead of 408.3M",
+      "Half of replies finish within 3.8 s, but 1 in 20 takes 17.3 s or more (1,484 timed replies), so the page shows both and never just an average",
+      "88 of 1,940 tool calls failed (4.5%); PowerShell failed 38.1% of 42 calls and Bash 5.4% of 1,040",
+      "The build stops if a file path, session id or sentence from a prompt would reach the public data; the sample is three days of one person's work",
+    ],
+  },
+  {
     title: "callback-ai - Adaptive Interview Simulator Agent",
     groups: ["Agentic AI"],
     description:
@@ -121,6 +152,32 @@ export const projects = [
       "Agent, not pipeline: the model only scores each answer, and plain code decides whether to probe, which competency to ask next and when to stop - the budget covers every skill once, then spends the rest by weight × uncertainty",
       "Evidence gate: every score must quote your transcript word for word; a score whose quote can't be found is regenerated once, then shown flagged as low confidence rather than trusted",
       "Re-evaluated on Nemotron 3 Super after NVIDIA retired Llama 3.1 8B: ρ 0.90 ranking agreement with a person in both runs, a regrade spread of 0.32 / 0.33 out of 10, and 4 of 4 vague answers followed up - but answers I rated 3 to 6 out of 10 were scored 2 or 3, and the test sets are small (10 answers, and 4 for follow-ups)",
+    ],
+  },
+  {
+    title: "usage-mcp - Ask Claude About Its Own Usage",
+    groups: ["Agentic AI"],
+    description:
+      "Checking my AI usage meant writing SQL, so I built an MCP server: a small program that gives Claude ready-made tools over a local usage database. I tested it against the obvious alternative, Claude writing its own SQL, on the same 12 questions three times each. Accuracy is a tie at 36 of 36, and the server answers in 38% to 52% less time.",
+    tags: ["MCP", "Agentic AI", "Python", "SQLite", "Model Evaluation"],
+    metric: "36/36 correct, same as SQL, in 38% to 52% less time",
+    category: "Agentic AI · Tools · Evaluation",
+    date: "2026",
+    image: "/projects/usage-mcp-1.jpg",
+    images: [
+      "/projects/usage-mcp-1.jpg",
+      "/projects/usage-mcp-2.jpg",
+    ],
+    imagesLight: [
+      "/projects/usage-mcp-light-1.jpg",
+      "/projects/usage-mcp-light-2.jpg",
+    ],
+    link: "https://github.com/Zeref538/usage-mcp",
+    highlights: [
+      "Same 12 questions, 3 runs each, two models: Haiku took 3.7 s against 6.0 s for SQL and Sonnet 3.5 s against 7.3 s, all four at 36/36",
+      "The first version misread one question (11 of 12) because Claude had to sort the rows itself; adding a sort option to the tool fixed it",
+      "The database opens read-only and every value is passed separately from the SQL, so a question cannot change the data",
+      "15 tests, and a demo mode with made-up data so anyone can try it without my logs",
     ],
   },
   {
@@ -167,6 +224,35 @@ export const projects = [
       "Reported a pre-registered 24h attempt that missed its own 2% bar (1.8%) and was not shipped; a Manila model trained on real OpenAQ sensors beat every simple guess by 1.3-16.9%",
       "Tested a PyTorch LSTM on the same unseen year (3 seeds): it beat the naive guess at every horizon but trailed the trees by 23% at 1h and 3% at 24h, so the trees stayed",
       "Live PM2.5 heat overlay clipped to PH landmass, light and dark themes, hourly GitHub Actions refresh",
+    ],
+  },
+  {
+    title: "ML Serving - An Air Quality Forecast API That Checks Itself",
+    groups: ["ML & Forecasting", "MLOps"],
+    description:
+      "A trained model is no use inside a notebook, so I served my air quality forecaster as a public API with Docker, tests on every push and a daily check for broken input data. It beats \"no change\" by 12% to 45% on 2,760 to 2,875 forecasts per horizon, all made after the model was frozen. The daily check caught 28 of 28 faults it had not been designed around.",
+    tags: ["FastAPI", "Docker", "GitHub Actions", "scikit-learn", "Time-Series"],
+    metric: "12% to 45% less error than \"no change\" · 28/28 new faults caught",
+    category: "MLOps · API · Monitoring",
+    date: "2026",
+    image: "/projects/ml-serving-1.jpg",
+    images: [
+      "/projects/ml-serving-1.jpg",
+      "/projects/ml-serving-2.jpg",
+      "/projects/ml-serving-3.jpg",
+    ],
+    imagesLight: [
+      "/projects/ml-serving-light-1.jpg",
+      "/projects/ml-serving-light-2.jpg",
+      "/projects/ml-serving-light-3.jpg",
+    ],
+    link: "https://github.com/Zeref538/ml-serving",
+    live: "https://hangin-api.onrender.com/docs",
+    highlights: [
+      "Average error at 12 hours is 1.92 µg/m³ against 3.52 for assuming nothing changes (2,820 forecasts); at 24 hours the gap shrinks to 1.99 against 2.26",
+      "Each forecast comes with an 80% range, and the real value landed inside it 86% to 87% of the time, so the ranges are a little too wide",
+      "The drift check raised a false alarm on 1.2% of 251 normal weeks, caught 35 of 35 faults it was built for and 28 of 28 written afterwards",
+      "Model files are checked against saved fingerprints before loading; the free server sleeps when idle, so the first call can be slow",
     ],
   },
   {
@@ -258,6 +344,37 @@ export const projects = [
       "Publishes what it cannot defend: a horizon under 200 scored forecasts is shown with its count and explicitly not ranked even though it is ahead, and the README's verdict is regenerated from the metrics every run so the claim cannot drift from the evidence",
       "Tried once more to fix its weakest horizon (+1 day, only ~3% better than persistence) with the win rule written before running: 100 trees, 3- and 7-day trend inputs, and both, 5 seeds each. All helped by 1-2%, none reached the 3% bar, so nothing shipped and the holdout stayed unopened - and re-running the shipped model on 5 seeds showed its published 0.615 sat at the lucky end of a 0.618-0.628 range",
       "Caught a real data leak - PAGASA prints one 24-hour deviation per snapshot against both the today and yesterday rows, so on the older row it is the future change; taken at face value a naive baseline 'predicts' tomorrow to 0.05 m. Recomputed from our own series and pinned by a regression test",
+    ],
+  },
+  {
+    title: "PH Data Analysis - When Food Is Cheap in the Philippines",
+    groups: ["Data"],
+    description:
+      "Small eateries guess when food is cheap, so I tested two saving plans on 86,251 Philippine market prices from 2020 to 2026. Skipping the 2 of 8 vegetables furthest above their usual price saved 6.3%, in all 29 provinces. Stocking up on rice lost money. The rules were fixed on 2021 to 2023 prices and scored once on 2024 to 2026, and it ends in a one-page recommendation.",
+    tags: ["Data Analysis", "SQL", "DuckDB", "Python", "Dashboard"],
+    metric: "6.3% saved in 29 of 29 provinces, on unseen years",
+    category: "Data Analysis · SQL · Recommendation",
+    date: "2026",
+    image: "/projects/ph-data-analysis-1.jpg",
+    images: [
+      "/projects/ph-data-analysis-1.jpg",
+      "/projects/ph-data-analysis-2.jpg",
+      "/projects/ph-data-analysis-3.jpg",
+      "/projects/ph-data-analysis-4.jpg",
+    ],
+    imagesLight: [
+      "/projects/ph-data-analysis-light-1.jpg",
+      "/projects/ph-data-analysis-light-2.jpg",
+      "/projects/ph-data-analysis-light-3.jpg",
+      "/projects/ph-data-analysis-light-4.jpg",
+    ],
+    link: "https://github.com/Zeref538/ph-data-analysis",
+    live: "https://zeref538.github.io/ph-data-analysis/",
+    highlights: [
+      "Swapping 2 of 8 vegetables saved 6.3% on average and 2.8% in the worst province; planning from last year's cheap months saved only 2.0%",
+      "Buying regular rice ahead came out 0.8% worse and well-milled rice 0.7% worse, so the memo says don't",
+      "Red onions looked like a 2.6% saving on the old years and lost 1.0% on the new ones, which is why the test years were scored only once",
+      "The live page shows what to skip this month in each province, with the SQL behind it",
     ],
   },
   {
@@ -606,6 +723,33 @@ export const projects = [
     ],
   },
   {
+    title: "Lang Labs - C, C++ and Java, One Program Each",
+    groups: ["Systems"],
+    description:
+      "Python hides memory, speed and disk writes, so I built one program per language to see them: a memory allocator in C, a vector search in C++ and an API in Java. The search is 152 times faster than a plain loop at 99% recall, and the API kept 48 of 48 confirmed saves when it was killed in the middle of saving.",
+    tags: ["C++", "C", "Java", "Spring Boot", "Vector Search"],
+    metric: "152x faster search at 99.0% recall · 48/48 saves kept",
+    category: "Systems · Performance · Durability",
+    date: "2026",
+    image: "/projects/lang-labs-1.jpg",
+    images: [
+      "/projects/lang-labs-1.jpg",
+      "/projects/lang-labs-2.jpg",
+      "/projects/lang-labs-3.jpg",
+    ],
+    imagesLight: [
+      "/projects/lang-labs-light-1.jpg",
+      "/projects/lang-labs-light-2.jpg",
+      "/projects/lang-labs-light-3.jpg",
+    ],
+    link: "https://github.com/Zeref538/lang-labs",
+    highlights: [
+      "C++: 37.1 ms down to 0.244 ms per search over 60,000 images, finding 99.0% of the true top 10 (1,000 test queries)",
+      "C: grouping blocks by size cut a call from 188 ns to 20 ns on 175,350 memory calls recorded from Python; the standard library is still faster at 11 ns",
+      "Java: with the default settings, 11 of 12 saves the API had confirmed were gone after a forced kill; with the shipped settings, 0 of 48",
+    ],
+  },
+  {
     title: "Solmara Resort & Villas - AI-Concierge Booking Platform",
     groups: ["RAG", "Full Stack"],
     description:
@@ -723,17 +867,31 @@ export const projects = [
 
 ];
 
+// The projects section: flagships get a full card, the rest sit in one row per
+// shelf, lead project first. Names are the page names (yoda in /projects/yoda).
+// Anything listed in neither lands in a last row called More (see slug.js).
+export const flagshipSlugs = ["fix-first", "count-once", "fox-not-wolf", "tab", "llm-observability"];
+export const shelfSlugs = [
+  { name: "LLMs from Scratch", slugs: ["liitllm", "munti"] },
+  { name: "Fine-Tuning", slugs: ["defer", "refusal-calibration-llm-fine-tuning", "token-optimization-llm-fine-tuning"] },
+  { name: "Agents", slugs: ["yoda", "alfred", "callback-ai", "usage-mcp"] },
+  { name: "Forecasting & Data", slugs: ["hangin", "apaw", "ml-serving", "ph-data-analysis"] },
+  { name: "Systems & Languages Lab", slugs: ["lang-labs"], count: "3 programs" },
+];
+
+// Every skill here needs a project behind it: the build stops on one without
+// (src/skillProof.js decides what counts).
 export const skills = [
   {
     group: "AI / Machine Learning",
     items: [
       "Python",
       "PyTorch",
-      "TensorFlow",
       "scikit-learn",
       "LangChain",
       "RAG",
       "Agentic AI",
+      "MCP",
       "LLM Fine-Tuning",
       "LoRA",
       "QLoRA",
@@ -751,7 +909,7 @@ export const skills = [
   },
   {
     group: "Data",
-    items: ["SQL", "PostgreSQL", "MongoDB", "Tableau", "Power BI"],
+    items: ["SQL", "PostgreSQL", "DuckDB", "SQLite", "MongoDB", "Data Analysis"],
   },
   {
     group: "Engineering",
@@ -761,20 +919,19 @@ export const skills = [
       "Java",
       "C",
       "C++",
-      "Unity",
       "React",
       "Node.js",
       "FastAPI",
+      "Spring Boot",
       "Docker",
       "Stripe",
       "Firebase",
       "Supabase",
-      "SEO",
     ],
   },
   {
     group: "Cloud & Tools",
-    items: ["Azure", "Google Cloud", "Vercel", "Netlify", "Render", "n8n", "Git", "GitHub", "Figma"],
+    items: ["Azure", "Vercel", "Netlify", "Render", "n8n", "Git", "GitHub", "GitHub Actions"],
   },
 ];
 
