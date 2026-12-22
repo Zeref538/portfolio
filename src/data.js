@@ -250,7 +250,7 @@ export const projects = [
     live: "https://hangin-api.onrender.com/docs",
     highlights: [
       "Average error at 12 hours is 1.92 µg/m³ against 3.52 for assuming nothing changes (2,820 forecasts); at 24 hours the gap shrinks to 1.99 against 2.26",
-      "Each forecast comes with an 80% range, and the real value landed inside it 86% to 87% of the time, so the ranges are a little too wide",
+      "Each forecast comes with an 80% range, and the real value landed inside it 80% to 82% of the time on weeks it was not tuned on",
       "The drift check raised a false alarm on 1.2% of 251 normal weeks, caught 35 of 35 faults it was built for and 28 of 28 written afterwards",
       "Model files are checked against saved fingerprints before loading; the free server sleeps when idle, so the first call can be slow",
     ],
