@@ -93,6 +93,8 @@
 
 .pp-hero {
   width: 100%;
+  /* Holds the space until the image loads, then its own shape takes over. */
+  aspect-ratio: auto 16 / 9;
   border-radius: 16px;
   border: 1px solid var(--border);
   display: block;
