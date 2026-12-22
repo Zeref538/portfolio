@@ -13,6 +13,10 @@ evaluation, and deployment.
   Hangin' (honest, backtested PM2.5 forecasting dashboard on free public data).
 - **Full-stack products:** CafèSync, CLICKSILOG, Smart Scheduling System, and this very
   portfolio - including zeref-bot, the grounded chatbot answering questions about him.
+- **LLMOps & tools:** LLM Observability (cost, wait time and errors of his own AI coding)
+  and usage-mcp (an MCP server that lets Claude answer questions about that usage).
+- **Serving & data analysis:** ML Serving (an air quality forecast API in Docker that checks
+  for drift) and PH Data Analysis (SQL over 86,251 market prices, ending in one recommendation).
 
 ## What he's looking for
 Internship and entry-level roles in Machine Learning / AI Engineering (and Data Analyst

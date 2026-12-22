@@ -6,19 +6,19 @@
 
 AI/ML portfolio with an "ML terminal" personality - boot log, CRT scanlines, tmux-style status bar - and **zeref-bot**, a **RAG** chatbot (Azure OpenAI gpt-5-mini) that answers recruiter questions about me by retrieving over an embedded index of the whole site - projects, READMEs, and a recruiter FAQ - served through a rate-limited Vercel serverless function.
 
-React 18 + Vite, no UI libraries, ~77 KB gzipped JS.
+React 18 + Vite, no UI libraries.
 
 ## Featured projects
 
+The site shows five full cards and groups everything else into short rows.
+
 | Project | What it is | Headline result |
 |---|---|---|
-| [Aegix AI](https://github.com/Zeref538/aegix-ai) | RAG system screening PH employment contracts against the Labor Code - LangChain LCEL + MongoDB Atlas vector search, live SSE streaming ([demo](https://aegix-ai-zeref.vercel.app)) | 84.5% verdict accuracy, 100% recall on 18 labeled contracts |
-| [Hangin'](https://github.com/Zeref538/hangin) | Philippine air-quality forecasting: one pooled scikit-learn model predicts PM2.5 1–24h ahead across 5 metros on free Open-Meteo data, backtested honestly vs. a naive baseline ([demo](https://hangin-zeref.vercel.app)) | +15–23% MAE over naive at 6–24h |
-| [ACRA](https://github.com/Zeref538/ACRA) | Thesis: CNN-powered color-accessibility re-encoding for public signage - YOLOv8m + CLAHE → CIELAB → Fuzzy C-Means → CIEDE2000 ([demo](https://acra-sandy.vercel.app/dashboard)) | 0.740 mAP50 on 33,774 custom-annotated boxes |
-| [Solmara Resort](https://github.com/Zeref538/Solmara-Resort) | AI-concierge resort platform: RAG concierge (Azure OpenAI) + full booking engine with conflict detection and Stripe Checkout ([demo](https://solmara-resort-zeref.vercel.app)) | AI concierge + live booking |
-| [CafèSync](https://github.com/Zeref538/CafeSync) | Smart coffee-shop operations: Firestore realtime multi-screen sync, PayMongo, Python AI insights ([demo](https://cafesync-3b25a.web.app/station/management)) | Zero-refresh live sync |
-| [ClickSilog](https://github.com/Zeref538/ClickSilog) | Self-ordering + real-time Kitchen Display System with automated inventory deduction | End-to-end order sync |
-| [Smart Scheduling](https://github.com/Zeref538/smart-scheduling-system) | Java constraint engine generating conflict-free weekly timetables | Conflict-free in seconds |
+| Fix First | Ranks which web pages to refresh first, against a five-line rule written before any model | P@50 0.853 vs 0.764 for the rule, better in 25 of 30 folds |
+| Count Once | Usage metering and billing backend where a retried request is never billed twice | 10 simultaneous retries, 1 billed event, 30 tests |
+| Fox, Not Wolf | Matches images to blog posts by meaning, and refuses a wrong match | 13/13 first suggestions right, 3/3 posts with no match refused |
+| TAB | Reads receipts into a ledger and flags the ones whose numbers don't add up | 89 of 100 totals right on CORD receipts, 1% wrong without a warning ([demo](https://tab-demo.onrender.com)) |
+| [LLM Observability](https://github.com/Zeref538/llm-observability) | Dashboard of what my own AI coding costs and how long it waits ([demo](https://zeref538.github.io/llm-observability/)) | $99.15 at list price vs $641.79 without caching, 1,619 replies |
 
 Full details, screenshots, and demos on the [live site](https://johnandrei.vercel.app).
 
