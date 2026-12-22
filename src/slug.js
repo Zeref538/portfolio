@@ -1,4 +1,4 @@
-import { projects } from "./data.js";
+import { projects, flagshipSlugs, shelfSlugs } from "./data.js";
 
 // URL name for a project, taken from the part of the title before the dash:
 // "YODA - Your Offline Data Agent" -> "yoda". Short enough to read out loud,
@@ -27,3 +27,15 @@ export function findProject(slug) {
     seen.set(s, p.title);
   }
 }
+
+// The projects section, slugs turned into projects. A name that matches nothing
+// throws here for the same reason as above.
+const must = (slug) => {
+  const p = findProject(slug);
+  if (!p) throw new Error(`data.js lists "${slug}" but no project has that slug`);
+  return p;
+};
+export const flagships = flagshipSlugs.map(must);
+const listed = shelfSlugs.map((s) => ({ ...s, items: s.slugs.map(must) }));
+const placed = [flagships, ...listed.map((s) => s.items)].flat();
+export const shelves = [...listed, { name: "More", items: projects.filter((p) => !placed.includes(p)) }];

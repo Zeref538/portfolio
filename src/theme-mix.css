@@ -73,7 +73,7 @@ h3 { letter-spacing: -0.03em; }
   text-transform: uppercase; letter-spacing: 0.12em;
 }
 /* other small UI text that was monospace: plain Schibsted */
-.tag, .cert-filter, .exp-track-verify, .exp-track-toggle, .pj-showmore, .pj3-links, .badge-verify, .nav-icon::after, .contact-icon::after, .pm-links a { font-family: var(--font-body); }
+.tag, .cert-filter, .exp-track-verify, .exp-track-toggle, .pj3-links, .badge-verify, .nav-icon::after, .contact-icon::after, .pm-links a { font-family: var(--font-body); }
 .section-label::after { flex: 1; width: auto; background: var(--border); }
 .section-out { opacity: 1; }
 
@@ -300,7 +300,6 @@ main > section { contain-intrinsic-size: auto 900px; }
   .pj3-info .pj3-desc, .pj3-info .pj3-tags, .pj3-info .pj3-links { display: none; }
   .pj-shot-mono { font-size: 14px; }
   .pj-shot-metric { display: none; }
-  .pj-showmore { margin-top: 14px; }
 
   /* certificates: one row of cards you swipe sideways; the next card peeks in */
   .certs-grid { display: flex; grid-template-columns: none; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); margin: 0 calc(-1 * var(--gutter)); padding: 4px var(--gutter) 14px; scrollbar-width: none; }

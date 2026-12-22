@@ -18,6 +18,8 @@ import { profile, experience, projects, skills, certifications, education } from
 import TypeOn from "./components/TypeOn.jsx";
 import WordRise from "./components/WordRise.jsx";
 import StrokeText from "./components/StrokeText.jsx";
+import { flagships, shelves } from "./slug.js";
+import ProjectShelves from "./components/ProjectShelves.jsx";
 import ProjectModal from "./components/ProjectModal.jsx";
 import ProjectLayouts, { LAYOUTS } from "./components/ProjectLayouts.jsx";
 import ContactForm from "./components/ContactForm.jsx";
@@ -393,21 +395,8 @@ export default function App() {
       if (raf != null) cancelAnimationFrame(raf);
     };
   }, []);
-  const [projFilter, setProjFilter] = useState("All");
-  const [showAllProjects, setShowAllProjects] = useState(false);
   const [openProject, setOpenProject] = useState(null);
-  // projects are ordered strongest-first, so collapsing the tail hides only the
-  // weakest cards (currently CafèSync, Portfolio, CLICKSILOG, Smart Scheduling)
-  const PROJ_PREVIEW = projects.length - 4;
-  const projGroups = ["Agentic AI", "RAG", "Building LLMs", "Fine-Tuning LLMs", "ML & Forecasting", "Full Stack"];
-  const filteredProjects =
-    projFilter === "All"
-      ? projects
-      : projects.filter((p) => p.groups?.includes(projFilter));
-  // collapse only applies to the unfiltered "All" view; a category filter shows all its matches
-  const collapsing = projFilter === "All" && !showAllProjects && filteredProjects.length > PROJ_PREVIEW;
   const layoutN = typeof window !== "undefined" ? Number(new URLSearchParams(window.location.search).get("layout")) || 0 : 0;
-  const visibleProjects = collapsing ? filteredProjects.slice(0, PROJ_PREVIEW) : filteredProjects;
 
   const [certFilter, setCertFilter] = useState("All");
   const issuers = [...new Set(certifications.map((c) => c.issuer))];
@@ -519,9 +508,9 @@ export default function App() {
 
       <StatusBar section={activeSection} />
       {(() => {
-        // Arrow keys walk the whole filtered list, not just the cards visible
-        // before "show more", and wrap at both ends.
-        const list = filteredProjects.includes(openProject) ? filteredProjects : projects;
+        // Arrow keys walk the group the project was opened from (the flagships
+        // or its shelf) and wrap at both ends.
+        const list = [flagships, ...shelves.map((s) => s.items)].find((l) => l.includes(openProject)) || projects;
         const idx = openProject ? list.indexOf(openProject) : -1;
         const step = (d) => setOpenProject(list[(idx + d + list.length) % list.length]);
         return (
@@ -612,26 +601,7 @@ export default function App() {
         <section id="projects">
           <Reveal className="container">
             <div className="section-label"><span className="prompt-sym" aria-hidden="true">❯</span> <TypeOn keepCaret text="ls projects" /></div>
-            <div className="section-out"># {projects.length} repos · {projects.filter((p) => p.demo).length} live deployments</div>
-            <div className="cert-filters">
-              <button
-                type="button"
-                className={`cert-filter ${projFilter === "All" ? "active" : ""}`}
-                onClick={() => setProjFilter("All")}
-              >
-                All
-              </button>
-              {projGroups.map((g) => (
-                <button
-                  type="button"
-                  key={g}
-                  className={`cert-filter ${projFilter === g ? "active" : ""}`}
-                  onClick={() => setProjFilter(g)}
-                >
-                  {g}
-                </button>
-              ))}
-            </div>
+            <div className="section-out"># {projects.length} projects · {projects.filter((p) => p.live).length} live apps</div>
             {layoutN > 0 && (
               <div className="pl-switch" role="navigation" aria-label="Layout preview">
                 <a href="?layout=0#projects">current</a>
@@ -641,10 +611,10 @@ export default function App() {
               </div>
             )}
             {layoutN > 0 ? (
-              <ProjectLayouts key={layoutN + projFilter} layout={layoutN} projects={visibleProjects} onOpen={setOpenProject} />
-            ) : (
+              <ProjectLayouts key={layoutN} layout={layoutN} projects={projects} onOpen={setOpenProject} />
+            ) : (<>
             <div className="projects-grid">
-              {visibleProjects.map((p, i) => (
+              {flagships.map((p, i) => (
                 <Reveal key={p.title} className="pj-item" style={{ "--i": i }}>
                   <GlowCard className="pj3-glow" borderRadius={30}>
                     {(() => {
@@ -749,18 +719,8 @@ export default function App() {
                 </Reveal>
               ))}
             </div>
-            )}
-            {projFilter === "All" && filteredProjects.length > PROJ_PREVIEW && (
-              <button
-                type="button"
-                className="pj-showmore"
-                onClick={() => setShowAllProjects((v) => !v)}
-              >
-                {showAllProjects
-                  ? "show less"
-                  : `show ${filteredProjects.length - PROJ_PREVIEW} more`}
-              </button>
-            )}
+            <ProjectShelves onOpen={setOpenProject} />
+            </>)}
           </Reveal>
         </section>
 

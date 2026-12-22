@@ -922,35 +922,24 @@ button.nav-icon {
 /* ---------- projects (numbered showcase cards) ---------- */
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
   gap: 20px;
 }
 
-@media (max-width: 1024px) { .projects-grid { grid-template-columns: repeat(2, 1fr); } }
+/* five cards: two wide, then three (one wide, then two by two on tablets) */
+@media (min-width: 1025px) {
+  .projects-grid { grid-template-columns: repeat(6, 1fr); }
+  .projects-grid .pj-item { grid-column: span 2; }
+  .projects-grid .pj-item:nth-child(-n + 2) { grid-column: span 3; }
+}
+@media (max-width: 1024px) {
+  .projects-grid { grid-template-columns: repeat(2, 1fr); }
+  .projects-grid .pj-item:first-child { grid-column: 1 / -1; }
+}
 @media (max-width: 680px) { .projects-grid { grid-template-columns: 1fr; } }
 
 /* card grows on hover, above its neighbors */
 .pj-item { position: relative; }
 .pj-item:hover { z-index: 5; }
-
-.pj-showmore {
-  display: block;
-  margin: 32px auto 0;
-  padding: 10px 24px;
-  font-family: var(--font-mono);
-  font-size: 13px;
-  color: var(--text-muted);
-  background: transparent;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  cursor: pointer;
-  transition: color 0.2s var(--ease), border-color 0.2s var(--ease), transform 0.2s var(--ease);
-}
-.pj-showmore:hover {
-  color: var(--accent);
-  border-color: var(--accent);
-  transform: translateY(-2px);
-}
 
 .pj3-glow { transition: transform 0.35s var(--ease); height: 100%; }
 /* pull/push: hovered card grows, its siblings recede.
@@ -959,7 +948,7 @@ button.nav-icon {
 .projects-grid:has(.pj-item:hover) .pj-item:not(:hover) .pj3-glow {
   transform: translate3d(0, 0, 0.01px) scale(0.93);
 }
-.pj-item:hover .pj3-glow { transform: translate3d(0, 0, 0.01px) scale(1.16); }
+.pj-item:hover .pj3-glow { transform: translate3d(0, 0, 0.01px) scale(1.04); }
 
 .pj3 {
   position: relative;
