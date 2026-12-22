@@ -39,3 +39,6 @@ export const flagships = flagshipSlugs.map(must);
 const listed = shelfSlugs.map((s) => ({ ...s, items: s.slugs.map(must) }));
 const placed = [flagships, ...listed.map((s) => s.items)].flat();
 export const shelves = [...listed, { name: "More", items: projects.filter((p) => !placed.includes(p)) }];
+
+// Free Render servers sleep when idle, so the first visit waits about a minute.
+export const tryIt = (p) => (/onrender\.com/.test(p.live || "") ? "try it (can take a minute)" : "try it");

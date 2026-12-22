@@ -4,7 +4,7 @@ import { LuArrowLeft, LuArrowUpRight, LuArrowRight } from "react-icons/lu";
 import { LinkIcon } from "./linkIcon.jsx";
 import { SiGithub } from "react-icons/si";
 import { projects } from "./data.js";
-import { findProject, slugify } from "./slug.js";
+import { findProject, slugify, tryIt } from "./slug.js";
 import Reveal from "./components/Reveal.jsx";
 import StatusBar from "./components/StatusBar.jsx";
 import { ChatDial } from "./components/ChatWidget.jsx";
@@ -98,7 +98,7 @@ export default function ProjectPage() {
           <div className="pp-actions">
             {project.live && (
               <a className="btn btn-primary" href={project.live} target="_blank" rel="noreferrer">
-                <LinkIcon label="try it" /> try it
+                <LinkIcon label="try it" /> {tryIt(project)}
               </a>
             )}
             {project.demo && (
@@ -108,7 +108,7 @@ export default function ProjectPage() {
             )}
             {project.link && (
               <a className="btn btn-ghost" href={project.link} target="_blank" rel="noreferrer">
-                <SiGithub /> source
+                <SiGithub aria-hidden="true" /> source
               </a>
             )}
           </div>
@@ -174,7 +174,7 @@ export default function ProjectPage() {
               <div className="pp-rail-links">
                 {project.live && (
                   <a href={project.live} target="_blank" rel="noreferrer">
-                    <LinkIcon label="try it" /> try it
+                    <LinkIcon label="try it" /> {tryIt(project)}
                   </a>
                 )}
                 {project.demo && (
@@ -184,7 +184,7 @@ export default function ProjectPage() {
                 )}
                 {project.link && (
                   <a href={project.link} target="_blank" rel="noreferrer">
-                    <SiGithub /> source code
+                    <SiGithub aria-hidden="true" /> source code
                   </a>
                 )}
               </div>

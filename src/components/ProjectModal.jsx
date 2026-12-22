@@ -4,7 +4,7 @@ import { LuArrowUpRight, LuX, LuChevronLeft, LuChevronRight } from "react-icons/
 import { LinkIcon } from "../linkIcon.jsx";
 import { useTheme, projectImages } from "../theme.js";
 import { SiGithub } from "react-icons/si";
-import { slugify } from "../slug.js";
+import { slugify, tryIt } from "../slug.js";
 import { askAbout, PROJECT_QUESTIONS } from "./ChatWidget.jsx";
 
 // The enlarged card a project opens into. Built on the browser's own <dialog>:
@@ -114,7 +114,7 @@ export default function ProjectModal({ project, onClose, onPrev, onNext }) {
           <div className="pm-links">
             {p.live && (
               <a href={p.live} target="_blank" rel="noreferrer">
-                <LinkIcon label="try it" /> try it
+                <LinkIcon label="try it" /> {tryIt(p)}
               </a>
             )}
             {p.demo && (
@@ -124,7 +124,7 @@ export default function ProjectModal({ project, onClose, onPrev, onNext }) {
             )}
             {p.link && (
               <a href={p.link} target="_blank" rel="noreferrer">
-                <SiGithub /> source
+                <SiGithub aria-hidden="true" /> source
               </a>
             )}
           </div>

@@ -18,7 +18,7 @@ import { profile, experience, projects, skills, certifications, education } from
 import TypeOn from "./components/TypeOn.jsx";
 import WordRise from "./components/WordRise.jsx";
 import StrokeText from "./components/StrokeText.jsx";
-import { flagships, shelves } from "./slug.js";
+import { flagships, shelves, tryIt } from "./slug.js";
 import ProjectShelves from "./components/ProjectShelves.jsx";
 import ProjectModal from "./components/ProjectModal.jsx";
 import ProjectLayouts, { LAYOUTS } from "./components/ProjectLayouts.jsx";
@@ -667,7 +667,7 @@ export default function App() {
                             const stop = (e) => e.stopPropagation();
                             return (<>
                               {study ? <a className="slot-l" href={study} target="_blank" rel="noreferrer" onClick={stop} title="case study"><LuBookOpen /><span>study</span></a> : <span className="slot-l" />}
-                              {demo ? <a className="slot-m" href={demo} target="_blank" rel="noreferrer" onClick={stop} title="try it"><LuPlay /><span>demo</span></a> : <span className="slot-m" />}
+                              {demo ? <a className="slot-m" href={demo} target="_blank" rel="noreferrer" onClick={stop} title={demo === p.live ? tryIt(p) : "try it"}><LuPlay /><span>demo</span></a> : <span className="slot-m" />}
                               {p.link ? <a className="slot-r" href={p.link} target="_blank" rel="noreferrer" onClick={stop} title="source code"><SiGithub /><span>code</span></a> : <span className="slot-r" />}
                             </>);
                           })()}
