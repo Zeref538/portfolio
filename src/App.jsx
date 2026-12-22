@@ -463,7 +463,7 @@ export default function App() {
                 aria-label="GitHub profile"
                 data-label="GitHub"
               >
-                <SiGithub />
+                <SiGithub aria-hidden="true" />
               </a>
               <a
                 href="https://linkedin.com/in/john-andrei-martinez-499a0b343"
@@ -600,7 +600,7 @@ export default function App() {
       <main>
         <section id="projects">
           <Reveal className="container">
-            <div className="section-label"><span className="prompt-sym" aria-hidden="true">❯</span> <TypeOn keepCaret text="ls projects" /></div>
+            <h2 className="section-label"><span className="prompt-sym" aria-hidden="true">❯</span> <TypeOn keepCaret text="ls projects" /></h2>
             <div className="section-out"># {projects.length} projects · {projects.filter((p) => p.live).length} live apps</div>
             {layoutN > 0 && (
               <div className="pl-switch" role="navigation" aria-label="Layout preview">
@@ -624,16 +624,7 @@ export default function App() {
                       return (
                     <article
                       className="pj3"
-                      role="button"
-                      tabIndex={0}
-                      aria-haspopup="dialog"
                       onClick={open}
-                      onKeyDown={(e) => {
-                        if (e.key === "Enter" || e.key === " ") {
-                          e.preventDefault();
-                          open();
-                        }
-                      }}
                       style={{ cursor: "pointer" }}
                     >
                       {p.badge && <span className="pj-badge">{p.badge}</span>}
@@ -652,7 +643,8 @@ export default function App() {
 
                       {/* always-visible details under the cover */}
                       <div className="pj3-info">
-                        <h3>{p.title}</h3>
+                        {/* the title is the real button; its click bubbles up to the card */}
+                        <h3><button type="button" className="pj3-open" aria-haspopup="dialog">{p.title}</button></h3>
                         <span className="pj3-meta">{p.category}</span>
                         <p className="pj3-desc">{p.description}</p>
                         <div className="tags pj3-tags">
@@ -668,7 +660,7 @@ export default function App() {
                             return (<>
                               {study ? <a className="slot-l" href={study} target="_blank" rel="noreferrer" onClick={stop} title="case study"><LuBookOpen /><span>study</span></a> : <span className="slot-l" />}
                               {demo ? <a className="slot-m" href={demo} target="_blank" rel="noreferrer" onClick={stop} title={demo === p.live ? tryIt(p) : "try it"}><LuPlay /><span>demo</span></a> : <span className="slot-m" />}
-                              {p.link ? <a className="slot-r" href={p.link} target="_blank" rel="noreferrer" onClick={stop} title="source code"><SiGithub /><span>code</span></a> : <span className="slot-r" />}
+                              {p.link ? <a className="slot-r" href={p.link} target="_blank" rel="noreferrer" onClick={stop} title="source code"><SiGithub aria-hidden="true" /><span>code</span></a> : <span className="slot-r" />}
                             </>);
                           })()}
                         </div>
@@ -701,7 +693,7 @@ export default function App() {
                           )}
                           {p.link && (
                             <a href={p.link} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()}>
-                              <SiGithub /> source
+                              <SiGithub aria-hidden="true" /> source
                             </a>
                           )}
                         </div>
@@ -726,7 +718,7 @@ export default function App() {
 
         <section id="about">
           <Reveal className="container">
-            <div className="section-label"><span className="prompt-sym" aria-hidden="true">❯</span> <TypeOn keepCaret text="cat about.md" /></div>
+            <h2 className="section-label"><span className="prompt-sym" aria-hidden="true">❯</span> <TypeOn keepCaret text="cat about.md" /></h2>
             <div className="section-out"># identity · education · zeref-bot attached</div>
             <div className="about-grid">
               <div className="about-text">
@@ -782,7 +774,7 @@ export default function App() {
 
         <section id="experience">
           <Reveal className="container">
-            <div className="section-label"><span className="prompt-sym" aria-hidden="true">❯</span> <TypeOn keepCaret text="git log --career" /></div>
+            <h2 className="section-label"><span className="prompt-sym" aria-hidden="true">❯</span> <TypeOn keepCaret text="git log --career" /></h2>
             <div className="section-out"># {experience.length} commits on branch career/main</div>
             <div className="timeline" ref={timelineRef}>
               {experience.map((exp, idx) => (
@@ -827,7 +819,7 @@ export default function App() {
 
         <section id="certifications">
           <Reveal className="container">
-            <div className="section-label"><span className="prompt-sym" aria-hidden="true">❯</span> <TypeOn keepCaret text="ls certs" /></div>
+            <h2 className="section-label"><span className="prompt-sym" aria-hidden="true">❯</span> <TypeOn keepCaret text="ls certs" /></h2>
             <div className="section-out"># {certifications.length} credentials · all verified ✓</div>
             <div className="cert-filters">
               <button
@@ -859,7 +851,7 @@ export default function App() {
 
         <section id="skills">
           <Reveal className="container">
-            <div className="section-label"><span className="prompt-sym" aria-hidden="true">❯</span> <TypeOn keepCaret text="which --all" /></div>
+            <h2 className="section-label"><span className="prompt-sym" aria-hidden="true">❯</span> <TypeOn keepCaret text="which --all" /></h2>
             <div className="section-out"># {skills.reduce((n, g) => n + g.items.length, 0)} packages installed across {skills.length} groups</div>
             <SkillExplorer onOpen={setOpenProject} />
           </Reveal>
@@ -867,7 +859,7 @@ export default function App() {
 
         <section id="contact" className="contact">
           <Reveal className="container">
-            <div className="section-label" style={{ justifyContent: "center" }}><span className="prompt-sym" aria-hidden="true">❯</span> <TypeOn keepCaret text="ssh zeref@contact" /></div>
+            <h2 className="section-label" style={{ justifyContent: "center" }}><span className="prompt-sym" aria-hidden="true">❯</span> <TypeOn keepCaret text="ssh zeref@contact" /></h2>
             <div className="section-out" style={{ textAlign: "center" }}># connection open · awaiting message</div>
             <WordRise className="scroll-float scroll-float-text" text="Let's build something that matters." accentFrom={3} />
             <p>
@@ -893,7 +885,7 @@ export default function App() {
                   aria-label={l.label}
                   data-label={l.label}
                 >
-                  {l.label === "GitHub" ? <SiGithub /> : <LuLinkedin />}
+                  {l.label === "GitHub" ? <SiGithub aria-hidden="true" /> : <LuLinkedin />}
                 </a>
               ))}
               <a

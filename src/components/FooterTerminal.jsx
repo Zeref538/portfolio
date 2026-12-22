@@ -65,7 +65,7 @@ export default function FooterTerminal() {
           <div className="ft-links">
             {github && (
               <a href={github} target="_blank" rel="noreferrer" aria-label="GitHub">
-                <SiGithub />
+                <SiGithub aria-hidden="true" />
               </a>
             )}
             {linkedin && (

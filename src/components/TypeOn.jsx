@@ -26,7 +26,8 @@ export default function TypeOn({ text, as: Tag = "span", className = "", accentF
   const shown = text.slice(0, n);
   const cut = accentFrom >= 0 ? Math.min(accentFrom, n) : n;
   return (
-    <Tag ref={ref} className={`type-on ${className}`} aria-label={text}>
+    <Tag ref={ref} className={`type-on ${className}`}>
+      <span className="sr-only">{text}</span>
       <span aria-hidden="true">
         {shown.slice(0, cut)}
         {cut < n && <span className="type-on-accent">{shown.slice(cut)}</span>}

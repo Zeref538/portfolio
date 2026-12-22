@@ -81,7 +81,7 @@
 body.cursor-out .cursor-dot, body.cursor-out .cursor-ring { opacity: 0; }
 /* the native cursor stays hidden on everything clickable, not just <a> and <button>,
    so clickable cards no longer show two cursors at once */
-@media (pointer: fine) { body.custom-cursor [role="button"], body.custom-cursor label, body.custom-cursor summary, body.custom-cursor select { cursor: none !important; } }
+@media (pointer: fine) { body.custom-cursor .pj3, body.custom-cursor label, body.custom-cursor summary, body.custom-cursor select { cursor: none !important; } }
 
 /* section headings and the contact line type themselves in when scrolled to */
 .type-on .caret { display: inline-block; width: 2px; height: 0.9em; margin-left: 3px; vertical-align: -0.08em; border-radius: 1px; background: var(--text); animation: caret-blink 1s steps(1) infinite; }
