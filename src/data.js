@@ -52,7 +52,7 @@ export const experience = [
         status: "completed",
         verify: "https://internship.flyrank.ai/verify/FR-D11-2BABA-10084?first_name=John",
         summary:
-          "Built a content refresh-priority ranker over a 9.8M-row search warehouse. One 9-client test called it a tie with a five-line rule; re-tested on all 29 clients, a rule-and-model blend beat the rule on every seed.",
+          "Built a content refresh-priority ranker over a 79M-row search warehouse. One 9-client test called it a tie with a five-line rule; re-tested on all 29 clients, a rule-and-model blend beat the rule on every seed.",
         more: [
           "Shipped the ranker in DuckDB and wrote the data contract behind it - eligibility gate, features, and the columns banned for leakage.",
           "Killed my own result: Precision@50 of 0.88 beat the hand-written rule's 0.86, but tie-breaking alone swings the rule between 0.76 and 0.92, so I reported the win as noise.",
@@ -158,9 +158,9 @@ export const projects = [
     title: "usage-mcp - Ask Claude About Its Own Usage",
     groups: ["Agentic AI"],
     description:
-      "Checking my AI usage meant writing SQL, so I built an MCP server: a small program that gives Claude ready-made tools over a local usage database. I tested it against the obvious alternative, Claude writing its own SQL, on the same 12 questions three times each. Accuracy is a tie at 36 of 36, and the server answers in 38% to 52% less time.",
+      "Checking my AI usage meant writing SQL, so I built an MCP server: a small program that gives Claude ready-made tools over a local usage database. I tested it against the obvious alternative, Claude writing its own SQL, on 24 questions, three times each, with two models. Accuracy is a tie (143 of 144 against 144 of 144), and the server answers in 37% to 54% less time.",
     tags: ["MCP", "Agentic AI", "Python", "SQLite", "Model Evaluation"],
-    metric: "36/36 correct, same as SQL, in 38% to 52% less time",
+    metric: "143/144 correct, a tie with SQL, in 37% to 54% less time",
     category: "Agentic AI · Tools · Evaluation",
     date: "2026",
     image: "/projects/usage-mcp-1.jpg",
@@ -174,10 +174,10 @@ export const projects = [
     ],
     link: "https://github.com/Zeref538/usage-mcp",
     highlights: [
-      "Same 12 questions, 3 runs each, two models: Haiku took 3.7 s against 6.0 s for SQL and Sonnet 3.5 s against 7.3 s, all four at 36/36",
-      "The first version misread one question (11 of 12) because Claude had to sort the rows itself; adding a sort option to the tool fixed it",
-      "The database opens read-only and every value is passed separately from the SQL, so a question cannot change the data",
-      "15 tests, and a demo mode with made-up data so anyone can try it without my logs",
+      "24 questions, 3 runs each: Haiku took 4.2 s against 6.6 s for SQL and Sonnet 3.2 s against 7.0 s, writing 37% to 60% less text on the way",
+      "I wrote 12 new questions after building it, and the first version got only 18 of 36: half needed data its three tools could not reach. A read-only SQL tool as a last resort took that to 35 and 36 of 36",
+      "Opening the file read-only was not enough, as SQL could still create another file, so SQLite now refuses every statement that is not a read",
+      "25 tests, and a demo mode with made-up data so anyone can try it without my logs",
     ],
   },
   {
@@ -206,7 +206,7 @@ export const projects = [
     title: "Hangin' - PH Air Quality Forecaster",
     groups: ["ML & Forecasting", "Full Stack"],
     description:
-      "PM2.5 forecasting dashboard for 29 Philippine cities, 1-24 hours ahead, with plain-language health advice instead of raw pollutant numbers. Most PH air trackers only show the current reading; Hangin' predicts where it's heading and shows its own accuracy honestly, tested on a full year of air it never saw (43,685 hours per horizon, 3 seeds) against a naive \"same as now\" guess. A pooled HistGradientBoostingRegressor (one model per horizon) trained on hourly Open-Meteo history since 2022, tuned with a 160-trial randomized search, retrained monthly behind a gate that only ships a better model, and served through a full-bleed Leaflet map with a live land-clipped PM2.5 heat overlay, geolocation, and a Simple/Expert toggle so the same accuracy numbers read for a recruiter or a commuter.",
+      "PM2.5 forecasting dashboard for 29 Philippine cities, 1-24 hours ahead, with plain-language health advice instead of raw pollutant numbers. Most PH air trackers only show the current reading; Hangin' predicts where it's heading and shows its own accuracy honestly, tested on a full year of air it never saw (at least 43,685 forecasts per horizon, 3 seeds) against a naive \"same as now\" guess. A pooled HistGradientBoostingRegressor (one model per horizon) trained on hourly Open-Meteo history since 2022, tuned with a 160-trial randomized search, retrained monthly behind a gate that only ships a better model, and served through a full-bleed Leaflet map with a live land-clipped PM2.5 heat overlay, geolocation, and a Simple/Expert toggle so the same accuracy numbers read for a recruiter or a commuter.",
     tags: ["Python", "scikit-learn", "Pandas", "Time-Series", "Open-Meteo", "React", "Leaflet"],
     metric: "41% less error than naive at 12h, over a full unseen year",
     category: "ML Forecasting · Full-Stack",
@@ -230,9 +230,9 @@ export const projects = [
     title: "ML Serving - An Air Quality Forecast API That Checks Itself",
     groups: ["ML & Forecasting", "MLOps"],
     description:
-      "A trained model is no use inside a notebook, so I served my air quality forecaster as a public API with Docker, tests on every push and a daily check for broken input data. It beats \"no change\" by 12% to 45% on 2,760 to 2,875 forecasts per horizon, all made after the model was frozen. The daily check caught 28 of 28 faults it had not been designed around.",
+      "A trained model is no use inside a notebook, so I served my air quality forecaster as a public API with Docker, tests on every push and a daily check for broken input data. It beats \"no change\" by 12% to 45% on 2,760 to 2,875 forecasts per horizon, all made after the model was frozen. The daily check caught 4 kinds of input fault it had not been designed around, in all 28 test weeks.",
     tags: ["FastAPI", "Docker", "GitHub Actions", "scikit-learn", "Time-Series"],
-    metric: "12% to 45% less error than \"no change\" · 28/28 new faults caught",
+    metric: "12% to 45% less error than \"no change\" · faults caught in 28 of 28 weeks",
     category: "MLOps · API · Monitoring",
     date: "2026",
     image: "/projects/ml-serving-1.jpg",
@@ -251,8 +251,8 @@ export const projects = [
     highlights: [
       "Average error at 12 hours is 1.92 µg/m³ against 3.52 for assuming nothing changes (2,820 forecasts); at 24 hours the gap shrinks to 1.99 against 2.26",
       "Each forecast comes with an 80% range, and the real value landed inside it 80% to 82% of the time on weeks it was not tuned on",
-      "The drift check raised a false alarm on 1.2% of 251 normal weeks, caught 35 of 35 faults it was built for and 28 of 28 written afterwards",
-      "Model files are checked against saved fingerprints before loading; the free server sleeps when idle, so the first call can be slow",
+      "The drift check raised a false alarm on 1.2% of 251 normal weeks, and caught both the faults it was built for and the 4 kinds written afterwards",
+      "Model files are checked against saved fingerprints before loading; when the weather source refuses the free server, it answers with the last saved forecast and says so",
     ],
   },
   {
@@ -726,7 +726,7 @@ export const projects = [
     title: "Lang Labs - C, C++ and Java, One Program Each",
     groups: ["Systems"],
     description:
-      "Python hides memory, speed and disk writes, so I built one program per language to see them: a memory allocator in C, a vector search in C++ and an API in Java. The search is 152 times faster than a plain loop at 99% recall, and the API kept 48 of 48 confirmed saves when it was killed in the middle of saving.",
+      "Python hides memory, speed and disk writes, so I built one program per language to see them: a memory allocator in C, a vector search in C++ and an API in Java. The search is 152 times faster than a plain loop at 99% recall, and the API kept 48 of 48 confirmed saves when it was killed the moment it confirmed them.",
     tags: ["C++", "C", "Java", "Spring Boot", "Vector Search"],
     metric: "152x faster search at 99.0% recall · 48/48 saves kept",
     category: "Systems · Performance · Durability",
