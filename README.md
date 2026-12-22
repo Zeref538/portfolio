@@ -34,7 +34,7 @@ Full details, screenshots, and demos on the [live site](https://johnandrei.verce
 npm install
 npm run dev    # http://localhost:5173
 npm run build  # production build into dist/
-npm run index  # rebuild zeref-bot's vector index (api/_index.json) after editing content
+npm run index  # refresh the project READMEs from GitHub, then rebuild zeref-bot's index (api/_index.json)
 ```
 
 `npm run index` needs the Azure env vars (`.env.local`) and an embeddings deployment

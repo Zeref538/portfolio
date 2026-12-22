@@ -9,6 +9,8 @@ pinned: false
 
 # ACRA - Adaptive Color Re-Encoding System
 
+
+Case study: [acra-sandy.vercel.app/case-study.html](https://acra-sandy.vercel.app/case-study.html)
 Color accessibility tool that re-encodes images so color-blind (CVD) users can distinguish colors that would otherwise look identical to them.
 
 ---
@@ -149,7 +151,7 @@ ACRA/
 | `GET` | `/jobs` | List your processed jobs |
 | `GET` | `/jobs/{id}` | Get one job with metrics |
 | `DELETE` | `/jobs/{id}` | Delete a job |
-| `POST` | `/test-runs` | Run pipeline and store permanently |
+| `POST` | `/test-runs` | Retain diagnostic metrics; image access expires after 24 hours |
 | `GET` | `/test-runs` | List all test runs |
 | `GET` | `/test-runs/analytics` | Aggregate metrics across all runs |
 | `DELETE` | `/test-runs/{id}` | Delete one test run |

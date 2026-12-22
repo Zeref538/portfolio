@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "vite build && node scripts/prerender-meta.mjs",
     "preview": "vite preview",
-    "index": "node scripts/build-index.mjs"
+    "index": "node scripts/sync-readmes.mjs && node scripts/build-index.mjs"
   },
   "dependencies": {
     "@fontsource-variable/jetbrains-mono": "^5.3.0",

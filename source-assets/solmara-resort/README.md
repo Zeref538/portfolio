@@ -1,5 +1,7 @@
 # Solmara Resort & Villas 🌙
 
+Case study: [docs/case-study.html](docs/case-study.html) (what was built, how Selene checks the calendar, and the 31 checks that were run).
+
 A modern-luxury rebrand of the Kina-Resort project — rebuilt from scratch with a new stack, new identity, and an AI concierge.
 
 **Original:** vanilla JS + Vite + Firebase (Kina Resort)
