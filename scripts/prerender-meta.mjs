@@ -17,6 +17,11 @@ const SITE = "https://johnandrei.vercel.app";
 const { projects } = await import(pathToFileURL(path.join(ROOT, "src", "data.js")).href);
 const { slugify } = await import(pathToFileURL(path.join(ROOT, "src", "slug.js")).href);
 
+const { unproven } = await import(pathToFileURL(path.join(ROOT, "src", "skillProof.js")).href);
+
+// a skill on the site needs a project behind it
+if (unproven().length) throw new Error(`skills with no project: ${unproven().join(", ")}`);
+
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 // Google shows about 155 characters of a description; cut at a word, not mid-word.
