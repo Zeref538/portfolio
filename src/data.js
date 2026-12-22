@@ -661,9 +661,9 @@ export const projects = [
     title: "Token-Optimization LLM Fine-Tuning",
     groups: ["Fine-Tuning LLMs"],
     description:
-      "Fine-tuned a free open-weights model (Qwen2.5-1.5B-Instruct) via LoRA to say the same thing in fewer tokens without giving up accuracy - four training runs on free Kaggle T4s, with accuracy and token count always reported together, because a shorter wrong answer is a failure, not a saving. Runs v1–v3 traded 18–24 accuracy points for ~70% fewer tokens; diagnosing why produced v4: self-distillation on the base model's own verified-correct reasoning, keeping only generations that already reached the right answer and trimming boilerplate rather than derivation.",
+      "Fine-tuned a free open-weights model (Qwen2.5-1.5B-Instruct) via LoRA to say the same thing in fewer tokens, and measured what that costs in accuracy - four training runs on free Kaggle T4s, with accuracy and token count always reported together, because a shorter wrong answer is a failure, not a saving. Runs v1–v3 traded 18–24 accuracy points for ~70% fewer tokens; diagnosing why produced v4: self-distillation on the base model's own verified-correct reasoning, keeping only generations that already reached the right answer and trimming boilerplate rather than derivation. On 500 questions the project had never used, v4 wrote 18% fewer tokens and scored 5.2 points below the original model.",
     tags: ["LLM Fine-Tuning", "LoRA", "Unsloth", "PyTorch", "Qwen2.5", "Python"],
-    metric: "−17% tokens · accuracy within 5 pts",
+    metric: "−18% tokens · −5.2 pts accuracy (n=500)",
     category: "Fine-Tuning · Model Efficiency · Evaluation",
     date: "2026",
     image: "/projects/lean-cover.jpg",
@@ -685,7 +685,8 @@ export const projects = [
     highlights: [
       "Self-distillation recipe: trained on the base model's own reasoning, filtered to the 77.3% of generations that were already correct - so output length still scales with problem difficulty",
       "Two hypotheses for v1–v3's accuracy cost tested and falsified by evidence (compressor deleting reasoning; line-joining format), and less training made it worse, not better",
-      "Honest evaluation on a held-out GSM8K test split disjoint from training, reporting accuracy and mean output tokens together across all five models",
+      "Retested the best run on 500 new GSM8K questions with the rules written down first: the first test had said 5 points lost on 100 questions, too few to be sure, and the bigger one confirmed it at 5.2",
+      "Compared the training with simply asking for shorter answers: the gentlest prompt cut 25% of the tokens for 6 points (n=200, different questions), so v4's trade is no better than one free sentence",
     ],
   },
   {
