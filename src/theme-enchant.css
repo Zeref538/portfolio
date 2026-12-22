@@ -182,14 +182,8 @@ body.custom-cursor:has(.cursor-ring.hovering, .cursor-ring.linking) .cursor-dot 
 .pj3-words a:hover, .pj3-words a:focus-visible { background: var(--accent-dim); color: var(--text); text-decoration: none; }
 
 /* skills: no card, just the logo and name; a soft shadow keeps both readable on the bokeh */
-.stack-bare { aspect-ratio: auto; background: none; border: 0; }
-.stack-bare:hover { box-shadow: none; }
 /* dark mode: a thin light rim plus soft glow, so black logos (C, Unity, Ollama) show on the black page */
-.stack-bare .skill-icon { filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.6)) drop-shadow(0 0 7px rgba(255, 255, 255, 0.22)); }
-.stack-bare .stack-tile-name { color: var(--text); text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8); }
 /* light mode: a thin dark rim plus drop shadow, so pale logos (JS yellow, SEO) show on white */
-:root[data-theme="light"] .stack-bare .skill-icon { filter: drop-shadow(0 0 1px rgba(0, 0, 0, 0.45)) drop-shadow(0 2px 4px rgba(0, 0, 0, 0.25)); }
-:root[data-theme="light"] .stack-bare .stack-tile-name { text-shadow: 0 1px 3px rgba(0, 0, 0, 0.12); }
 
 /* hero buttons: room for the magnetic Get in Touch to drift without touching Download CV */
 .hero-actions { gap: 26px; }

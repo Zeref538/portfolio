@@ -24,7 +24,8 @@ import ContactForm from "./components/ContactForm.jsx";
 import GradualBlur from "./components/GradualBlur.jsx";
 import StatusBar from "./components/StatusBar.jsx";
 import ChatWidget, { ChatDial, askAbout } from "./components/ChatWidget.jsx";
-import { SkillIcon, IssuerIcon } from "./skillIcons.jsx";
+import { IssuerIcon } from "./skillIcons.jsx";
+import SkillExplorer from "./components/SkillExplorer.jsx";
 import { LuExternalLink, LuBadgeCheck, LuFileText, LuLinkedin, LuMail, LuCheck, LuPhone, LuSun, LuMoon } from "react-icons/lu";
 import { LinkIcon } from "./linkIcon.jsx";
 import { LuPlay, LuBookOpen } from "react-icons/lu";
@@ -520,7 +521,7 @@ export default function App() {
       {(() => {
         // Arrow keys walk the whole filtered list, not just the cards visible
         // before "show more", and wrap at both ends.
-        const list = filteredProjects;
+        const list = filteredProjects.includes(openProject) ? filteredProjects : projects;
         const idx = openProject ? list.indexOf(openProject) : -1;
         const step = (d) => setOpenProject(list[(idx + d + list.length) % list.length]);
         return (
@@ -898,23 +899,9 @@ export default function App() {
 
         <section id="skills">
           <Reveal className="container">
-            <div className="section-label"><span className="prompt-sym" aria-hidden="true">❯</span> <TypeOn keepCaret text="nvidia-smi --skills" /></div>
+            <div className="section-label"><span className="prompt-sym" aria-hidden="true">❯</span> <TypeOn keepCaret text="which --all" /></div>
             <div className="section-out"># {skills.reduce((n, g) => n + g.items.length, 0)} packages installed across {skills.length} groups</div>
-            {skills.map((g) => (
-              <div className="stack-group" key={g.group}>
-                <h3 className="stack-group-title">{g.group}</h3>
-                <div className="stack-grid">
-                  {g.items.map((s, i) => (
-                    <div key={s} className="stack-glow stack-bare">
-                      <div className="stack-tile" style={{ "--i": i }}>
-                        <SkillIcon name={s} />
-                        <span className="stack-tile-name">{s}</span>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            ))}
+            <SkillExplorer onOpen={setOpenProject} />
           </Reveal>
         </section>
 

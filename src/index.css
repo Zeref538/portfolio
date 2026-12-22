@@ -1415,83 +1415,9 @@ button.nav-icon {
 .border-glow-card:hover .tag { border-color: color-mix(in srgb, var(--accent) 30%, transparent); }
 
 /* ---------- skills (tech-stack tile grid) ---------- */
-.stack-group { margin-bottom: 36px; }
-.stack-group:last-child { margin-bottom: 0; }
-
-.stack-group-title {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-family: var(--font-mono);
-  font-size: 14px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: 16px;
-}
-
-.stack-group-title::after {
-  content: "";
-  flex: 1;
-  height: 1px;
-  background: var(--border);
-}
-
-.stack-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(78px, 1fr));
-  gap: 10px;
-  justify-items: stretch;
-}
-
-/* each tile is wrapped in a BorderGlow card (.stack-glow); the card provides
-   the surface + edge glow, so the tile itself is just the inner layout */
-.stack-glow {
-  aspect-ratio: 1 / 1; /* perfect square */
-  transition: transform 0.28s var(--ease), box-shadow 0.28s var(--ease);
-}
-.stack-glow:hover {
-  transform: translate3d(0, 0, 0.01px) scale(1.07);
-  box-shadow: 0 10px 28px color-mix(in srgb, var(--accent) 20%, transparent);
-  z-index: 5;
-}
 
 /* the BorderGlow inner wrapper defaults to overflow:auto, which flashes a
    scrollbar while the icon/font load - pin it hidden inside skill tiles */
-.stack-glow .border-glow-inner { overflow: hidden; }
-
-.stack-tile {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  padding: 8px 6px;
-  height: 100%;
-  width: 100%;
-  box-sizing: border-box;
-  overflow: hidden;
-}
-
-.stack-tile .skill-icon {
-  width: 25px;
-  height: 25px;
-}
-.stack-tile-name {
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  color: var(--text-muted);
-  text-align: center;
-  line-height: 1.3;
-  transition: color 0.25s var(--ease);
-}
-
-.stack-glow:hover .stack-tile-name { color: var(--text); }
-
-@media (prefers-reduced-motion: reduce) {
-  .stack-glow:hover { transform: none; }
-}
 
 /* ---------- certifications (badge wall) ---------- */
 .cert-filters {
@@ -2139,17 +2065,6 @@ footer.ft {
 .reveal.pj-item.visible { transform: none; transition-delay: calc(min(var(--i, 0), 6) * 0.06s); }
 
 /* Skills: tiles pop in one by one (--i set inline per tile) */
-.reveal .stack-tile {
-  opacity: 0;
-  transform: translateY(10px);
-  transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
-  transition-delay: 0.0s;
-}
-.reveal.visible .stack-tile {
-  opacity: 1;
-  transform: none;
-  transition-delay: calc(min(var(--i, 0), 12) * 0.03s);
-}
 
 /* Certifications: chips scale-pop in a cascade */
 .reveal .certs-grid > * {
@@ -2289,7 +2204,6 @@ html, body { overflow-x: hidden; max-width: 100%; }
   .edu-card { padding: 24px 20px; }
 
   /* skill tiles: a touch smaller so more fit per row */
-  .stack-grid { grid-template-columns: repeat(auto-fill, minmax(74px, 1fr)); gap: 9px; }
 }
 
 /* phones */
@@ -2302,9 +2216,6 @@ html, body { overflow-x: hidden; max-width: 100%; }
   .hero-actions { width: 100%; }
   .hero-actions .btn, .hero-actions .magnet { flex: 1 1 auto; justify-content: center; }
   .about-text p { font-size: 16px; }
-  .stack-grid { grid-template-columns: repeat(auto-fill, minmax(68px, 1fr)); gap: 8px; }
-  .stack-tile { padding: 10px 6px; gap: 7px; }
-  .stack-tile .skill-icon { width: 26px; height: 26px; }
   .cert-filters { gap: 8px; }
   .certs-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
   .contact-links { flex-wrap: wrap; }
@@ -2317,7 +2228,6 @@ html, body { overflow-x: hidden; max-width: 100%; }
   .pj-item:hover .pj3-glow { transform: none; box-shadow: none; }
   .pj-item:hover .pj3-img-on { transform: none; }
   .pj-item:hover .pj3-cover img { transform: none; }
-  .stack-glow:hover { transform: none; box-shadow: none; }
 
   /* The detail overlay is `position: absolute; inset: 0` with `overflow-y: auto`,
      so once a tap latches :hover it covers the whole card AND becomes the thing

@@ -68,14 +68,12 @@ h3 { letter-spacing: -0.03em; }
   text-shadow: 0 0 16px var(--glow);
 }
 /* labels: small tracked capitals */
-.section-out, .rail-label, .hero-status, .timeline-period, .exp-track-status, .pj3-meta, .pj3-sec,
-.stack-group-title, .edu-side-label, .cf-label, .badge-art-label, .pm-meta {
+.section-out, .rail-label, .hero-status, .timeline-period, .exp-track-status, .pj3-meta, .pj3-sec, .edu-side-label, .cf-label, .badge-art-label, .pm-meta {
   font-family: var(--font-body); font-style: normal; font-weight: 600; font-size: 11.5px;
   text-transform: uppercase; letter-spacing: 0.12em;
 }
 /* other small UI text that was monospace: plain Schibsted */
-.tag, .stack-tile-name, .cert-filter, .exp-track-verify, .exp-track-toggle, .pj-showmore, .pj3-links,
-.badge-verify, .nav-icon::after, .contact-icon::after, .pm-links a { font-family: var(--font-body); }
+.tag, .cert-filter, .exp-track-verify, .exp-track-toggle, .pj-showmore, .pj3-links, .badge-verify, .nav-icon::after, .contact-icon::after, .pm-links a { font-family: var(--font-body); }
 .section-label::after { flex: 1; width: auto; background: var(--border); }
 .section-out { opacity: 1; }
 
@@ -168,7 +166,6 @@ main > section { contain-intrinsic-size: auto 900px; }
 .contact-form input, .contact-form textarea { border: 1px solid var(--field-line); }
 .contact-form ::placeholder { color: var(--text-muted); opacity: 0.85; }
 /* 2. skill names in full text colour, not grey */
-.stack-tile-name { color: var(--text); }
 /* 4. the project tag line in purple */
 .pj3-meta { color: var(--text-muted); }
 /* 5. "verify" on the internship: a filled chip, not a faint outline */
@@ -227,7 +224,6 @@ main > section { contain-intrinsic-size: auto 900px; }
 .cf-label::before { color: var(--accent); opacity: 1; }
 
 /* skill group titles: mono, lowercase, like a folder name */
-.stack-group-title { font-family: var(--font-mono); font-weight: 500; font-size: 14px; text-transform: lowercase; letter-spacing: 0; color: var(--accent); }
 
 /* ==== phones: compact. Every rule here only applies at 680px wide or less. ==== */
 @media (max-width: 680px) {
@@ -321,13 +317,6 @@ main > section { contain-intrinsic-size: auto 900px; }
   .badge-verify { justify-self: start; padding: 3px 10px; font-size: 12px; gap: 6px; }
 
   /* skills: small chips (icon + name) instead of big square tiles */
-  .stack-group { margin-bottom: 18px; }
-  .stack-group-title { font-size: 20px; margin-bottom: 10px; }
-  .stack-grid { display: flex; flex-wrap: wrap; gap: 6px; }
-  .stack-glow { aspect-ratio: auto; }
-  .stack-tile { flex-direction: row; gap: 6px; padding: 6px 10px; }
-  .stack-tile .skill-icon { width: 16px; height: 16px; }
-  .stack-tile-name { font-size: 12.5px; white-space: nowrap; }
 
   /* experience + about: tighter cards */
   .timeline-card .timeline-content { padding: 18px 16px; } /* two classes, to match the site's own rule */
