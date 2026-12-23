@@ -349,6 +349,39 @@ export const projects = [
     ],
   },
   {
+    title: "Before You Decide - Eight Questions Answered With Data",
+    groups: ["Data"],
+    description:
+      "Eight dashboards on questions people really ask: what pay to ask for, whether an email is a scam, what to do after an earthquake. Each page gives the advice first, what to avoid next, and the proof underneath, in words a non-expert can follow. Four are built in Tableau and four in Power BI, and every number on the site is checked against its data table by a test.",
+    tags: ["Data Analysis", "Tableau", "Power BI", "SQL", "DuckDB", "Python", "Dashboard"],
+    metric: "8 dashboards, 8 case studies, 84 tests",
+    category: "Data Analysis · Tableau · Power BI",
+    date: "2026",
+    image: "/projects/before-you-decide-1.jpg",
+    images: [
+      "/projects/before-you-decide-1.jpg",
+      "/projects/before-you-decide-2.jpg",
+      "/projects/before-you-decide-3.jpg",
+      "/projects/before-you-decide-4.jpg",
+    ],
+    imagesLight: [
+      "/projects/before-you-decide-light-1.jpg",
+      "/projects/before-you-decide-light-2.jpg",
+      "/projects/before-you-decide-light-3.jpg",
+      "/projects/before-you-decide-light-4.jpg",
+    ],
+    link: "https://github.com/Zeref538/before-you-decide",
+    live: "https://zeref538.github.io/before-you-decide/",
+    demo: "https://zeref538.github.io/before-you-decide/tech-pay/case-study.html",
+    demoLabel: "case study",
+    highlights: [
+      "Scam emails: 91% of scams using a known company's name did not come from that company's address, counted on 12,864 emails",
+      "Tech jobs: startup job posts naming AI went from 18% in 2023 to 59% in 2026, across 15,313 posts",
+      "Earthquakes: after a quake of 7 or more, 83% had another of 5 or more within a day, from 143,585 quakes",
+      "The 10% pay gap for working fully in the office shrank to 3 to 4% once people with the same job title were compared, and the page says so",
+    ],
+  },
+  {
     title: "PH Data Analysis - When Food Is Cheap in the Philippines",
     groups: ["Data"],
     description:
@@ -878,7 +911,7 @@ export const shelfSlugs = [
   { name: "LLMs from Scratch", slugs: ["liitllm", "munti"] },
   { name: "Fine-Tuning", slugs: ["defer", "refusal-calibration-llm-fine-tuning", "token-optimization-llm-fine-tuning"] },
   { name: "Agents", slugs: ["yoda", "alfred", "callback-ai", "usage-mcp"] },
-  { name: "Forecasting & Data", slugs: ["hangin", "apaw", "ml-serving", "ph-data-analysis"] },
+  { name: "Forecasting & Data", slugs: ["before-you-decide", "hangin", "apaw", "ml-serving", "ph-data-analysis"] },
   { name: "Systems & Languages Lab", slugs: ["lang-labs"], count: "3 programs" },
 ];
 
