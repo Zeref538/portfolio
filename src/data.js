@@ -95,8 +95,8 @@ export const projects = [
     title: "LLM Observability - What My AI Coding Really Costs",
     groups: ["LLMOps", "Data"],
     description:
-      "A dashboard of what my own AI coding assistant costs, how long it makes me wait and how often its tools fail. A small Python script reads the assistant's local logs, counts each reply once, prices the tokens and builds a static page. Reusing earlier input (prompt caching) cut the list price of the same tokens from $641.79 to $99.15. I pay a flat subscription, so the dollars are what this work would have cost on the API, not a bill.",
-    tags: ["LLM Observability", "Python", "SQLite", "Data Analysis", "Prompt Caching"],
+      "A dashboard of what my own AI coding assistant costs, how long it makes me wait and how often its tools fail. A small Python script reads the assistant's local logs, counts each reply once, prices the tokens and builds an interactive page. Reusing earlier input (prompt caching) cut the list price of the same tokens from $641.79 to $99.15. I pay a flat subscription, so the dollars are what this work would have cost on the API, not a bill.",
+    tags: ["LLM Observability", "Python", "React", "Data Analysis", "Prompt Caching"],
     metric: "Caching cuts list price 85% · 1,619 replies",
     category: "LLMOps · Cost · Latency",
     date: "2026",
@@ -115,6 +115,8 @@ export const projects = [
     ],
     link: "https://github.com/Zeref538/llm-observability",
     live: "https://zeref538.github.io/llm-observability/",
+    demo: "https://zeref538.github.io/llm-observability/case-study.html",
+    demoLabel: "case study",
     highlights: [
       "Adding up every log line counts tokens 2.3 times over, because one reply is written on several lines; counting each reply once gives 176.6M tokens instead of 408.3M",
       "Half of replies finish within 3.8 s, but 1 in 20 takes 17.3 s or more (1,484 timed replies), so the page shows both and never just an average",
