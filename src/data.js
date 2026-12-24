@@ -225,7 +225,7 @@ export const projects = [
       "Calibrated 80% likely range that caught the real value 81-83% of the time; found the 2024 model had gone stale and added a gated monthly retrain",
       "Set a 2% bar before testing a better 24h model: the first try missed it (1.8%) and was not shipped, the second passed on 86 unseen days (2.8% less error, 10,320 forecasts) and is live; a Manila model trained on real OpenAQ sensors beat every simple guess by 1.3-16.9%",
       "Tested a PyTorch LSTM on the same unseen year (3 seeds): it beat the naive guess at every horizon but trailed the trees by 23% at 1h and 3% at 24h, so the trees stayed",
-      "Live PM2.5 heat overlay clipped to PH landmass, light and dark themes, hourly GitHub Actions refresh",
+      "Live PM2.5 heat overlay clipped to PH landmass, light and dark themes, scheduled GitHub Actions refresh",
     ],
   },
   {
