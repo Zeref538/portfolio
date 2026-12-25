@@ -14,6 +14,8 @@ import { lazy, Suspense, useEffect, useRef, useState } from "react";
 // loads after the first paint instead of in front of it.
 import { projectImages } from "./theme.js";
 import { flushSync } from "react-dom";
+import { Link } from "react-router-dom";
+import { slugify } from "./slug.js";
 import { profile, experience, projects, skills, certifications, education } from "./data.js";
 import TypeOn from "./components/TypeOn.jsx";
 import WordRise from "./components/WordRise.jsx";
@@ -682,7 +684,18 @@ export default function App() {
 
                       {/* always-visible details under the cover */}
                       <div className="pj3-info">
-                        <h3>{p.title}</h3>
+                        {/* A real link, so search engines find the project's page
+                            and ctrl-click opens it. A plain click still opens the
+                            card; tabIndex -1 because the card itself is the tab stop. */}
+                        <h3>
+                          <Link
+                            to={`/projects/${slugify(p.title)}`}
+                            tabIndex={-1}
+                            onClick={(e) => (e.ctrlKey || e.metaKey || e.shiftKey ? e.stopPropagation() : e.preventDefault())}
+                          >
+                            {p.title}
+                          </Link>
+                        </h3>
                         <span className="pj3-meta">{p.category}</span>
                         <p className="pj3-desc">{p.description}</p>
                         <div className="tags pj3-tags">
