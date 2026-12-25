@@ -234,10 +234,12 @@ function ExpTrack({ t }) {
 // Both theme sets are on the card from the start and CSS shows the one that
 // matches data-theme. Swapping the list on a theme switch mounted pictures the
 // browser had never fetched, so the grey placeholder showed for about a second.
-// ponytail: cards on screen download both sets (~3 extra images each); lazy
-// loading still holds back the cards further down.
+// Only the first picture of each set is there until the card is on screen.
+// loading="lazy" alone did not hold the rest back: the browser starts lazy
+// pictures a few screens early, so opening the page fetched all 136 (19 MB).
 function CyclingCover({ images, light, alt }) {
   const [idx, setIdx] = useState(0);
+  const [seen, setSeen] = useState(false);
   const ref = useRef(null);
   // only cross-fade while the card is actually on screen - keeps 8 cards from
   // each running a timer + image swap in the background
@@ -249,11 +251,12 @@ function CyclingCover({ images, light, alt }) {
     const start = () => { if (id == null) id = setInterval(() => setIdx((i) => i + 1), 4600); };
     const stop = () => { if (id != null) { clearInterval(id); id = null; } };
     if (!host || typeof IntersectionObserver === "undefined") {
+      setSeen(true);
       start();
       return stop;
     }
     const io = new IntersectionObserver(
-      ([e]) => (e.isIntersecting ? start() : stop()),
+      ([e]) => { if (e.isIntersecting) { setSeen(true); start(); } else stop(); },
       { threshold: 0.1 }
     );
     io.observe(host);
@@ -261,7 +264,7 @@ function CyclingCover({ images, light, alt }) {
   }, [images, light]);
   if (!images?.length) return null;
   const set = (list, name) =>
-    list.map((src, i) => (
+    (seen ? list : list.slice(0, 1)).map((src, i) => (
       <img
         key={name + src}
         ref={i === 0 && name === "dark" ? ref : undefined}
