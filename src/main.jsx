@@ -1,10 +1,7 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
-import App from "./App.jsx";
-import ProjectPage from "./ProjectPage.jsx";
-import NotFound from "./NotFound.jsx";
-import Privacy from "./Privacy.jsx";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import SiteRoutes from "./routes.jsx";
+import { BrowserRouter } from "react-router-dom";
 // Fonts ship with the site instead of loading from fonts.googleapis.com. A
 // Google-hosted font sends every visitor's IP address to Google on every page
 // view, which is a disclosure nobody agreed to, and it is one more network
@@ -32,20 +29,13 @@ import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/react";
 import { finishLoader } from "./loader.js";
 
+// #root arrives already filled in, for search engines (src/prerender.jsx). It is
+// redrawn here rather than hydrated: the hero animations start from other values
+// in a browser, and the loader hides the swap.
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
-    {/* Two routes: the single-page site, and one case-study page per project.
-        Deep links like /projects/yoda need the rewrite in vercel.json, or the
-        host looks for a file at that path and returns its own 404. */}
     <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<App />} />
-        <Route path="/projects/:slug" element={<ProjectPage />} />
-        {/* Anything else. Without this, a mistyped URL fell through to the
-            host's own bare 404 with no link back to the site. */}
-        <Route path="/privacy" element={<Privacy />} />
-        <Route path="*" element={<NotFound />} />
-      </Routes>
+      <SiteRoutes />
     </BrowserRouter>
     <Analytics />
     <SpeedInsights />

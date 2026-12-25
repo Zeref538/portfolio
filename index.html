@@ -38,20 +38,39 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "John Andrei Martinez",
-        "url": "https://johnandrei.vercel.app/",
-        "image": "https://johnandrei.vercel.app/john-andrei-martinez.jpg",
-        "jobTitle": "AI/ML Engineer",
-        "email": "mailto:martinezjandrei8425@gmail.com",
-        "sameAs": [
-          "https://github.com/Zeref538",
-          "https://linkedin.com/in/john-andrei-martinez-499a0b343",
-          "https://www.kaggle.com/johnandreimartinez"
-        ],
-        "address": { "@type": "PostalAddress", "addressCountry": "PH" },
-        "alumniOf": { "@type": "CollegeOrUniversity", "name": "Our Lady of Fatima University" },
-        "knowsAbout": ["Machine Learning", "Data Analysis", "Computer Vision", "Retrieval-Augmented Generation", "Python", "PyTorch"]
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://johnandrei.vercel.app/#website",
+            "url": "https://johnandrei.vercel.app/",
+            "name": "John Andrei Martinez",
+            "publisher": { "@id": "https://johnandrei.vercel.app/#john" }
+          },
+          {
+            "@type": "ProfilePage",
+            "url": "https://johnandrei.vercel.app/",
+            "name": "John Andrei Martinez - AI/ML Engineer",
+            "isPartOf": { "@id": "https://johnandrei.vercel.app/#website" },
+            "mainEntity": { "@id": "https://johnandrei.vercel.app/#john" }
+          },
+          {
+            "@type": "Person",
+            "@id": "https://johnandrei.vercel.app/#john",
+            "name": "John Andrei Martinez",
+            "url": "https://johnandrei.vercel.app/",
+            "image": "https://johnandrei.vercel.app/john-andrei-martinez.jpg",
+            "jobTitle": "AI/ML Engineer",
+            "email": "mailto:martinezjandrei8425@gmail.com",
+            "sameAs": [
+              "https://github.com/Zeref538",
+              "https://linkedin.com/in/john-andrei-martinez-499a0b343",
+              "https://www.kaggle.com/johnandreimartinez"
+            ],
+            "address": { "@type": "PostalAddress", "addressCountry": "PH" },
+            "alumniOf": { "@type": "CollegeOrUniversity", "name": "Our Lady of Fatima University" },
+            "knowsAbout": ["Machine Learning", "Data Analysis", "Computer Vision", "Retrieval-Augmented Generation", "Python", "PyTorch"]
+          }
+        ]
       }
     </script>
     <!-- Loading screen: a boot log that types itself out, then lifts off the
@@ -103,6 +122,8 @@
       @media (max-width: 680px) { #loader { font-size: 11px; } }
       @media (max-width: 359px) { #loader { font-size: 9.5px; } #loader .ld-log { width: calc(100vw - 20px); } }
     </style>
+    <!-- no JavaScript: nothing would lift the curtain, so don't draw it -->
+    <noscript><style>#loader { display: none; }</style></noscript>
 </head>
   <body>
     <div id="loader" aria-hidden="true">
