@@ -4,7 +4,7 @@ import { LuArrowLeft, LuArrowUpRight, LuArrowRight } from "react-icons/lu";
 import { LinkIcon } from "./linkIcon.jsx";
 import { SiGithub } from "react-icons/si";
 import { projects } from "./data.js";
-import { findProject, slugify } from "./slug.js";
+import { findProject, pageTitle, slugify } from "./slug.js";
 import Reveal from "./components/Reveal.jsx";
 import StatusBar from "./components/StatusBar.jsx";
 import { ChatDial } from "./components/ChatWidget.jsx";
@@ -39,7 +39,7 @@ export default function ProjectPage() {
     // Per-page title and description. Without this every project shares the
     // homepage's tags, so a shared link and a search result both say
     // "John Andrei Martinez - AI/ML Engineer" no matter which project it is.
-    document.title = `${project.title} - John Andrei Martinez`;
+    document.title = pageTitle(project.title);
     const meta = document.querySelector('meta[name="description"]');
     const prevDesc = meta?.content;
     if (meta) meta.content = project.description.slice(0, 300);

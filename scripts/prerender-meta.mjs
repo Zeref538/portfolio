@@ -17,7 +17,7 @@ const DIST = path.join(ROOT, "dist");
 const SITE = "https://johnandrei.vercel.app";
 
 const { projects } = await import(pathToFileURL(path.join(ROOT, "src", "data.js")).href);
-const { slugify } = await import(pathToFileURL(path.join(ROOT, "src", "slug.js")).href);
+const { slugify, pageTitle } = await import(pathToFileURL(path.join(ROOT, "src", "slug.js")).href);
 
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
@@ -83,7 +83,7 @@ const urls = [`${SITE}/`, `${SITE}/case-study/`];
 for (const p of projects) {
   const slug = slugify(p.title);
   const url = `${SITE}/projects/${slug}`;
-  const title = `${p.title} - John Andrei Martinez`;
+  const title = pageTitle(p.title);
   const desc = clip(p.description);
   const cover = p.images?.[0] || p.image;
   let html = head(base, { title, desc, url });

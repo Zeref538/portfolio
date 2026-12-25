@@ -27,3 +27,9 @@ export function findProject(slug) {
     seen.set(s, p.title);
   }
 }
+
+// Google cuts long titles, so the name goes only where it fits.
+export function pageTitle(title) {
+  const full = `${title} - John Andrei Martinez`;
+  return full.length > 65 ? title : full;
+}
