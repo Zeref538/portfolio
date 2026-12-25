@@ -678,7 +678,7 @@ export const projects = [
       "/projects/tab-light-3.jpg",
     ],
     link: "https://github.com/Zeref538/tab",
-    live: "https://tab-demo.onrender.com",
+    live: "https://tab-receipts.vercel.app/demo",
     demo: "https://zeref538.github.io/tab/",
     demoLabel: "case study",
     highlights: [

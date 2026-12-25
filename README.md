@@ -17,7 +17,7 @@ The site shows five full cards and groups everything else into short rows.
 | Fix First | Ranks which web pages to refresh first, against a five-line rule written before any model | P@50 0.853 vs 0.764 for the rule, better in 25 of 30 folds |
 | Count Once | Usage metering and billing backend where a retried request is never billed twice | 10 simultaneous retries, 1 billed event, 30 tests |
 | Fox, Not Wolf | Matches images to blog posts by meaning, and refuses a wrong match | 13/13 first suggestions right, 3/3 posts with no match refused |
-| TAB | Reads receipts into a ledger and flags the ones whose numbers don't add up | 89 of 100 totals right on CORD receipts, 1% wrong without a warning ([demo](https://tab-demo.onrender.com)) |
+| TAB | Reads receipts into a ledger and flags the ones whose numbers don't add up | 89 of 100 totals right on CORD receipts, 1% wrong without a warning ([demo](https://tab-receipts.vercel.app/demo)) |
 | [LLM Observability](https://github.com/Zeref538/llm-observability) | Dashboard of what my own AI coding costs and how long it waits ([demo](https://zeref538.github.io/llm-observability/)) | $99.15 at list price vs $641.79 without caching, 1,619 replies |
 
 Full details, screenshots, and demos on the [live site](https://johnandrei.vercel.app).
