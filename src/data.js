@@ -92,6 +92,39 @@ export const experience = [
 
 export const projects = [
   {
+    title: "Before You Decide - 8 Dashboards That Give Advice",
+    groups: ["Data"],
+    description:
+      "Eight questions people actually ask, each answered from a real dataset and each page opening with what to do and what to avoid before any chart. Four of the dashboards are built in Tableau and four in Power BI, and both read the same tables the website reads, so the three never disagree. Two ideas were tested and failed, and the pages say so instead of hiding it: stocking up on onions when they look cheap saved 2.6% on old prices then lost 1.0% on prices it had never seen, and the 10% pay gap for working in the office shrinks to 3 to 4% once people with the same job title are compared.",
+    tags: ["Tableau", "Power BI", "DuckDB", "Python", "SQL"],
+    stack: [
+      { label: "Language", items: ["Python 3.12+"] },
+      { label: "Data", items: ["DuckDB", "pandas", "Parquet and CSV tables in the repo"] },
+      { label: "Dashboards", items: ["Tableau Public (4)", "Power BI Desktop PBIP (4)"] },
+      { label: "Website", items: ["Plain HTML, CSS and JavaScript built by site/build.py", "No server"] },
+      { label: "Tests", items: ["pytest, 84 passing"] },
+    ],
+    metric: "8 dashboards \u00b7 1.4M chess games",
+    category: "Data Analysis \u00b7 Dashboards \u00b7 Advice",
+    date: "2026",
+    image: "/projects/byd-cover.jpg",
+    images: [
+      "/projects/byd-cover.jpg",
+      "/projects/byd-2.jpg",
+      "/projects/byd-3.jpg",
+      "/projects/byd-4.jpg",
+    ],
+    link: "https://github.com/Zeref538/before-you-decide",
+    live: "https://zeref538.github.io/before-you-decide/",
+    demo: "https://public.tableau.com/app/profile/john.andrei.martinez5114",
+    demoLabel: "Tableau Public",
+    highlights: [
+      "4 Tableau workbooks and 4 Power BI reports off one set of tables: the Tableau four open live on Tableau Public, the Power BI four ship as a screenshot and a downloadable .pbip file, because publishing Power BI to the web needs a paid Pro licence",
+      "Advice first, proof second: 28 of 100 three-minute chess games end on the clock and 21 of 100 with 2 extra seconds a move (1,403,604 games); 91% of scam emails using a company's name did not come from its address (12,864 emails)",
+      "Says when it was wrong: two of the ten ideas tested did not hold up, and both failures are written on the page next to the ones that did",
+    ],
+  },
+  {
     title: "callback-ai - Adaptive Interview Simulator Agent",
     groups: ["Agentic AI"],
     description:
