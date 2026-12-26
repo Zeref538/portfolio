@@ -472,7 +472,6 @@ const ProjectCard = memo(function ProjectCard({ p, i, onOpen }) {
             <h3>{p.title}</h3>
             <span className="pj3-meta">{p.category} · {p.date}</span>
             {p.metric && <div className="pj3-stat">▸ {p.metric}</div>}
-            <p className="pj3-desc">{p.description}</p>
             <div className="pj3-sec">// impact</div>
             <ul className="pj3-highlights">
               {p.highlights.map((h) => <li key={h}>{h}</li>)}

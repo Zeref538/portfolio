@@ -336,7 +336,7 @@ export const projects = [
     ],
   },
   {
-    title: "Fix First - Choosing Which Web Pages to Update First",
+    title: "TRIAGE - Choosing Which Web Pages to Update First",
     groups: ["ML & Forecasting"],
     description:
       "FlyRank ML internship capstone: a refresh-priority ranker over 30,000 pseudonymised client content pages, built to answer one question a content team actually has - given a fixed number of review hours, which pages do you look at first? I wrote a five-line hand-written rule before any model and kept it as the thing to beat, then judged four models against it on clients none of them had ever seen. On the capstone's single split of 9 test clients the model did not win: Precision@50 of 0.88 against the rule's 0.86, a gap inside the 0.76–0.92 band the rule alone moves through from how tied scores are broken, with a client-clustered bootstrap putting the difference at -0.260 to +0.140. So I reported a tie, then went back to test it properly. Over all 29 clients in 5-fold client-grouped cross-validation, with the pass mark written down before the first run, a rank average of the rule and the model beat the rule on every seed: 0.853 against 0.764, ahead in 25 of 30 folds on seeds never used while choosing. Two findings mattered more than any model: splitting the data by row instead of by client inflates ROC-AUC from 0.618 to 0.728 in 8 of 8 draws, and the label turned out to be exactly rebuildable from two columns no guidance bans. I then swept every column with a planted positive control to prove the sweep could detect a leak, and it caught a third I had missed.",
@@ -379,7 +379,7 @@ export const projects = [
     ],
   },
   {
-    title: "Fox, Not Wolf - Matching Images to Blog Posts by Meaning",
+    title: "PAIR - Matching Images to Blog Posts by Meaning",
     groups: ["Full Stack"],
     description:
       "FlyRank backend capstone: a service that looks at an image library, works out what is in each photo, and matches images to blog posts by meaning instead of filenames. A red-fox post gets a red-fox photo; a wolf that looks similar is refused with a reason, and when nothing fits it says 'no confident match' and explains why. A local vision model (qwen3.5:4b through Ollama, $0, no API key) describes every image as validated JSON with a confidence read from its own token probabilities, posts and images become embeddings, and a mismatch guard checks each candidate for the wrong animal, a weak match or a doubtful label before anything is suggested. The numbers that mattered were the ones against me: similarity alone cannot separate the animals - 28 of 52 wolf and coyote pairings scored above the weakest real fox image - so the refusals come from the guard's kind check, not a threshold. Thresholds were tuned on 9 posts only and the result is reported with its sample size: 13 of 13 correct first suggestions on 16 posts and six well-separated animals, which shows the pipeline works end to end, not that it would score 100% on a real blog.",
@@ -410,7 +410,7 @@ export const projects = [
     ],
   },
   {
-    title: "Count Once - Usage Metering & Billing Engine",
+    title: "TALLY - Usage Metering and Billing Engine",
     groups: ["Full Stack"],
     description:
       "FlyRank backend capstone: the backend every paid API needs - how much has this customer used, what does it cost, and have they hit their limit. Every billable request carries an idempotency key and is decided under a per-tenant row lock, with a UNIQUE constraint as the backstop, so a retried request is never billed twice: ten simultaneous retries of the same call record exactly one event. Over-quota requests get honest answers - 402 when upgrading would fix it, 429 with Retry-After when nothing higher exists - and every refusal says which limit, how much is used and when it resets. AI tokens are priced in integer micro-dollars with the real cached-input and reasoning rules, because summing all four counts as input would have billed less than half (5,400 instead of 12,100 micro-dollars on the worked example). Plans stay in sync with Stripe test mode through signature-checked, deduplicated webhooks applied by a background worker with retries and alerts.",

@@ -140,8 +140,6 @@ export default function ProjectModal({ project, onClose, onPrev, onNext }) {
             ))}
           </div>
 
-          <p className="pm-desc">{p.description}</p>
-
           <ul className="pm-list">
             {p.highlights.map((h) => <li key={h}>{h}</li>)}
           </ul>
