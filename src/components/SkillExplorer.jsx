@@ -5,8 +5,29 @@ import "./SkillExplorer.css";
 
 // A project's tags rarely spell a skill the way the skills list does ("MySQL"
 // is SQL, "Java 21" is Java), so these say what else counts as proof.
+const repo = (p) => (p.link || "").split("/").pop().toLowerCase();
+const inRepos = (...names) => (p) => names.includes(repo(p));
+
 const ALSO = {
   SQL: (p) => p.tags.some((t) => /mysql|postgresql|duckdb|sqlite/i.test(t)),
+  PostgreSQL: (p) => p.tags.some((t) => /supabase/i.test(t)),
+  MongoDB: inRepos("aegix-ai"),
+  Unity: inRepos("woodland-tumble"),
+  "Hugging Face": inRepos(
+    "acra", "defer", "liitllm", "munti",
+    "token-optimization-llm-fine_tuning",
+    "refusal-calibration-llm-fine-tuning",
+    "flyrank-machine-learning-engineer-internship",
+  ),
+  Kaggle: inRepos(
+    "forge", "apaw", "hangin", "acra", "defer", "liitllm", "munti",
+    "token-optimization-llm-fine_tuning",
+    "refusal-calibration-llm-fine-tuning",
+    "flyrank-machine-learning-engineer-internship",
+  ),
+  SEO: inRepos("callback-ai", "aegix-ai", "hangin", "acra", "forge", "apaw", "solmara-resort", "portfolio"),
+  "Google Cloud": inRepos("callback-ai", "aegix-ai", "acra", "cafesync", "clicksilog"),
+  AWS: inRepos("apaw", "hangin"),
   Azure: (p) => p.tags.includes("Azure OpenAI"),
   Java: (p) => p.tags.includes("Java 21"),
   CNNs: (p) => p.tags.includes("YOLOv8"),
@@ -15,7 +36,12 @@ const ALSO = {
   GitHub: (p) => !!p.link,
   Netlify: (p) => /netlify\.app/.test(p.live || ""),
   Vercel: (p) => /vercel\.app/.test(p.live || ""),
-  Render: (p) => /onrender\.com/.test(p.live || ""),
+  Render: (p) => /onrender\.com/.test(p.live || "") || inRepos("aegix-ai", "callback-ai", "hangin", "solmara-resort")(p),
+};
+
+// A skill can be real without a card to point at. The note says where it was used.
+const NOTES = {
+  C: "Learned for a programming competition, not for a project on this page.",
 };
 const proof = (s) =>
   projects.filter((p) => p.tags.some((t) => t.toLowerCase() === s.toLowerCase()) || ALSO[s]?.(p));
@@ -50,7 +76,7 @@ export default function SkillExplorer({ onOpen }) {
         </ul>
         <div className="sx-detail" aria-live="polite">
           <h3><SkillIcon name={skill} />{skill}</h3>
-          <p>{hits.length ? `used in ${hits.length} project${hits.length > 1 ? "s" : ""}` : "not in a listed project yet"}</p>
+          <p>{hits.length ? `used in ${hits.length} project${hits.length > 1 ? "s" : ""}` : NOTES[skill] || "not in a listed project yet"}</p>
           <ul>
             {hits.map((p) => (
               <li key={p.title}>

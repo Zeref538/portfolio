@@ -35,7 +35,7 @@ import {
   SiVercel,
   SiGit,
   SiGithub,
-  SiFigma,
+
   SiNotion,
   SiKaggle,
   SiLangchain,
@@ -50,7 +50,7 @@ import {
   SiSqlite,
 } from "react-icons/si";
 import { VscAzure } from "react-icons/vsc";
-import { FaJava } from "react-icons/fa6";
+import { FaAws, FaJava } from "react-icons/fa6";
 import { TbAdjustmentsHorizontal, TbBinary, TbChartLine, TbDatabaseSearch, TbGridPattern, TbMatrix, TbRepeat, TbRobot, TbScan, TbSeo, TbSql, TbTargetArrow, TbTopologyStar3 } from "react-icons/tb";
 import {
   LuBrain,
@@ -135,7 +135,7 @@ const ICONS = {
   "Power BI": [LuChartPie, "#F2C811"],
   "Git": [SiGit, "#F05032"],
   "GitHub": [SiGithub, "var(--text)"],
-  "Figma": [SiFigma, "#F24E1E"],
+  "AWS": [FaAws, "#FF9900"],
   "Notion": [SiNotion, "var(--text)"],
   "YOLOv8": [LuScanSearch, "var(--text-muted)"],
   "CNNs": [TbGridPattern, ["#e879f9", "#a21caf"]], // no official logo: an icon + its own colour (dark, light)

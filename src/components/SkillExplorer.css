@@ -10,7 +10,7 @@
 .sx .sx-tabs button:hover { color: var(--text); }
 .sx .sx-tabs button[aria-pressed="true"] { color: var(--text); border-bottom-color: var(--accent); }
 
-.sx-body { display: grid; grid-template-columns: 280px minmax(0, 1fr); height: 520px; }
+.sx-body { display: grid; grid-template-columns: 280px minmax(0, 1fr); height: 800px; }
 .sx .sx-list { padding: 8px; border-right: 1px solid var(--border); overflow-y: auto; }
 .sx-list button { width: 100%; min-height: 38px; display: flex; align-items: center; gap: 10px; padding: 0 10px; border-radius: 6px; font-size: 14px; text-align: left; }
 .sx-list button span { flex: 1; }

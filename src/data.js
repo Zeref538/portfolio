@@ -960,7 +960,7 @@ export const skills = [
   },
   {
     group: "Cloud & Tools",
-    items: ["Azure", "Google Cloud", "Vercel", "Netlify", "Render", "n8n", "Git", "GitHub", "Figma"],
+    items: ["Azure", "Google Cloud", "Vercel", "Netlify", "Render", "n8n", "AWS", "Git", "GitHub"],
   },
 ];
 
