@@ -42,6 +42,7 @@ const ALSO = {
 // A skill can be real without a card to point at. The note says where it was used.
 const NOTES = {
   C: "Learned for a programming competition, not for a project on this page.",
+  "C++": "Taught in school coursework, not used in a project on this page yet.",
 };
 const proof = (s) =>
   projects.filter((p) => p.tags.some((t) => t.toLowerCase() === s.toLowerCase()) || ALSO[s]?.(p));
