@@ -132,7 +132,7 @@ export default function ProjectModal({ project, onClose, onPrev, onNext }) {
           {/* ready-made questions: the popup closes first, because the chat
               opens in the corner and the popup would cover it */}
           <div className="pm-ask">
-            <p className="pm-ask-h">// ask zeref-bot</p>
+            <p className="pm-ask-h">// ask zeref-ai</p>
             {PROJECT_QUESTIONS.map((q) => (
               <button key={q} type="button" onClick={() => { onClose(); askAbout(p.title, q); }}>
                 {q}

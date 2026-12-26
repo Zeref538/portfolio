@@ -1,7 +1,8 @@
 import { useEffect, useRef } from "react";
 
-// Sparse dot grid that brightens and drifts toward the cursor.
-// Canvas-based, transform-free DOM, pauses when tab is hidden.
+// Sparse dot grid that brightens and drifts toward the cursor. The grid is drawn
+// once and left alone: a frame only wipes and redraws the few dots near the mouse,
+// and no frames run at all while the mouse is still.
 export default function ParticleField() {
   const canvasRef = useRef(null);
 
@@ -14,8 +15,7 @@ export default function ParticleField() {
     const RADIUS = 150;      // cursor influence radius
     let dots = [];
     let mouse = { x: -9999, y: -9999 };
-    let raf;
-    let running = true;
+    let raf = null;
     // colours come from the theme (--dot-rgb, --dot-hot-rgb as "r, g, b"),
     // re-read when data-theme on <html> changes
     let base = "139, 152, 169", hot = "139, 92, 246";
@@ -35,7 +35,7 @@ export default function ParticleField() {
       dots = [];
       for (let x = GAP / 2; x < window.innerWidth; x += GAP) {
         for (let y = GAP / 2; y < window.innerHeight; y += GAP) {
-          dots.push({ ox: x, oy: y, x, y });
+          dots.push({ ox: x, oy: y, x, y, hot: false });
         }
       }
     };
@@ -44,55 +44,45 @@ export default function ParticleField() {
       ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
       ctx.fillStyle = `rgba(${base}, 0.32)`;
       for (const d of dots) {
+        d.x = d.ox; d.y = d.oy; d.hot = false;
         ctx.fillRect(d.ox - 1.1, d.oy - 1.1, 2.2, 2.2);
       }
     };
 
-    let idleFrames = 0;
-
     const frame = () => {
-      // pause the loop entirely once the cursor is gone and dots have settled
-      if (mouse.x === -9999) {
-        idleFrames++;
-        if (idleFrames > 30) {
-          drawStatic();
-          raf = null;
-          return;
-        }
-      } else {
-        idleFrames = 0;
-      }
-      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      raf = null;
+      let moving = false;
       for (const d of dots) {
         const dx = mouse.x - d.ox;
         const dy = mouse.y - d.oy;
         const dist2 = dx * dx + dy * dy;
-        let alpha = 0.32;
-        let size = 2.2;
-        if (dist2 < RADIUS * RADIUS) {
-          const t = 1 - Math.sqrt(dist2) / RADIUS; // 0..1 proximity
-          alpha = 0.32 + t * 0.68;
-          size = 2.2 + t * 1.8;
-          // slight pull toward cursor
-          d.x += (d.ox + dx * 0.08 * t - d.x) * 0.2;
-          d.y += (d.oy + dy * 0.08 * t - d.y) * 0.2;
-          ctx.fillStyle = `rgba(${hot}, ${alpha})`;
-        } else {
-          d.x += (d.ox - d.x) * 0.2;
-          d.y += (d.oy - d.y) * 0.2;
-          ctx.fillStyle = `rgba(${base}, ${alpha})`;
-        }
+        const near = dist2 < RADIUS * RADIUS;
+        if (!near && !d.hot) continue; // already drawn, nothing changed
+        // the biggest dot is 4px, and neighbours are 30px away
+        ctx.clearRect(d.x - 4, d.y - 4, 8, 8);
+        const t = near ? 1 - Math.sqrt(dist2) / RADIUS : 0; // 0..1 proximity
+        // slight pull toward cursor
+        const mx = d.ox + dx * 0.08 * t - d.x;
+        const my = d.oy + dy * 0.08 * t - d.y;
+        d.x += mx * 0.2;
+        d.y += my * 0.2;
+        d.hot = near;
+        if (Math.abs(mx) + Math.abs(my) > 0.02) { moving = true; d.hot = true; }
+        else if (!near) { d.x = d.ox; d.y = d.oy; }
+        const size = 2.2 + t * 1.8;
+        ctx.fillStyle = `rgba(${near ? hot : base}, ${0.32 + t * 0.68})`;
         ctx.fillRect(d.x - size / 2, d.y - size / 2, size, size);
       }
-      if (running) raf = requestAnimationFrame(frame);
+      if (moving) wake();
     };
+    const wake = () => { if (raf === null) raf = requestAnimationFrame(frame); };
 
     build();
-    const themeWatch = new MutationObserver(() => { readColours(); if (raf == null || reducedMotion) drawStatic(); });
+    drawStatic();
+    const themeWatch = new MutationObserver(() => { readColours(); drawStatic(); if (!reducedMotion) wake(); });
     themeWatch.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 
     if (reducedMotion) {
-      drawStatic();
       const onResizeStatic = () => { build(); drawStatic(); };
       window.addEventListener("resize", onResizeStatic);
       return () => { window.removeEventListener("resize", onResizeStatic); themeWatch.disconnect(); };
@@ -101,30 +91,21 @@ export default function ParticleField() {
     const onMove = (e) => {
       mouse.x = e.clientX;
       mouse.y = e.clientY;
-      // wake the loop if it paused while idle
-      if (running && raf === null) raf = requestAnimationFrame(frame);
+      wake();
     };
-    const onLeave = () => { mouse.x = -9999; mouse.y = -9999; };
-    const onResize = () => build();
-    const onVisibility = () => {
-      running = !document.hidden;
-      if (running) raf = requestAnimationFrame(frame);
-      else cancelAnimationFrame(raf);
-    };
+    const onLeave = () => { mouse.x = -9999; mouse.y = -9999; wake(); };
+    const onResize = () => { build(); drawStatic(); wake(); };
 
     window.addEventListener("mousemove", onMove, { passive: true });
-    window.addEventListener("mouseout", onLeave, { passive: true });
+    document.documentElement.addEventListener("mouseleave", onLeave);
     window.addEventListener("resize", onResize);
-    document.addEventListener("visibilitychange", onVisibility);
-    raf = requestAnimationFrame(frame);
 
     return () => {
       themeWatch.disconnect();
       cancelAnimationFrame(raf);
       window.removeEventListener("mousemove", onMove);
-      window.removeEventListener("mouseout", onLeave);
+      document.documentElement.removeEventListener("mouseleave", onLeave);
       window.removeEventListener("resize", onResize);
-      document.removeEventListener("visibilitychange", onVisibility);
     };
   }, []);
 

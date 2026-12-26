@@ -12,7 +12,7 @@ evaluation, and deployment.
 - **Applied ML / RAG:** Aegix AI (contract-compliance RAG over a vector-search KB) and
   Hangin' (honest, backtested PM2.5 forecasting dashboard on free public data).
 - **Full-stack products:** CafèSync, CLICKSILOG, Smart Scheduling System, and this very
-  portfolio - including zeref-bot, the grounded chatbot answering questions about him.
+  portfolio - including zeref-ai, the grounded chatbot answering questions about him.
 
 ## What he's looking for
 Internship and entry-level roles in Machine Learning / AI Engineering (and Data Analyst

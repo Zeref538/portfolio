@@ -96,7 +96,7 @@ h3 { letter-spacing: -0.03em; }
 
 @media (prefers-reduced-motion: reduce) { .bokeh i { animation: none; } }
 /* while the theme circle spreads, hold the background still so it gets every frame */
-.theme-switching .bokeh i, .theme-switching .rail-step.current .rail-dot { animation-play-state: paused; }
+.theme-switching .bokeh i, .theme-switching .rail-step.current .rail-dot::before, .theme-switching .rail-step.current .rail-dot::after { animation-play-state: paused; }
 /* 410 elements have their own colour fade. During the switch they all started
    fading at once inside the growing circle - two animations fighting, which
    read as shaky. Only the circle moves now. */

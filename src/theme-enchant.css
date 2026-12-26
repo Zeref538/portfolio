@@ -102,7 +102,7 @@ body .cursor-ring.hovering, body .cursor-ring.linking {
   background: transparent;
   scale: 1.35;
 }
-body.custom-cursor:has(.cursor-ring.hovering, .cursor-ring.linking) .cursor-dot { background: var(--text); }
+body.custom-cursor .cursor-dot.on-target { background: var(--text); }
 /* ring is centred with margins, so scaling on hover grows it in place */
 .cursor-ring { transform: none; translate: -100px -100px; margin: -13px 0 0 -13px; }
 .cursor-ring.texting { margin: -11px 0 0 -1px; }
@@ -241,7 +241,7 @@ body.custom-cursor:has(.cursor-ring.hovering, .cursor-ring.linking) .cursor-dot 
 /* About photo: a small grow on hover, in place */
 .about-photo { transition: transform 0.45s var(--ease); }
 .about-photo:hover { transform: scale(1.1); }
-/* zeref-bot panel: a slight lift on hover */
+/* zeref-ai panel: a slight lift on hover */
 .about-chat > * { transition: transform 0.45s var(--ease); }
 .about-chat > *:hover { transform: translate3d(0, 0, 0.01px) scale(1.02); }
 @media (prefers-reduced-motion: reduce) { .about-photo:hover, .about-chat > *:hover { transform: none; } }

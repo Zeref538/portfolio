@@ -1,0 +1,61 @@
+/* Three named agents. The hero layer covers the hero's text box, the page layer
+   covers the screen for zeref-ai. Clicks go through both,
+   except on zeref-ai and its menu. */
+.hero > .container { position: relative; }
+.agent-layer { position: absolute; inset: 0; pointer-events: none; z-index: 3; contain: layout style; }
+/* the size and resets matter while it is a popover, see openProject */
+.agent-page { position: fixed; z-index: 60; overflow: hidden; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; background: none; }
+.agent-layer > * { position: absolute; top: 0; left: 0; visibility: hidden; }
+
+/* --c = the agent's colour, --on = text on it, --line = its edge */
+.agent-cursor.zeref-ai { --c: var(--accent); --on: var(--bg); --line: var(--accent); }
+.agent-cursor.chat-ai { --c: #fff; --on: #000; --line: #fff; }
+.agent-cursor.vision-ai { --c: #8a8580; --on: #000; --line: #8a8580; }
+/* white on white paper cannot be seen, so chat-ai turns to ink in light mode */
+:root[data-theme="light"] .agent-cursor.chat-ai { --c: #1c1917; --on: #fff; --line: #1c1917; }
+:root[data-theme="light"] .agent-cursor.vision-ai { --c: #6b645f; --on: #fff; --line: #6b645f; }
+:root[data-theme="light"] .agent-cursor.zeref-ai { --on: #fff; }
+
+/* its own layer: moving it does not repaint the page under it */
+.agent-cursor { will-change: transform; }
+.agent-cursor svg { display: block; width: 18px; height: 20px; transform-origin: 2px 2px; fill: var(--c); stroke: var(--bg); stroke-width: 1.5; stroke-linejoin: round; }
+.agent-tag { position: absolute; left: 14px; top: 16px; display: flex; gap: 4px; font: 600 11px/1.2 var(--font-mono); white-space: nowrap; }
+.agent-tag b, .agent-tag i { padding: 3px 7px; border: 1px solid var(--line); border-radius: 4px; }
+.agent-tag b { background: var(--c); color: var(--on); font-weight: 600; }
+/* what the agent types, beside its name */
+.agent-tag i { background: var(--bg); color: var(--text); font-style: normal; font-weight: 500; }
+.agent-tag i:empty { display: none; }
+.agent-tag i::after { content: ""; display: inline-block; width: 1px; height: 1em; margin-left: 2px; vertical-align: -2px; background: var(--text); }
+
+/* zeref-ai is a button: the padding makes the arrow easier to hit, the margin puts it back */
+button.agent-cursor { margin: -8px; padding: 8px; border: 0; background: none; color: inherit; text-align: left; pointer-events: auto; cursor: pointer; }
+button.agent-cursor .agent-tag { left: 22px; top: 24px; }
+button.agent-cursor:hover .agent-tag b { outline: 1px solid var(--accent); outline-offset: 2px; }
+button.agent-cursor:focus-visible { outline: none; }
+button.agent-cursor:focus-visible .agent-tag b { outline: 2px solid var(--text); outline-offset: 2px; }
+.agent-cursor.zeref-ai.sulk { --c: #8a8580; --on: #000; --line: #8a8580; }
+:root[data-theme="light"] .agent-cursor.zeref-ai.sulk { --c: #6b645f; --on: #fff; --line: #6b645f; }
+.agents-off .agent-layer:not(.agent-page) { opacity: 0; }
+.agent-layer { transition: opacity 0.25s; }
+
+.agent-menu { display: grid; grid-template-columns: repeat(2, auto); max-width: calc(100vw - 20px); padding: 4px; border: 1px solid var(--accent); border-radius: 8px; background: var(--bg); box-shadow: 0 8px 24px rgb(0 0 0 / 0.35); pointer-events: auto; }
+.agent-menu button { min-height: 34px; padding: 0 10px; border: 0; border-radius: 5px; background: none; color: var(--text); font: 500 12px/1.2 var(--font-mono); text-align: left; cursor: pointer; }
+.agent-menu button[hidden] { display: none; }
+.agent-menu button:hover, .agent-menu button:focus-visible { background: var(--accent); color: var(--bg); outline: none; }
+:root[data-theme="light"] .agent-menu button:is(:hover, :focus-visible) { color: #fff; }
+@media (pointer: coarse) { .agent-menu button { min-height: 44px; font-size: 13px; } }
+
+/* what they leave behind while working */
+.agent-box { border: 1.5px solid #8a8580; }
+.agent-box span { position: absolute; left: -1.5px; bottom: 100%; padding: 2px 6px; background: #8a8580; color: #000; font: 600 11px/1.2 var(--font-mono); }
+:root[data-theme="light"] .agent-box { border-color: #6b645f; }
+:root[data-theme="light"] .agent-box span { background: #6b645f; color: #fff; }
+.agent-label { background: color-mix(in srgb, var(--text) 16%, transparent); border-bottom: 1.5px solid var(--text); }
+.agent-ring { border: 1.5px solid var(--accent); }
+/* the click at the opening */
+.agent-pop { width: 150px; height: 150px; border: 2px solid var(--accent); border-radius: 50%; }
+
+.hero .btn.agent-press { transform: scale(0.95); outline: 2px solid var(--text); outline-offset: 3px; }
+
+@media (max-width: 900px) { .agent-tag, .agent-box span { font-size: 10px; } .agent-tag b, .agent-tag i { padding: 2px 5px; } }
+@media (prefers-reduced-motion: reduce) { .agent-layer { display: none; } }

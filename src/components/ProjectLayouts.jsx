@@ -3,7 +3,7 @@ import { projectImages } from "../theme.js";
 import "./ProjectLayouts.css";
 
 // Local preview only: ?layout=1..10 swaps the projects grid for one of these.
-export const LAYOUTS = [
+const LAYOUTS = [
   "index list", "featured + grid", "bento", "case-study rows", "ledger table",
   "rail", "sticky preview", "by year", "ls -la", "alternating showcase",
 ];
@@ -32,7 +32,21 @@ function Row({ p, onOpen, children, className }) {
   );
 }
 
-export default function ProjectLayouts({ layout, projects, onOpen }) {
+export default function ProjectLayouts(props) {
+  return (
+    <>
+      <div className="pl-switch" role="navigation" aria-label="Layout preview">
+        <a href="?layout=0#projects">current</a>
+        {LAYOUTS.map((name, i) => (
+          <a key={name} href={`?layout=${i + 1}#projects`} className={props.layout === i + 1 ? "on" : ""}>{i + 1} {name}</a>
+        ))}
+      </div>
+      <Layout {...props} />
+    </>
+  );
+}
+
+function Layout({ layout, projects, onOpen }) {
   const [hover, setHover] = useState(projects[0]);
   const ps = projects;
 

@@ -4,7 +4,7 @@
 
 **Case study: [johnandrei.vercel.app/case-study/](https://johnandrei.vercel.app/case-study/)** (how the chatbot and the site work, with the limits written down)
 
-AI/ML portfolio with an "ML terminal" personality - boot log, CRT scanlines, tmux-style status bar - and **zeref-bot**, a **RAG** chatbot (Azure OpenAI gpt-5-mini) that answers recruiter questions about me by retrieving over an embedded index of the whole site - projects, READMEs, and a recruiter FAQ - served through a rate-limited Vercel serverless function.
+AI/ML portfolio with an "ML terminal" personality - boot log, CRT scanlines, tmux-style status bar - and **zeref-ai**, a **RAG** chatbot (Azure OpenAI gpt-5-mini) that answers recruiter questions about me by retrieving over an embedded index of the whole site - projects, READMEs, and a recruiter FAQ - served through a rate-limited Vercel serverless function.
 
 React 18 + Vite, no UI libraries, ~77 KB gzipped JS.
 
@@ -25,7 +25,7 @@ Full details, screenshots, and demos on the [live site](https://johnandrei.verce
 ## Stack & features
 
 - **Frontend:** React 18 + Vite, GSAP, custom canvas effects (cursor, particle grid) - rAF-driven, paused on hidden tabs, disabled on touch / reduced-motion
-- **zeref-bot (RAG):** `scripts/build-index.mjs` embeds the whole site (data.js + `knowledge/*.md` + project READMEs) into a static vector index; `api/chat.js` embeds the question, cosine-retrieves the top chunks, and grounds Azure OpenAI on them - per-IP rate limited, graceful fallback to full context
+- **zeref-ai (RAG):** `scripts/build-index.mjs` embeds the whole site (data.js + `knowledge/*.md` + project READMEs) into a static vector index; `api/chat.js` embeds the question, cosine-retrieves the top chunks, and grounds Azure OpenAI on them - per-IP rate limited, graceful fallback to full context
 - **Perf:** vendor chunk splitting, rAF-throttled scroll effects, static film grain, offscreen-paused card cross-fades, fonts as the only third-party request
 
 ## Run locally
@@ -34,7 +34,7 @@ Full details, screenshots, and demos on the [live site](https://johnandrei.verce
 npm install
 npm run dev    # http://localhost:5173
 npm run build  # production build into dist/
-npm run index  # rebuild zeref-bot's vector index (api/_index.json) after editing content
+npm run index  # rebuild zeref-ai's vector index (api/_index.json) after editing content
 ```
 
 `npm run index` needs the Azure env vars (`.env.local`) and an embeddings deployment

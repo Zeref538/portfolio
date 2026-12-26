@@ -656,7 +656,7 @@ export const projects = [
     title: "Portfolio - ML Terminal Website",
     groups: ["RAG", "Full Stack"],
     description:
-      "This site. A React + Vite portfolio with an 'ML terminal' personality - boot log, CRT scanlines, tmux-style status bar - plus zeref-bot: a RAG chatbot (Azure OpenAI gpt-5-mini) that embeds each question and retrieves over a vector index of the whole site - projects, READMEs, and a recruiter FAQ - through a rate-limited Vercel serverless function.",
+      "This site. A React + Vite portfolio with an 'ML terminal' personality - boot log, CRT scanlines, tmux-style status bar - plus zeref-ai: a RAG chatbot (Azure OpenAI gpt-5-mini) that embeds each question and retrieves over a vector index of the whole site - projects, READMEs, and a recruiter FAQ - through a rate-limited Vercel serverless function.",
     tags: ["RAG", "Azure OpenAI", "React", "Vite", "Vercel"],
     metric: "RAG chatbot",
     category: "RAG · AI Chatbot · Web",
@@ -671,7 +671,7 @@ export const projects = [
     demo: "/case-study/",
     demoLabel: "case study",
     highlights: [
-      "zeref-bot: RAG over an embedded index of the site (cosine retrieval, top-6 chunks), per-IP rate limited",
+      "zeref-ai: RAG over an embedded index of the site (cosine retrieval, top-6 chunks), per-IP rate limited",
       "Terminal identity: boot log, CRT scanlines, session status bar",
       "Perf-tuned animations: rAF-throttled scroll effects, vendor chunk splitting",
     ],

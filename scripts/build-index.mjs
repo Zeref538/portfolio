@@ -1,4 +1,4 @@
-// Build-time RAG indexer for zeref-bot.
+// Build-time RAG indexer for zeref-ai.
 // Ingests the portfolio's real content (structured data.js + knowledge/*.md +
 // project READMEs), chunks it, embeds each chunk with Azure OpenAI embeddings,
 // and writes api/_index.json - the static vector index the chat function retrieves over.

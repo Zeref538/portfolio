@@ -35,6 +35,7 @@ export default function Cursor() {
       ring.classList.toggle("linking", !!link);
       ring.classList.toggle("hovering", !!interactive);
       ring.classList.toggle("texting", !!text);
+      dot.classList.toggle("on-target", !!(link || interactive));
     };
 
 

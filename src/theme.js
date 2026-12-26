@@ -24,3 +24,7 @@ export function projectImages(p, theme) {
   if (theme === "light" && p.imagesLight?.length) return p.imagesLight;
   return p.images?.length ? p.images : p.image ? [p.image] : [];
 }
+
+// The small copy of a project screenshot, for the cards. The full files are up to
+// 1900px wide and stalled the scroll while they decoded. Made by scripts/small-covers.py.
+export const smallImage = (src) => src.replace(/^\/projects\/(.+)\.(jpe?g|png)$/, "/projects/sm/$1.webp");

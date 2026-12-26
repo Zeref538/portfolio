@@ -42,7 +42,7 @@ export default function Privacy() {
 
         <h2 className="pp-sec">// chatbot</h2>
         <p className="pp-desc">
-          What you type into zeref-bot is sent to Microsoft Azure OpenAI to
+          What you type into zeref-ai is sent to Microsoft Azure OpenAI to
           generate the answer. This site does not save the conversation, and it
           is gone when you close the page. Your IP address is held in memory
           for a short time only to limit how many questions one visitor can

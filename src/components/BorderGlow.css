@@ -1,3 +1,8 @@
+/* Registered so they stay on the card. Unregistered ones are inherited, so every mouse
+   move restyled everything inside it. Only the three glow layers ask for them. */
+@property --edge-proximity { syntax: "<number>"; inherits: false; initial-value: 0; }
+@property --cursor-angle { syntax: "<angle>"; inherits: false; initial-value: 45deg; }
+
 .border-glow-card {
   --edge-proximity: 0;
   --cursor-angle: 45deg;
@@ -24,6 +29,8 @@
 .border-glow-card::before,
 .border-glow-card::after,
 .border-glow-card > .edge-light {
+  --edge-proximity: inherit;
+  --cursor-angle: inherit;
   content: "";
   position: absolute;
   inset: 0;

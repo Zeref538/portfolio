@@ -27,7 +27,7 @@ const DEPTH = 5;               // copies of each unit going back
 const STAGES = [
   [0.06, 'pull <b>zeref/portfolio:2026.09</b>'],
   [0.32, 'load weights <b>20 projects</b> · 18 live'],
-  [0.60, 'warm zeref-bot <b>cosine k=6</b>'],
+  [0.60, 'warm zeref-ai <b>cosine k=6</b>'],
   [0.94, 'serving <b>john andrei martinez</b> <i class="bl-caret"></i>'],
 ];
 

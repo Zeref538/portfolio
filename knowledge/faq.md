@@ -1,6 +1,6 @@
 # Recruiter FAQ
 
-> Answers in John's own words, feeding zeref-bot (the site chatbot).
+> Answers in John's own words, feeding zeref-ai (the site chatbot).
 
 ## Availability & logistics
 

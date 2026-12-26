@@ -30,12 +30,12 @@ export function ChatDial() {
       <button
         className={`chat-fab ${open ? "chat-fab-open" : ""}`}
         onClick={() => setOpen((v) => !v)}
-        aria-label={open ? "Close chat" : "Chat with zeref-bot"}
+        aria-label={open ? "Close chat" : "Chat with zeref-ai"}
       >
         {open ? "×" : ">_"}
       </button>
       {open && (
-        <div className="chat-dial-panel" role="dialog" aria-label="zeref-bot chat">
+        <div className="chat-dial-panel" role="dialog" aria-label="zeref-ai chat">
           <ChatWidget windowed ask={ask} onClose={() => setOpen(false)} />
         </div>
       )}
@@ -44,7 +44,7 @@ export function ChatDial() {
 }
 
 const GREETING =
-  "hi! i'm zeref-bot - think of me as Andrei's AI counterpart. ask me anything about him: what he's built, how he works, or whether he's open to roles.";
+  "hi! i'm zeref-ai - think of me as Andrei's AI counterpart. ask me anything about him: what he's built, how he works, or whether he's open to roles.";
 
 const SUGGESTIONS = ["what has he built?", "top skills?", "is he open to work?"];
 
@@ -243,7 +243,7 @@ export default function ChatWidget({ windowed = false, onClose, ask }) {
   if (closed) {
     return (
       <button className="chat-reopen" onClick={() => setClosed(false)}>
-        <span className="chat-reopen-dot" /> zeref-bot - click to reopen
+        <span className="chat-reopen-dot" /> zeref-ai - click to reopen
       </button>
     );
   }
@@ -257,7 +257,7 @@ export default function ChatWidget({ windowed = false, onClose, ask }) {
         windowed && minimized ? "chat-draggable" : ""
       }`}
       role="region"
-      aria-label="zeref-bot chat"
+      aria-label="zeref-ai chat"
       style={dragStyle}
     >
       <div
@@ -284,7 +284,7 @@ export default function ChatWidget({ windowed = false, onClose, ask }) {
             onClick={() => setFullscreen((f) => !f)}
           />
         </span>
-        <span className="chat-title">zeref-bot</span>
+        <span className="chat-title">zeref-ai</span>
         <span className="chat-model">gpt-5-mini · azure</span>
         <span className="chat-live">
           <span className="chat-dot" /> online

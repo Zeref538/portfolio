@@ -482,14 +482,24 @@ button.nav-icon {
   background: var(--accent);
   border-color: var(--accent);
   transform: scale(1.35);
+  position: relative;
+}
+/* the pulse fades between two ready-drawn glows. Animating the shadow itself
+   redrew it on every frame, forever. */
+.rail-step.current .rail-dot::before, .rail-step.current .rail-dot::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
   box-shadow: 0 0 0 5px var(--accent-dim), 0 0 14px color-mix(in srgb, var(--accent) 80%, transparent);
   animation: rail-pulse 2s ease-in-out infinite;
 }
-
-@keyframes rail-pulse {
-  0%, 100% { box-shadow: 0 0 0 5px var(--accent-dim), 0 0 14px color-mix(in srgb, var(--accent) 80%, transparent); }
-  50% { box-shadow: 0 0 0 9px color-mix(in srgb, var(--accent) 6%, transparent), 0 0 22px color-mix(in srgb, var(--accent) 50%, transparent); }
+.rail-step.current .rail-dot::after {
+  box-shadow: 0 0 0 9px color-mix(in srgb, var(--accent) 6%, transparent), 0 0 22px color-mix(in srgb, var(--accent) 50%, transparent);
+  animation-delay: -1s;
 }
+
+@keyframes rail-pulse { 50% { opacity: 0; } }
 
 /* always-visible section name */
 .rail-label {
@@ -2662,3 +2672,6 @@ body.custom-cursor .pm button { cursor: pointer; }
 @media (prefers-reduced-motion: reduce) {
   .pm[open] .pm-card { animation: none; }
 }
+
+/* see ScrollShield in App.jsx: above the page, below the buttons, nav and chat */
+.scroll-shield { position: fixed; inset: 0; z-index: 40; pointer-events: none; }
