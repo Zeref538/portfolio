@@ -898,8 +898,8 @@ export const projects = [
       "/projects/runerumble/fall.jpg",
     ],
     link: "https://github.com/Zeref538/woodland-tumble",
-    demo: "https://zeref538.github.io/woodland-tumble/",
-    demoLabel: "download",
+    demo: "https://zeref538.github.io/woodland-tumble/case-study.html",
+    demoLabel: "case study",
     highlights: [
       "Five confirmed hits knock a rival down for 4.5s; they can tap to rise after 2.1s",
       "Both manholes widen at 99 seconds, so a round cannot stall; first to three rounds wins",
