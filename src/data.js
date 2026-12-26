@@ -92,7 +92,7 @@ export const experience = [
 
 export const projects = [
   {
-    title: "Before You Decide - 8 Dashboards That Give Advice",
+    title: "ADVISE - 8 Dashboards That Tell You What To Do",
     groups: ["Data"],
     description:
       "Eight questions people actually ask, each answered from a real dataset and each page opening with what to do and what to avoid before any chart. Four of the dashboards are built in Tableau and four in Power BI, and both read the same tables the website reads, so the three never disagree. Two ideas were tested and failed, and the pages say so instead of hiding it: stocking up on onions when they look cheap saved 2.6% on old prices then lost 1.0% on prices it had never seen, and the 10% pay gap for working in the office shrinks to 3 to 4% once people with the same job title are compared.",
