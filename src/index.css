@@ -664,6 +664,10 @@ button.nav-icon {
   white-space: nowrap;
 }
 
+/* the first title while it is being drawn: no height of its own, so the line cannot grow */
+.rotating-draw { grid-area: 1 / 1; height: 0; color: var(--accent); }
+.rotating-draw .stroke-text { margin: -0.5em 0 0 calc(-0.1em - 1px); }
+
 .rotating-role {
   grid-area: 1 / 1;
   display: inline-flex;

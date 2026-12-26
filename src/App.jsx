@@ -57,6 +57,8 @@ const GLOW_CARD_PROPS = {
   colors: ["var(--accent)", "var(--accent-2)", "var(--accent)"],
 };
 
+const ROLES = ["AI Engineer", "Machine Learning Engineer", "Data Analyst"];
+
 function TypedPrompt({ text }) {
   const [n, setN] = useState(0);
   useEffect(() => {
@@ -779,13 +781,16 @@ export default function App() {
                 <span className="rotating-placeholder" aria-hidden="true">
                   Machine Learning Engineer
                 </span>
+                {/* The first title is drawn by the same pen as the name: it starts with the
+                    first name and ends with the surname (0.15 + 0.44 + 0.8 s = 0.55 x 1.07 + 0.8 s).
+                    Then the rotating one takes its place, letter on letter. */}
+                {!nameDone && (
+                  <span className="rotating-draw">
+                    <StrokeText text={ROLES[0]} strokeColor="var(--text)" drawDuration={1.07} strokeWidth={2} letterSpacing={-1.92} />
+                  </span>
+                )}
                 {nameDone && <RotatingText
-                animatePresenceInitial
-                texts={[
-                  "AI Engineer",
-                  "Machine Learning Engineer",
-                  "Data Analyst",
-                ]}
+                texts={ROLES}
                 mainClassName="rotating-role"
                 staggerFrom="last"
                 initial={{ y: "100%" }}

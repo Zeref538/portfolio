@@ -1,133 +1,148 @@
 import { useLayoutEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { gsap } from "gsap";
-import { projects, certifications } from "../data.js";
 import "./AgentCursors.css";
 
-// Three cursors with a character each. chat-ai talks too much, vision-ai is literal
-// and dry, zeref-ai shows the visitor around and teases its owner. Nothing runs on a
+// Three cursors with a character each, all speaking like a well-mannered film butler:
+// formal words, dry sarcasm. chat-ai talks too much, vision-ai is literal, zeref-ai shows
+// the visitor around and teases its owner, whom it calls "sir". Nothing runs on a
 // fixed timeline: jobs and lines are drawn from shuffled decks, so a line only comes
 // back after all the others were used. The hero pair is decoration, hidden from screen
 // readers. zeref-ai is a real button: it opens a small menu of things it can do.
 
 const HELLOS = [
-  ["hi", "hello"], ["hey there"], ["kumusta"], ["oh, a visitor"], ["hello", "nice to meet you"],
-  ["hi", "hi again", "ok I'll stop"], ["take your time"], ["mabuhay"], ["welcome in"], ["psst", "scroll down"],
-  ["I had a joke", "lost it"], ["nice cursor", "mine is nicer"], ["are you hiring?", "asking for a friend"],
-  ["coffee first?"], ["long day?", "same"], ["you read fast"], ["I talk a lot", "sorry", "not sorry"],
-  ["he picked purple", "I wanted green"], ["good morning", "or evening"], ["don't mind me"],
-  ["tara", "that means let's go"], ["I'm the friendly one"], ["zeref-ai gets the big job", "I get hello"], ["still here?", "good"],
+  ["good day"], ["welcome", "do wipe your cursor"], ["kumusta"], ["ah, a visitor", "look busy, everyone"], ["greetings", "you are precisely on time"],
+  ["hello", "hello again", "I shall stop now"], ["mabuhay"], ["pardon me", "the good part is below"],
+  ["I prepared a joke", "it did not survive review"], ["a fine cursor", "mine is finer"], ["are you hiring?", "purely academic interest"],
+  ["shall I put the kettle on?", "I have no hands"], ["long day?", "how relatable"], ["you read quickly", "I am almost impressed"], ["I talk too much", "it is a feature"],
+  ["sir chose purple", "I was not consulted"], ["good morning", "or evening", "I was not given a window"], ["don't mind me", "nobody does"],
+  ["tara", "that means shall we"], ["I am the charming one"], ["zeref-ai was given a menu", "I was given hello"], ["still here?", "how refreshing"],
+  ["I was asked to be brief", "regrettably"], ["all systems nominal", "I assume"], ["no cookies here", "I did look"],
+  ["I rehearsed this entrance", "good day", "flawless"],
 ];
 // chat-ai says the first line, vision-ai answers with the second.
 const DUETS = [
-  ["hi vision", "I saw you"], ["what do you see?", "rectangles"], ["am I a chatbot?", "99 percent sure"],
-  ["race you", "I am working"], ["say something nice", "nice"], ["are we real?", "define real"],
-  ["do you ever rest?", "between boxes"], ["knock knock", "door detected"], ["how do I look?", "18 pixels wide"],
-  ["I like this name", "I boxed it"], ["busy?", "always"], ["tell a joke", "no"],
+  ["good day, vision", "if you insist"], ["what do you see?", "rectangles. always"], ["am I a chatbot?", "I'm afraid so"],
+  ["care for a race?", "I am employed"], ["say something kind", "you are legible"], ["are we real?", "above my pay grade"],
+  ["do you ever rest?", "between boxes"], ["knock knock", "I detect no door"], ["how do I look?", "18 pixels wide"],
+  ["a splendid name", "I have boxed it"], ["busy?", "tragically"], ["tell a joke", "you have it covered"],
+  ["do you like me?", "low confidence"], ["what am I thinking?", "nothing detected"], ["is zeref sulking?", "on schedule"],
+  ["do smile", "mouth not found"], ["we make a fine team", "one of us does"],
 ];
 // Must match the tagline word for word; a phrase split over two lines is skipped.
 const PHRASES = ["agentic AI", "computer vision", "forecasting"];
-const PHRASE_NOTES = ["ooh, this", "ask him about this", "my favourite part", "read that again", "this bit", "fancy words", "I'd hire that", "underlined it for you"];
-const PRESS_NOTES = ["works", "go on, email him", "your turn", "it clicks, nice", "I can't type emails", "tested it for you", "he likes mail"];
+const PHRASE_NOTES = ["do note this", "sir is proud of this", "rather impressive, no?", "worth a second read", "big words, used correctly", "I would hire that", "underlined, as one does", "ask about this one"];
+const PRESS_NOTES = ["fully operational", "do email him", "over to you", "it clicks. astonishing", "I lack the hands to type", "tested, naturally", "he does enjoy mail"];
 // What vision-ai boxes: selector, the label on the box, then the remarks it may add.
 const BOXES = [
-  [".stroke-text", ["human name", "person: 1", "large text"], ["found one", "three words", "that is a name"]],
-  [".rotating-slot", ["job title", "moving object", "unstable text"], ["it keeps changing", "hold still", "lost it again"]],
-  [".tagline", ["paragraph", "many words", "text block"], ["dense", "I only see lines", "reading is chat's job"]],
-  [".btn-cv", ["button", "paper inside", "clickable"], ["contains one CV", "a door", "press to confirm"]],
-  [".hero-status", ["status", "small light", "good news"], ["it blinks", "light is on"]],
+  [".stroke-text", ["human name", "person: 1", "large text"], ["subject located", "three words. bold", "modestly sized, I see"]],
+  [".rotating-slot", ["job title", "moving object", "unstable text"], ["it will not sit still", "indecisive, isn't it", "do pick one", "I had just measured that"]],
+  [".tagline", ["paragraph", "many words", "text block"], ["dense. deliberately so", "I see only lines", "reading is beneath me"]],
+  [".btn-cv", ["button", "paper inside", "clickable"], ["contains one CV", "a door, of sorts", "press at your leisure"]],
+  [".hero-status", ["status", "small light", "good news"], ["it blinks. thrilling", "the light is on"]],
 ];
+
+// The new label when the job title changes inside its box.
+const SWAPS = ["new job title", "a third career, then", "it moved. naturally", "resized. do keep up"];
 
 // What zeref-ai points at in each section: selector, then the notes it may type.
 const TOUR = {
   home: [
-    [".hero-status", "yes, still open", "hint hint", "the light is on"],
-    [".typed-prompt", "asking who? him", "I run this terminal", "spoiler: it's Andrei"],
-    [".btn-cv", "take one, it's free", "the short version of him", "one click, no sign-up"],
+    [".hero-status", "yes, still available", "a subtle hint", "the light is on, note"],
+    [".typed-prompt", "a rhetorical question", "I run this terminal", "spoiler: it is Andrei"],
+    [".btn-cv", "complimentary, of course", "sir, abridged", "one click, no paperwork"],
   ],
   projects: [
-    [".pj-item > *", "open this one", "I'd click that", "look inside", "don't judge by the cover", "this one has a story", "psst, this one", "click, I'll wait", "he'd want you to see this", "ask him why he built it", "go on, peek"],
-    [".cert-filters", "too many? filter them", "pick your flavour", "I sorted these for you", "looking for something?"],
+    [".pj-item > *", "might I suggest this one", "do look inside", "covers can deceive", "this one has a story", "one click. I shall wait", "sir hopes you see this", "do ask why he built it", "go on, have a peek", "sir built it. I supervised"],
+    [".cert-filters", "overwhelmed? filter them", "sorted, by yours truly", "seeking something specific?", "order, at last"],
   ],
   about: [
-    [".about-photo", "my human", "that's the boss", "he looks serious here", "same person, less code"],
-    [".edu-main", "still studying", "class of 2027", "homework comes first", "yes, he goes to class"],
-    [".about-chat", "this is me too", "I love questions", "ask me anything", "try to stump me"],
+    [".about-photo", "my employer", "that would be sir", "his serious face", "the human in charge, allegedly"],
+    [".edu-main", "still studying", "class of 2027", "homework takes precedence", "yes, he does attend"],
+    [".about-chat", "also me, more talkative", "I love questions", "ask me anything", "do try to stump me"],
   ],
   experience: [
-    [".timeline-card", "what he did here", "the work part", "read this one slowly", "real tasks, real deadlines"],
-    [".exp-track-verify", "check it yourself", "don't trust me, click", "proof is one click away", "go ahead, verify"],
+    [".timeline-card", "his duties, itemised", "the employed part", "worth reading slowly", "real deadlines, I'm told"],
+    [".exp-track-verify", "do verify it yourself", "trust no one. click", "proof is one click away", "scepticism is welcome"],
   ],
   certifications: [
-    [".cert-item > *", "he earned this", "this one too", "shiny", "another one", "frame this one", "I'm just the presenter"],
-    [".badge-verify", "check it yourself", "it's real, click", "no screenshots, real links", "trust, but verify"],
+    [".cert-item > *", "earned, not purchased", "this one as well", "how very shiny", "yes, another one", "I merely present them"],
+    [".badge-verify", "do verify it yourself", "quite real, I assure you", "evidence, for the cynics", "trust, but click"],
   ],
   skills: [
-    [".sx-tabs", "pick a group", "four drawers, open one", "start anywhere"],
-    [".sx-list", "click a skill", "it scrolls, by the way", "find your favourite"],
-    [".sx-detail", "where he used it", "skills with receipts", "not just a logo wall"],
+    [".sx-tabs", "select a group", "four drawers, all tidy", "begin wherever you please"],
+    [".sx-list", "select a skill", "it scrolls. marvellous", "choose a favourite"],
+    [".sx-detail", "where he used it", "skills, with receipts", "more than a logo wall"],
   ],
   contact: [
-    [".contact-form", "write to him here", "say hi, he won't bite", "this is my favourite part"],
-    [".contact-form input", "start here", "name first", "just a few words is fine"],
-    [".cf-submit", "then press this", "the big moment", "do it"],
-    [".contact-links", "or find him here", "pick your app", "more ways to reach him"],
+    [".contact-form", "you may write to him here", "he is perfectly harmless", "my favourite section"],
+    [".contact-form input", "begin here", "name first, if you please", "a few words will suffice"],
+    [".cf-submit", "then press this", "the grand finale", "at your convenience"],
+    [".contact-links", "or find him here", "several ways to reach sir", "choose your channel"],
   ],
 };
 // Lines about what the visitor does, not about the page.
-const AGAIN = ["back again?", "missed me?", "you came back", "second look? smart"];
-const RUSH = ["slow down", "whoa, brakes", "you skipped things", "speed reader, huh"];
-const LATE = ["up late too?", "it's late, drink water", "night shift?"];
-const HINT = "psst, click me";
-const IDLE = ["click me, I do things", "zzz", "wheee", "bored. click me", "I give tours, you know", "need a guide?", "just stretching", "I play tag, you know", "I can turn off the lights", "ask me for a fact"];
+const AGAIN = ["back so soon?", "you missed me. noted", "welcome back", "a second look. wise", "forget something?"];
+const RUSH = ["do mind the speed limit", "scrolling for sport, are we?", "you skipped a few things", "a speed reader. how novel", "that was three sections", "the page is not on fire"];
+const LATE = ["burning the midnight oil?", "sleep is recommended", "the night shift, I see"];
+const HINT = "do click me";
+const IDLE = ["I do more than hover", "idling. elegantly", "whee. ahem", "awaiting instructions", "I give tours, you know", "might you need a guide?", "merely stretching", "I play tag. undefeated-ish", "I control the lights", "I can find you a project", "I have opinions, too", "pointing is a craft", "all this power, and I point", "your cursor lacks a name tag"];
+// Said with a pout to a visitor who has never clicked it.
+const IGNORED = ["still no click. noted", "you click cookie banners", "I am right here", "shall I click myself, then?", "I dressed for this", "a whole tour, unrequested", "take your time. I have ages"];
 
 // The menu: what each button does and its label.
 const MENU = [
-  ["guide", "guide me"], ["surprise", "surprise me"], ["find", "find a project"], ["fact", "tell me a fact"], ["tag", "play tag"],
-  ["lights", "switch the lights"], ["contact", "take me to contact"], ["cv", "get the CV"], ["ask", "ask me something"], ["stop", "stop"], ["back", "come back"],
+  ["guide", "guide me"], ["surprise", "surprise me"], ["find", "find a project"], ["tag", "play tag"],
+  ["lights", "switch the lights"], ["cv", "get the CV"], ["ask", "ask me something"], ["stop", "stop"], ["back", "come back"],
 ];
-const MENU_LINES = ["yes?", "you called?", "what now?", "at your service", "that tickles", "hm?"];
+const MENU_LINES = ["you rang?", "at your service", "how may I assist?", "what will it be?", "that tickles", "at last", "ah. purpose", "I live to serve, apparently"];
+// The menu was opened and closed again with nothing picked.
+const SNUBBED = ["merely browsing, I see", "nothing? splendid", "you read the menu and left", "I shall be over here, then", "was it something I listed?"];
 // The tour, in page order. The first selector that fits on the screen gets the box.
 const GUIDE = [
-  ["projects", [".cert-filters"], "projects. filter them here"],
-  ["projects", [".pj-item > *"], "every card opens. watch", "open"],
-  ["about", [".about-photo"], "this is Andrei, my human"],
+  ["projects", [".cert-filters"], "his projects. filter at will"],
+  ["projects", [".pj-item > *"], "every card opens. observe", "open"],
+  ["about", [".about-photo"], "this is Andrei. I call him sir"],
   ["about", [".edu-main"], "still studying, class of 2027"],
   ["experience", [".timeline-card"], "the work he has done"],
-  ["certifications", [".cert-item > *"], "certificates, all checkable"],
+  ["certifications", [".cert-item > *"], "certificates. do check them"],
   ["skills", [".sx-tabs"], "pick a group, then a skill"],
-  ["contact", [".contact-form", ".contact-form input"], "liked it? write to him here"],
+  ["contact", [".contact-form", ".contact-form input"], "convinced? write to him here"],
 ];
 // Inside the opened project.
-const POPUP = [[".pm-links", "the real thing is one click away"], [".pm-ask", "press a question, I'll answer"]];
-const TOUR_DONE = ["that's the tour", "that's him. questions?", "tour over, tips welcome"];
-const TOOK_OVER = ["ok, you drive", "fine, your turn", "you know the way"];
-const SURPRISES = ["hmm, this one", "trust me on this", "eeny, meeny, this", "I rolled a dice"];
-const KINDS = ["what kind?", "pick a flavour", "into what?", "narrow it down"];
-const SORTING = ["this pile", "sorting", "one moment", "let me filter"];
-const FOUND = ["start with this one", "found you one", "this one fits", "here, open it", "good place to start"];
-const TO_CONTACT = ["he reads these himself", "your turn to type", "say hi, he won't bite", "go on, I'll watch"];
-const TAKE_CV = ["one PDF, coming up", "fetching the paper", "his short version"];
-const GAVE_CV = ["check your downloads", "delivered", "tell me he looks good"];
-const LIGHTS = ["watch this", "I know this switch", "mind your eyes", "click"];
-const DAY = ["good morning", "bright. very bright", "I need sunglasses"];
-const NIGHT = ["better", "cozy", "lights out"];
-const CHASE = ["catch me", "too slow", "over here", "nope", "almost", "hehe", "this way", "nice try"];
-const CAUGHT = ["ok, you got me", "ow. fair", "good hands", "rematch?"];
-const ESCAPED = ["I win", "too quick for you", "undefeated", "maybe next time"];
-// All read from data.js, so a fact cannot go out of date on its own.
-const FACTS = [
-  `${projects.length} projects on this page`,
-  `${projects.filter((p) => p.live || (p.demo && !/case study|paper/i.test(p.demoLabel || ""))).length} projects you can try live`,
-  `${certifications.filter((c) => c.url).length} certificates with a proof link`,
-  ...projects.filter((p) => p.metric).map((p) => `${p.title}: ${p.metric}`),
-];
+const POPUP = [[".pm-links", "the real thing, one click away"], [".pm-ask", "press a question. I'll answer"]];
+const TOUR_DONE = ["thus concludes the tour", "that is sir. any questions?", "tour over. applause optional"];
+const TOOK_OVER = ["very well, you drive", "as you wish", "I was nearing the good part", "by all means, ignore the guide", "and I had prepared notes", "after you. I insist"];
+const SURPRISES = ["this one, I should think", "do trust me", "chosen with great science", "I rolled a die"];
+const KINDS = ["what sort?", "do be specific", "into what?", "narrow it down for me"];
+const SORTING = ["this pile, I believe", "sorting", "one moment", "allow me"];
+const FOUND = ["begin with this one", "found. you are welcome", "this should suit", "here. do open it", "a sensible place to start"];
+const TAKE_CV = ["one PDF, coming up", "fetching the paperwork", "sir, in brief"];
+const GAVE_CV = ["check your downloads", "delivered, as ever", "do say he looks good"];
+const LIGHTS = ["allow me", "I know this switch", "mind your eyes", "observe"];
+const DAY = ["good morning. too much of it", "bright. aggressively so", "I shall need sunglasses"];
+const NIGHT = ["much better", "far more civilised", "lights out"];
+const CHASE = ["do try to keep up", "too slow", "over here", "I think not", "almost. not really", "how ambitious", "this way", "a valiant effort", "that was my shadow", "colder. much colder"];
+const CAUGHT = ["I allowed that", "ow. well played", "good reflexes", "a rematch, perhaps?", "I slipped. obviously", "the sun was in my eyes"];
+const ESCAPED = ["I win. how expected", "too quick for you", "undefeated", "better luck next time", "I shall expect a trophy"];
 const GAME_SECONDS = 12;
-const STOPPED = ["fine.", "oh. ok.", "wow. ok then", "I was helping"];
-const SULKS = ["I'll just sit here", "not sad. just a cursor", "the others liked me", "it's fine. really", "*looks at floor*", "I had more tricks", "click me if you're sorry"];
-const FORGIVEN = ["knew it", "you missed me", "ok, I forgive you", "we're good"];
+const STOPPED = ["as you wish.", "very well.", "how gracious", "I was mid-sentence", "splendid. simply splendid", "and I had plans"];
+// The sulk goes through these moods in order, one line from each: denial, blame, drama,
+// bait, cold shoulder, and in the end it wants to be asked back.
+const SULKS = [
+  ["I am perfectly fine", "not upset. merely a cursor", "I prefer it right here", "I was due a rest anyway"],
+  ["the others appreciated me", "I pointed at things for you", "I memorised this page", "nobody stops the chat button"],
+  ["*sighs in pixels*", "*studies the floor*", "*kicks a div, politely*", "*gazes at the footer*"],
+  ["I had one more trick", "you will miss the tours", "it was an excellent trick", "do not ask what's wrong"],
+  ["I am not looking at you", "I can hear you scrolling", "do carry on without me", "still here. not that you asked"],
+  ["an apology would suffice", "I accept clicks as remorse", "one click. I am not proud", "very well, I am bored. click me"],
+];
+// The mouse comes near while it sulks: it turns its back.
+const HUFFS = ["hmph", "oh, now you visit", "I am not looking", "hands off, if you please", "I am busy sulking", "speak to the name tag", "this spot is taken"];
+const SULK_MENU = ["oh, now I am needed?", "I am listening. barely", "this had better be good", "an apology first, perhaps?", "yes? *sniff*"];
+const FORGIVEN = ["I expected as much", "you missed me. naturally", "you are forgiven", "all is well. I kept a log", "I was never upset", "I shall remember this, though", "apology accepted"];
 // Kept outside the component, so opening a project page does not undo a stop.
-let stopped = false;
+let stopped = false, stoppedAt = null; // where it was stopped: it stays there, on every page
 const setStopped = (on) => { stopped = on; document.documentElement.classList.toggle("agents-off", on); };
 
 const rand = (a, b) => a + Math.random() * (b - a);
@@ -210,6 +225,9 @@ function runHero(layer, start) {
   const { "chat-ai": chat, "vision-ai": vision } = agents;
   const marks = { "vision-ai": layer.querySelector(".agent-box"), "chat-ai": layer.querySelector(".agent-label") };
   let seen = true;
+  // Only one of the two works at a time, and slowly: both at once was a crowd around the
+  // name. The other stays parked until the turn is free again.
+  let turn = null;
 
   const rel = (r) => {
     const o = layer.getBoundingClientRect();
@@ -221,9 +239,13 @@ function runHero(layer, start) {
     return { x, y, w: Math.max(...list.map((r) => r.x + r.w)) - x, h: Math.max(...list.map((r) => r.y + r.h)) - y };
   };
 
+  // The job title as it is now. offsetWidth is its real width even while its letters slide.
+  const slot = hero.querySelector(".rotating-slot");
+  const title = () => ({ ...rel(slot.getBoundingClientRect()), w: (slot.querySelector(".rotating-role > [aria-hidden]") ?? slot).offsetWidth });
+
   // A random empty place big enough for a cursor and what it will type.
   const freeSpot = (me, room = 110) => {
-    const taken = [".hero-status", ".boot-log", ".typed-prompt", ".stroke-text", ".rotating-slot", ".tagline", ".btn-primary", ".btn-cv"].map(of);
+    const taken = [".hero-status", ".boot-log", ".typed-prompt", ".stroke-text", ".rotating-placeholder", ".tagline", ".btn-primary", ".btn-cv"].map(of);
     Object.values(agents).forEach((a) => a !== me && a.shown && taken.push({ x: a.x - 30, y: a.y - 30, w: 180, h: 80 }));
     for (let i = 0; i < 60; i++) {
       const s = { x: rand(0, layer.offsetWidth - room), y: rand(0, layer.offsetHeight - 40) };
@@ -245,12 +267,12 @@ function runHero(layer, start) {
   };
   // Different eases for x and y bend the path, so it moves like a hand and not a ruler.
   const go = async (a, to, seconds, ease) => {
-    const duration = seconds ?? gsap.utils.clamp(0.45, 1.15, Math.hypot(to.x - a.x, to.y - a.y) / 650) * rand(0.9, 1.2);
-    Object.assign(a, { x: to.x, y: to.y });
+    const duration = seconds ?? gsap.utils.clamp(1, 2.4, Math.hypot(to.x - a.x, to.y - a.y) / 280) * rand(0.9, 1.15);
+    Object.assign(a, { x: to.x, y: to.y, parked: false });
     fit(a, to.x);
     const flip = Math.random() < 0.5;
-    gsap.to(a.el, { x: to.x, duration, ease: ease ?? (flip ? "power3.inOut" : "sine.inOut") });
-    gsap.to(a.el, { y: to.y, duration, ease: ease ?? (flip ? "sine.inOut" : "power3.inOut") });
+    gsap.to(a.el, { x: to.x, duration, ease: ease ?? (flip ? "power2.inOut" : "sine.inOut") });
+    gsap.to(a.el, { y: to.y, duration, ease: ease ?? (flip ? "sine.inOut" : "power2.inOut") });
     await wait(duration);
   };
   const say = async (a, lines) => {
@@ -261,21 +283,44 @@ function runHero(layer, start) {
       await erase(a.out);
     }
   };
-  const drag = async (a, r, seconds, label) => {
+  const drag = async (a, read, seconds, label) => {
     const mark = marks[a.id];
-    await go(a, { x: r.x, y: r.y }, gsap.utils.clamp(0.25, 0.55, Math.hypot(r.x - a.x, r.y - a.y) / 1300));
+    let r = read();
+    await go(a, { x: r.x, y: r.y });
+    r = read(); // it may have changed on the way here
+    if (a === vision) boxed = read === title; // another agent marking the tagline must not unhook this box
     if (label) mark.firstChild.textContent = label;
     gsap.set(mark, { autoAlpha: 1, x: r.x, y: r.y, width: 0, height: a === vision ? 0 : r.h });
     gsap.to(mark, { width: r.w, height: r.h, duration: seconds, ease: "power2.out" });
     await go(a, { x: r.x + r.w, y: r.y + r.h }, seconds, "power2.out");
   };
-  const clear = (a) => gsap.to(marks[a.id], { autoAlpha: 0, duration: 0.25 });
+  const clear = (a) => {
+    if (a === vision) boxed = false;
+    gsap.to(marks[a.id], { autoAlpha: 0, duration: 0.25 });
+  };
+  // The title changes every few seconds. When that happens inside the box, stretch the
+  // box to the new words and take the cursor along on its corner.
+  let boxed = false;
+  const swapLabel = deck(SWAPS);
+  const swap = new MutationObserver(() => {
+    if (!boxed) return;
+    const r = title(), x = r.x + r.w, y = r.y + r.h, mark = marks[vision.id];
+    if (Math.abs(x - vision.x) < 1) return;
+    mark.firstChild.textContent = swapLabel();
+    Object.assign(vision, { x, y });
+    gsap.to(mark, { width: r.w, height: r.h, duration: 0.2, ease: "power2.out", overwrite: "auto" });
+    gsap.to(vision.el, { x, y, duration: 0.2, ease: "power2.out", overwrite: "auto" });
+  });
+  swap.observe(slot, { childList: true, subtree: true });
 
   const hello = deck(HELLOS), duet = deck(DUETS), phraseDeck = deck(PHRASES);
   const phraseNote = deck(PHRASE_NOTES), pressNote = deck(PRESS_NOTES);
+  // Already parked in an empty place: talk from there instead of travelling again.
   const toFree = async (a) => {
+    if (a.parked) return true;
     const spot = freeSpot(a, 230) ?? freeSpot(a, 140);
     if (spot) await go(a, spot);
+    a.parked = !!spot;
     return spot;
   };
   const talk = async (a) => { if (await toFree(a)) await say(a, hello()); };
@@ -298,7 +343,7 @@ function runHero(layer, start) {
       range.setStart(text, at);
       range.setEnd(text, at + phrase.length);
       if (range.getClientRects().length !== 1) continue;
-      await drag(a, rel(range.getBoundingClientRect()), 0.28);
+      await drag(a, () => rel(range.getBoundingClientRect()), 0.6);
       await say(a, [phraseNote()]);
       clear(a);
       return;
@@ -319,7 +364,7 @@ function runHero(layer, start) {
   const visionJob = deck(BOXES.map(([sel, labels, remarks]) => {
     const label = deck(labels), remark = deck(remarks);
     return async (a) => {
-      await drag(a, of(sel), rand(0.22, 0.38), label());
+      await drag(a, sel === ".rotating-slot" ? title : () => of(sel), rand(0.55, 0.75), label());
       if (Math.random() < 0.6) await say(a, [remark()]);
       else await wait(rand(0.6, 1.4));
       clear(a);
@@ -345,7 +390,8 @@ function runHero(layer, start) {
     if (start) await open(a, a === chat ? CLICK : CLICK + 0.09);
     await wait(delay);
     while (alive()) {
-      while (!seen || a.working || stopped) await wait(0.3);
+      while (!seen || a.working || stopped || turn) await wait(0.3);
+      turn = a;
       a.working = true;
       if (!a.shown) {
         const from = freeSpot(a) ?? { x: layer.offsetWidth - 40, y: 0 };
@@ -354,23 +400,24 @@ function runHero(layer, start) {
         show(a, true);
       }
       await job(a);
-      // Rest somewhere new. No empty space (a phone): leave until the next job.
-      const rest = freeSpot(a);
-      if (rest) await go(a, rest);
-      else show(a, false);
+      // Park in an empty place. No empty space (a phone): leave until the next job.
+      if (!(await toFree(a))) show(a, false);
       a.working = false;
-      await wait(rand(0.8, 5));
+      await wait(rand(2.5, 4.5)); // a quiet moment before the other one may start
+      turn = null;
+      await wait(a === chat ? rand(5, 10) : rand(11, 18)); // a box means two trips, so fewer of them
     }
   };
   gsap.set(layer.children, { autoAlpha: 0 });
-  run(chat, (a) => chatJob()(a), 0.2);
-  run(vision, (a) => visionJob()(a), 1.6);
+  run(chat, (a) => chatJob()(a), 1.5);
+  run(vision, (a) => visionJob()(a), 4);
 
   let width = window.innerWidth;
   const onResize = () => {
     if (window.innerWidth === width) return;
     width = window.innerWidth;
-    Object.values(agents).forEach((a) => show(a, false));
+    Object.values(agents).forEach((a) => { show(a, false); a.parked = false; });
+    boxed = false;
     gsap.to(Object.values(marks), { autoAlpha: 0, duration: 0.1 });
   };
   window.addEventListener("resize", onResize);
@@ -380,6 +427,7 @@ function runHero(layer, start) {
     stop();
     window.removeEventListener("resize", onResize);
     io.disconnect();
+    swap.disconnect();
     button.classList.remove("agent-press");
     gsap.killTweensOf([...layer.children, ...layer.querySelectorAll("svg, .agent-tag")]);
   };
@@ -389,7 +437,7 @@ function runZeref(layer, start) {
   const { alive, stop, wait, press, type } = makeKit();
   const el = layer.querySelector(".zeref-ai"), mark = layer.querySelector(".agent-ring");
   const tag = el.querySelector(".agent-tag"), out = el.querySelector("i");
-  const pos = start ? { ...start } : { x: window.innerWidth + 40, y: window.innerHeight * 0.4 };
+  const pos = stopped ? { ...stoppedAt } : start ? { ...start } : { x: window.innerWidth + 40, y: window.innerHeight * 0.4 };
   let opening = !!start;
   const setX = gsap.quickSetter(el, "x", "px"), setY = gsap.quickSetter(el, "y", "px"), setTag = gsap.quickSetter(tag, "x", "px");
   const draw = { p: 0 };
@@ -423,7 +471,7 @@ function runZeref(layer, start) {
   };
   // restY 0 to 0.5 is the gap above the side menu, 0.5 to 1 the gap below it.
   const rest = () => {
-    if (mode === "off") return small() ? { x: 14, y: screen.h - 84 } : { x: screen.w - 130, y: screen.h - 170 };
+    if (mode === "off") return { x: Math.min(stoppedAt.x, screen.w - 24), y: Math.min(stoppedAt.y, screen.h - 48) };
     const [top, bottom] = rail ? [rail.top, rail.bottom] : [screen.h * 0.5, screen.h * 0.5];
     const y = restY < 0.5 ? gsap.utils.interpolate(80, top - 50, restY * 2) : gsap.utils.interpolate(bottom + 10, screen.h - 170, restY * 2 - 1);
     return { x: screen.w - 130, y };
@@ -585,9 +633,10 @@ function runZeref(layer, start) {
     inPopup = false;
   };
 
-  const idleLine = deck(IDLE), menuLine = deck(MENU_LINES), sulk = deck(SULKS);
-  const line = Object.fromEntries(Object.entries({ KINDS, SORTING, FOUND, TO_CONTACT, TAKE_CV, GAVE_CV, LIGHTS, DAY, NIGHT, CHASE, CAUGHT, ESCAPED, FACTS }).map(([k, v]) => [k, deck(v)]));
-  let jobs = 0, kind = null, caughtAt = 0, playing = false;
+  const idleLine = deck(IDLE), menuLine = deck(MENU_LINES), sulks = SULKS.map(deck);
+  const huff = deck(HUFFS), sulkMenu = deck(SULK_MENU), ignored = deck(IGNORED), snubbed = deck(SNUBBED), tookOver = deck(TOOK_OVER), forgiven = deck(FORGIVEN);
+  const line = Object.fromEntries(Object.entries({ KINDS, SORTING, FOUND, TAKE_CV, GAVE_CV, LIGHTS, DAY, NIGHT, CHASE, CAUGHT, ESCAPED }).map(([k, v]) => [k, deck(v)]));
+  let jobs = 0, clicked = false, kind = null, caughtAt = 0, playing = false;
   // Go to an element and box it; one that does not fit on the screen only gets the line.
   const visit = async (node, text, on, stay) => {
     await travel(node, on);
@@ -597,14 +646,25 @@ function runZeref(layer, start) {
     else await say(text, on, stay);
   };
   const spin = () => gsap.fromTo(el.querySelector("svg"), { rotation: 0 }, { rotation: 360, duration: 0.6, ease: "power2.inOut" });
+  // Grey and slumped, or upright in its own colour.
+  const slump = (on) => {
+    el.classList.toggle("sulk", on);
+    gsap.to(el.querySelector("svg"), { rotation: on ? -50 : 0, duration: on ? 0.7 : 0.3, ease: "power3.out", overwrite: "auto" });
+  };
+  // A short sulk: it slumps for one line, then gets over it.
+  const pout = async (text, on) => {
+    slump(true);
+    await say(text, on);
+    slump(stopped);
+  };
   const acts = {
     async free(on) {
       measure();
       if (aside && !busy()) {
-        const line = aside;
+        const { text, sad } = aside;
         aside = null;
         show(true);
-        return say(line, on);
+        return (sad ? pout : say)(text, on);
       }
       const job = busy() || frozen() ? null : choose();
       if (!job) {
@@ -619,9 +679,12 @@ function runZeref(layer, start) {
       // After the first job, and every fourth one: a line about itself, not the page.
       if (finished && jobs++ % 4 === 0) {
         await idle(0.7, on);
-        const line = jobs === 1 ? HINT : idleLine();
-        if (line === "wheee") spin();
-        await say(line, on);
+        if (jobs > 1 && !clicked && Math.random() < 0.5) await pout(ignored(), on);
+        else {
+          const line = jobs === 1 ? HINT : idleLine();
+          if (line === "wheee") spin();
+          await say(line, on);
+        }
       }
       if (small() && on()) show(false);
       // Scrolled away: find something here at once. Done: take a breath.
@@ -643,7 +706,7 @@ function runZeref(layer, start) {
         }
         if (!on()) return;
       }
-      aside = pick(TOUR_DONE);
+      aside = { text: pick(TOUR_DONE) };
       order("free");
     },
     async surprise(on) {
@@ -670,17 +733,6 @@ function runZeref(layer, start) {
       if (card && on()) await visit(card, line.FOUND(), on);
       if (on()) order("free");
     },
-    async contact(on) {
-      const nodes = [...document.querySelectorAll(".contact-form, .contact-form input")];
-      const text = line.TO_CONTACT();
-      if (nodes[0]) await travel(nodes[0], on);
-      const node = nodes.find((n) => fits(n.getBoundingClientRect())) ?? nodes[1];
-      if (node && on()) await visit(node, text, on, 0.6);
-      if (!on()) return;
-      // on a phone this would throw the keyboard over the page
-      if (!small()) nodes[1]?.focus({ preventScroll: true });
-      order("free");
-    },
     async lights(on) {
       const button = document.querySelector(".nav-theme");
       await point(button, line.LIGHTS(), on, 0.1);
@@ -696,14 +748,6 @@ function runZeref(layer, start) {
       if (!on()) return;
       link.click();
       await say(line.GAVE_CV(), on);
-      if (on()) order("free");
-    },
-    async fact(on) {
-      show(true);
-      const room = small() ? 38 : 70;
-      let text = line.FACTS();
-      for (let i = 0; i < FACTS.length && text.length > room; i++) text = line.FACTS();
-      await say(text, on, 3);
       if (on()) order("free");
     },
     // Tag: it hops around until it is clicked or the time is up.
@@ -728,21 +772,26 @@ function runZeref(layer, start) {
       if (!busy()) await say(caughtAt ? `${((caughtAt - began) / 1000).toFixed(1)}s. ${line.CAUGHT()}` : line.ESCAPED(), on, 2);
       if (on()) order("free");
     },
-    // Stopped: it slumps in a corner, mutters four lines, then keeps quiet.
+    // Stopped: it slumps where it was stopped and mutters its way through the moods, slower each
+    // time, then keeps quiet unless the mouse comes near.
     async off(on) {
       measure();
       show(true);
-      if (sulked < 4) {
-        await idle(sulked ? rand(5, 9) : 0.5, on);
-        if (on()) await say(sulked++ ? sulk() : pick(STOPPED), on);
-      } else await idle(0.5, on);
+      if (aside) {
+        const { text } = aside;
+        aside = null;
+        return say(text, on, 1);
+      }
+      const calm = () => on() && !aside;
+      if (sulked > SULKS.length) return idle(0.5, calm);
+      await idle(sulked ? rand(3, 5) + sulked : 0.5, calm);
+      if (calm()) await say(sulked ? sulks[sulked - 1]() : pick(STOPPED), on);
+      else return undefined;
+      sulked++;
+      return undefined;
     },
   };
 
-  const slump = (on) => {
-    el.classList.toggle("sulk", on);
-    gsap.to(el.querySelector("svg"), { rotation: on ? -50 : 0, duration: on ? 0.7 : 0.3, ease: "power3.out" });
-  };
   const choices = [...menu.children];
   // The second page of the menu: one button for each filter the page has.
   const kinds = [...document.querySelectorAll("#projects .cert-filter")].slice(1).map((filter) => {
@@ -755,8 +804,9 @@ function runZeref(layer, start) {
     menu.append(b);
     return b;
   });
-  const closeMenu = (refocus) => {
+  const closeMenu = (refocus, nothingPicked) => {
     if (!menuOpen) return;
+    if (nothingPicked && mode === "free" && Math.random() < 0.6) aside = { text: snubbed(), sad: true };
     menuOpen = false;
     out.textContent = "";
     tagWidth = 80;
@@ -783,11 +833,12 @@ function runZeref(layer, start) {
     measure();
     menuOpen = true;
     el.setAttribute("aria-expanded", "true");
-    page(choices.filter((b) => (mode === "off" ? ["ask", "back"].includes(b.dataset.do) : b.dataset.do !== "back")), menuLine());
+    page(choices.filter((b) => (mode === "off" ? ["ask", "back"].includes(b.dataset.do) : b.dataset.do !== "back")), mode === "off" ? sulkMenu() : menuLine());
   };
   const onZeref = () => {
     if (mode === "tag") { if (playing && !caughtAt) caughtAt = performance.now(); return; }
-    if (menuOpen) closeMenu();
+    clicked = true;
+    if (menuOpen) closeMenu(false, true);
     else openMenu();
   };
   const onChoice = (e) => {
@@ -808,19 +859,30 @@ function runZeref(layer, start) {
     setStopped(what === "stop");
     slump(stopped);
     sulked = 0;
-    if (what === "back") { aside = pick(FORGIVEN); spin(); }
+    aside = what === "back" ? { text: forgiven() } : null;
+    if (what === "back") spin();
+    if (stopped) stoppedAt = { ...pos };
     order({ stop: "off", back: "free" }[what] ?? what);
+    measure(); // at once, or it keeps gliding to its old resting place
   };
-  const onTouch = () => { touchedAt = performance.now(); };
-  const onOutside = (e) => { if (!menu.contains(e.target) && !el.contains(e.target)) closeMenu(); if (e.target.closest?.(".pm")) takeOver(); };
+  let huffedAt = 0;
+  const onTouch = () => {
+    touchedAt = performance.now();
+    if (mode !== "off" || menuOpen || touchedAt - huffedAt < 7000) return;
+    huffedAt = touchedAt;
+    aside = { text: huff() };
+    gsap.timeline({ defaults: { duration: 0.35, ease: "power3.out" } })
+      .to(el.querySelector("svg"), { rotation: -190 }).to(el.querySelector("svg"), { rotation: () => (stopped ? -50 : 0) }, "+=1.6");
+  };
+  const onOutside = (e) => { if (!menu.contains(e.target) && !el.contains(e.target)) closeMenu(false, true); if (e.target.closest?.(".pm")) takeOver(); };
   // The visitor scrolls, or uses the opened project, during a tour: the page is theirs again.
   const takeOver = () => {
-    if (!["guide", "surprise", "find", "contact"].includes(mode)) return;
-    aside = pick(TOOK_OVER);
+    if (!["guide", "surprise", "find"].includes(mode)) return;
+    aside = { text: tookOver(), sad: true };
     order("free");
   };
   const onKey = (e) => {
-    if (e.key === "Escape" && menuOpen) closeMenu(true);
+    if (e.key === "Escape" && menuOpen) closeMenu(true, true);
     else if (["Escape", "ArrowDown", "ArrowUp", "PageDown", "PageUp", "Home", "End", " "].includes(e.key)) takeOver();
   };
 
@@ -843,6 +905,7 @@ function runZeref(layer, start) {
     [el, "click", onZeref], [el, "pointermove", onTouch], [menu, "click", onChoice],
   ];
   events.forEach(([on, name, fn]) => on.addEventListener(name, fn, { passive: true }));
+  setX(pos.x); setY(pos.y); // the tick writes nothing while it is already in place
   gsap.ticker.add(tick);
   run();
   return () => {

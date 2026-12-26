@@ -105,21 +105,46 @@
          site's square-corner rule in theme-mix.css.) */
       #loader::before { content: ""; position: absolute; inset: 0 0 -6vh; z-index: -1; background: var(--bg);
         box-shadow: 0 30px 90px -20px color-mix(in srgb, var(--ac) 55%, transparent);
-        transition: transform 1.1s cubic-bezier(.76,0,.24,1); }
+        transition: transform 1.1s cubic-bezier(.76,0,.24,1); will-change: transform; }
       #loader.gone::before { transform: translateY(-100%); }
       /* the text is on the curtain, so it rides up with it and fades */
-      #loader > * { transition: transform 1.1s cubic-bezier(.76,0,.24,1), opacity .5s ease; }
+      #loader > * { transition: transform 1.1s cubic-bezier(.76,0,.24,1), opacity .5s ease; will-change: transform, opacity; }
       #loader.gone > * { transform: translateY(-45vh); opacity: 0; }
       #loader .ld-log { width: min(470px, calc(100vw - 48px)); min-height: calc(7 * 1.9em); }
-      #loader .ld-log div { white-space: pre; overflow: hidden; }
+      /* Every line is in the page from the start, hidden under a cover in the
+         curtain's own colour. The cover steps right one letter at a time with the
+         typing cursor on its front edge. Only transform and opacity move, so the
+         graphics card runs it and it stays even while React builds the page: the
+         old version retyped the log from JavaScript and froze for that long.
+         --n letters, --at start time, --for how long. */
+      #loader .ld-log div { position: relative; white-space: pre; overflow: hidden; animation: ld-on 1ms var(--at) both; }
       #loader .ok { color: var(--ac); }
       #loader .dim { opacity: .5; }
-      #loader .cur::after { content: "_"; animation: ld-blink .8s steps(1) infinite; }
-      @keyframes ld-blink { 50% { opacity: 0; } }
-      /* dimmed by colour, not opacity: an opacity here tied with the fade-out rule
-         above and won, so the bar hung on screen after the log had gone */
+      #loader .ld-tag { position: relative; display: inline-block; vertical-align: top; }
+      #loader .ld-tag .ok { position: absolute; inset: 0; background: var(--bg); animation: ld-on 1ms calc(var(--at) + var(--for)) both; }
+      #loader .ld-ty { position: relative; display: inline-block; vertical-align: top; overflow: hidden; }
+      #loader .ld-ty::after { content: "_"; position: absolute; inset: 0; background: var(--bg); animation: ld-type var(--for) steps(var(--n)) var(--at) both; }
+      @keyframes ld-on { from { opacity: 0; } }
+      @keyframes ld-type { to { transform: translateX(100%); } }
+      /* The bar and its number run the same way, in 20 steps of 5%. Dimmed by
+         colour, not opacity: an opacity here tied with the fade-out rule above and
+         won, so the bar hung on screen after the log had gone. */
       #loader .ld-bar { white-space: pre; color: color-mix(in srgb, var(--ink) 70%, var(--bg)); }
-      @media (max-width: 680px) { #loader { font-size: 11px; } }
+      #loader .ld-bar span { display: inline-block; vertical-align: top; }
+      #loader .ld-track { position: relative; }
+      #loader .ld-fill { position: absolute; inset: 0; overflow: hidden; animation: ld-in var(--for) steps(20) var(--at) both; }
+      #loader .ld-fill span { background: var(--bg); animation: ld-out var(--for) steps(20) var(--at) both; }
+      #loader .ld-pct { height: 1.9em; overflow: hidden; }
+      #loader .ld-pct span { animation: ld-count var(--for) steps(20) var(--at) both; }
+      @keyframes ld-in { from { transform: translateX(-100%); } }
+      @keyframes ld-out { from { transform: translateX(100%); } }
+      @keyframes ld-count { from { transform: none; } to { transform: translateY(calc(-100% * 20 / 21)); } }
+      @media (prefers-reduced-motion: reduce) {
+        #loader .ld-log div, #loader .ld-tag .ok, #loader .ld-fill, #loader .ld-fill span { animation: none; }
+        #loader .ld-ty::after { display: none; }
+        #loader .ld-pct span { animation: none; transform: translateY(calc(-100% * 20 / 21)); }
+      }
+      @media (max-width: 680px) { #loader { font-size: 11px; } #loader .ld-log { width: calc(100vw - 32px); } }
       @media (max-width: 359px) { #loader { font-size: 9.5px; } #loader .ld-log { width: calc(100vw - 20px); } }
     </style>
     <!-- no JavaScript: nothing would lift the curtain, so don't draw it -->
@@ -135,14 +160,13 @@
         var L = document.getElementById("loader"), log = L.querySelector(".ld-log"), bar = L.querySelector(".ld-bar");
         // what each line says: real facts from the site, not pretend system steps
         var lines = [
-          ["loading projects", "20 built"],
+          ["loading projects", "22 built"],
           ["loading experience", "flyrank ai"],
           ["importing stack", "python · pytorch · sql"],
           ["verifying certs", "12 earned"],
           ["waking zeref-ai", "ask me anything"],
           ["status", "open to work"],
         ];
-        var row = function (l) { return '<span class="ok">[ ok ]</span> ' + l[0] + ' <span class="dim">' + ".".repeat(20 - l[0].length) + "</span> " + l[1]; };
         // loader.js waits for this flag to clear before lifting the curtain
         L.dataset.hold = "1";
         // Safety net: loader.js lives in the app bundle. If that never arrives (a
@@ -153,40 +177,25 @@
           L.remove();
           document.documentElement.classList.remove("loading", "pre-intro");
         }, 12000);
-        var finish = function () { setTimeout(function () { delete L.dataset.hold; }, 450); };
-        if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
-          log.innerHTML = '<div class="dim">zeref@portfolio:~$ ./boot.sh</div>' + lines.map(function (l) { return "<div>" + row(l) + "</div>"; }).join("");
-          return finish();
-        }
         // Fast typing: the command at 45ms a key, like a person; each line after
-        // it at about 5ms a character, like a program printing. The [ ok ] tag and
-        // the dotted leader appear with the finished line so the columns never jump.
-        //
-        // Driven by the clock, not by counting ticks. "Wait 14ms, add 3 letters"
-        // stretched to nearly 3x as long on a slow phone, because its timers fire
-        // late, and the finished site sat waiting ~4s behind the typing. Each tick
-        // now draws whatever should be showing at this moment, so a slow device
-        // skips letters instead of falling behind.
+        // it at about 5ms a character, like a program printing. The times below only
+        // set when each line starts; the movement itself is CSS, in the head.
         var CMD = "./boot.sh", KEY = 45, GAP = 150, CHAR = 4.7, PAUSE = 80;
-        var plan = [], at = CMD.length * KEY + GAP;
+        var time = function (at, len, n) { return 'style="--at:' + at + "ms;--for:" + len + "ms;--n:" + n + '"'; };
+        var from = CMD.length * KEY + GAP, at = from;
+        var html = "<div " + time(0, CMD.length * KEY, CMD.length) + '><span class="dim">zeref@portfolio:~$ </span><span class="ld-ty dim">' + CMD + "</span></div>";
         lines.forEach(function (l) {
-          var full = l[0] + " " + ".".repeat(20 - l[0].length) + " " + l[1];
-          plan.push({ l: l, full: full, start: at, end: at + full.length * CHAR });
-          at += full.length * CHAR + PAUSE;
+          var dots = ".".repeat(20 - l[0].length), n = 22 + l[1].length, len = n * CHAR;
+          html += "<div " + time(at, len, n) + '><span class="ld-tag"><span class="dim">[ .. ]</span><span class="ok">[ ok ]</span></span> <span class="ld-ty">' + l[0] + ' <span class="dim">' + dots + "</span> " + l[1] + "</span></div>";
+          at += len + PAUSE;
         });
-        var t0 = performance.now();
-        (function draw() {
-          var t = performance.now() - t0, typed = Math.min(CMD.length, Math.floor(t / KEY) + 1), html = "", done = 0;
-          html += '<div class="dim">zeref@portfolio:~$ ' + CMD.slice(0, typed) + (t < CMD.length * KEY ? '<span class="cur"></span>' : "") + "</div>";
-          plan.forEach(function (p) {
-            if (t < p.start) return;
-            if (t >= p.end) { done++; html += "<div>" + row(p.l) + "</div>"; }
-            else html += '<div><span class="dim">[ .. ]</span> ' + p.full.slice(0, Math.max(1, Math.floor((t - p.start) / CHAR))) + '<span class="cur"></span></div>';
-          });
-          log.innerHTML = html;
-          bar.textContent = "[" + "#".repeat(Math.round(done / lines.length * 20)).padEnd(20, ".") + "] " + Math.round(done / lines.length * 100) + "%";
-          t < at ? setTimeout(draw, 16) : finish();
-        })();
+        log.innerHTML = html;
+        var pct = []; for (var i = 0; i <= 100; i += 5) pct.push(i + "%");
+        bar.innerHTML = "<div " + time(from, at - PAUSE - from, 20) + '>[<span class="ld-track">' + ".".repeat(20) + '<span class="ld-fill"><span>' + "#".repeat(20) + '</span></span></span>] <span class="ld-pct"><span>' + pct.join("\n") + "</span></span></div>";
+        // Hold the full log for a moment, counted from when the bar really ends.
+        var finish = function () { setTimeout(function () { delete L.dataset.hold; }, 450); };
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) finish();
+        else bar.querySelector(".ld-fill").addEventListener("animationend", function (e) { if (e.target === this) finish(); });
       })();
     </script>
     <div id="root"></div>
