@@ -460,7 +460,7 @@ const ProjectCard = memo(function ProjectCard({ p, i, onOpen }) {
                 const stop = (e) => e.stopPropagation();
                 return (<>
                   {study ? <a className="slot-l" href={study} target="_blank" rel="noreferrer" onClick={stop} title="case study"><LuBookOpen /><span>study</span></a> : <span className="slot-l" />}
-                  {demo ? <a className="slot-m" href={demo} target="_blank" rel="noreferrer" onClick={stop} title="try it"><LuPlay /><span>demo</span></a> : <span className="slot-m" />}
+                  {demo ? <a className="slot-m" href={demo} target="_blank" rel="noreferrer" onClick={stop} title="try it"><LuPlay /><span>try it</span></a> : <span className="slot-m" />}
                   {p.link ? <a className="slot-r" href={p.link} target="_blank" rel="noreferrer" onClick={stop} title="source code"><SiGithub /><span>code</span></a> : <span className="slot-r" />}
                 </>);
               })()}
