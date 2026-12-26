@@ -116,8 +116,8 @@ export const projects = [
     ],
     link: "https://github.com/Zeref538/before-you-decide",
     live: "https://zeref538.github.io/before-you-decide/",
-    demo: "https://public.tableau.com/app/profile/john.andrei.martinez5114",
-    demoLabel: "Tableau Public",
+    demo: "https://zeref538.github.io/before-you-decide/wet-market/case-study.html",
+    demoLabel: "case study",
     highlights: [
       "4 Tableau workbooks and 4 Power BI reports off one set of tables: the Tableau four open live on Tableau Public, the Power BI four ship as a screenshot and a downloadable .pbip file, because publishing Power BI to the web needs a paid Pro licence",
       "Advice first, proof second: 28 of 100 three-minute chess games end on the clock and 21 of 100 with 2 extra seconds a move (1,403,604 games); 91% of scam emails using a company's name did not come from its address (12,864 emails)",
