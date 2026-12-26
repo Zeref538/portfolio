@@ -150,6 +150,18 @@ export default function ProjectModal({ project, onClose, onPrev, onNext }) {
             {p.tags.map((t) => <span className="tag" key={t}>{t}</span>)}
           </div>
 
+          {p.stack?.length > 0 && (
+            <div className="pm-stack">
+              <p className="pm-ask-h">// built with</p>
+              {p.stack.map((s) => (
+                <div className="pm-stack-row" key={s.label}>
+                  <span className="pm-stack-k">{s.label}</span>
+                  <span className="pm-stack-v">{s.items.join(" · ")}</span>
+                </div>
+              ))}
+            </div>
+          )}
+
         </div>
       </div>
 

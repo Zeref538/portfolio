@@ -145,6 +145,20 @@ export default function ProjectPage() {
               </>
             )}
 
+            {project.stack?.length > 0 && (
+              <>
+                <h2 className="pp-sec">// built with</h2>
+                <div className="pm-stack">
+                  {project.stack.map((s) => (
+                    <div className="pm-stack-row" key={s.label}>
+                      <span className="pm-stack-k">{s.label}</span>
+                      <span className="pm-stack-v">{s.items.join(" · ")}</span>
+                    </div>
+                  ))}
+                </div>
+              </>
+            )}
+
             {gallery.length > 0 && (
               <>
                 <h2 className="pp-sec">// screens</h2>

@@ -97,6 +97,13 @@ export const projects = [
     description:
       "An agentic interview simulator that decides what to ask you next based on how you just answered, then grades every claim against your own words. The model does one job per turn - it reads your answer and scores how complete it was, with a quote as proof - and plain code makes every decision after that: probe deeper, switch competency, or stop. A fixed 12-question budget reaches every skill once before it goes by weight × uncertainty, because the first version, ranking by weight × uncertainty alone, spent all 12 questions on 3 of 5 skills. Three interviewer personas change how hard you're pushed but never how you're graded. An evidence gate checks every score's quote word for word against your transcript; a score it can't find is regenerated once, then shown flagged as low confidence instead of being trusted.",
     tags: ["Agentic AI", "NVIDIA NIM", "Voice AI", "FastAPI", "Python"],
+    stack: [
+      { label: "Language", items: ["Python 3.10+"] },
+      { label: "Backend", items: ["FastAPI", "Uvicorn", "httpx", "Pydantic"] },
+      { label: "Model", items: ["NVIDIA NIM hosted LLMs", "Whisper speech-to-text"] },
+      { label: "Files", items: ["pypdf", "python-docx resume parsing"] },
+      { label: "Frontend & hosting", items: ["Static web app on Netlify"] },
+    ],
     metric: "ρ 0.90 ranking · 2 runs",
     category: "Agentic AI · Evaluation · Full-Stack",
     date: "2026",
@@ -129,6 +136,13 @@ export const projects = [
     description:
       "RAG system that screens Philippine employment contracts against the Labor Code, grading every clause Compliant / Non-compliant / Vague / Missing with a statutory citation and plain-English reason. Contracts are segmented and judged by two LangChain LCEL chains with structured output, over a MongoDB Atlas vector-search knowledge base of curated statute rules. Verdicts stream live via Server-Sent Events as parallel workers finish.",
     tags: ["RAG", "LangChain", "Azure OpenAI", "Vector Search", "FastAPI"],
+    stack: [
+      { label: "Language", items: ["Python 3.12+"] },
+      { label: "Backend", items: ["FastAPI", "LangChain", "langchain-openai"] },
+      { label: "Model", items: ["Azure OpenAI chat and embeddings"] },
+      { label: "Data", items: ["MongoDB (pymongo)", "PyMuPDF and mammoth document reading"] },
+      { label: "Hosting", items: ["Vercel frontend", "Render API"] },
+    ],
     metric: "84.5% verdict accuracy",
     category: "AI · RAG · Full-Stack",
     date: "2026",
@@ -151,6 +165,13 @@ export const projects = [
     description:
       "PM2.5 forecasting dashboard for 29 Philippine cities, 1-24 hours ahead, with plain-language health advice instead of raw pollutant numbers. Most PH air trackers only show the current reading; Hangin' predicts where it's heading and shows its own accuracy honestly, tested on a full year of air it never saw (43,685 hours per horizon, 3 seeds) against a naive \"same as now\" guess. A pooled HistGradientBoostingRegressor (one model per horizon) trained on hourly Open-Meteo history since 2022, tuned with a 160-trial randomized search, retrained monthly behind a gate that only ships a better model, and served through a full-bleed Leaflet map with a live land-clipped PM2.5 heat overlay, geolocation, and a Simple/Expert toggle so the same accuracy numbers read for a recruiter or a commuter.",
     tags: ["Python", "scikit-learn", "Pandas", "Time-Series", "Open-Meteo", "React", "Leaflet"],
+    stack: [
+      { label: "Language", items: ["Python", "JavaScript"] },
+      { label: "Model", items: ["scikit-learn 1.9 regressors", "pandas", "numpy"] },
+      { label: "Data", items: ["Open-Meteo air-quality and weather API", "Parquet via pyarrow"] },
+      { label: "Frontend", items: ["React", "Vite", "Leaflet maps"] },
+      { label: "Hosting", items: ["Vercel", "hourly GitHub Actions job"] },
+    ],
     metric: "41% less error than naive at 12h, over a full unseen year",
     category: "ML Forecasting · Full-Stack",
     date: "2026",
@@ -175,6 +196,13 @@ export const projects = [
     description:
       "CNN-powered system that detects color-critical regions in public signage and re-encodes them for color vision deficiency without altering original design. Trained YOLOv8m on a custom 5-class dataset (33,774 annotated boxes) reaching 0.740 mAP50, and built the core re-encoding algorithm: CLAHE → CIELAB → Fuzzy C-Means → CIEDE2000 conflict detection → constrained optimization. Deployed via FastAPI + ONNX with Supabase (RLS, 24h auto-delete).",
     tags: ["YOLOv8", "Computer Vision", "ONNX", "FastAPI", "Supabase", "React"],
+    stack: [
+      { label: "Language", items: ["Python", "JavaScript"] },
+      { label: "Model", items: ["YOLOv8 exported to ONNX Runtime"] },
+      { label: "Backend", items: ["FastAPI"] },
+      { label: "Frontend", items: ["React", "Vite", "offline device runtime"] },
+      { label: "Data & hosting", items: ["Supabase", "Vercel"] },
+    ],
     metric: "0.740 mAP50",
     category: "Computer Vision · CNN · Data Annotation",
     badge: "Thesis",
@@ -198,6 +226,13 @@ export const projects = [
     description:
       "Drop in a photo and it tells you how likely it is that a generator made it, with the whole model running inside your browser - nothing is uploaded, and hosting costs nothing. It scores 95.7% across 13 generator families and 93.2% on real photographs, but the number the site leads with is the one that hurts: on a generator family deliberately held out of training, it scored 0%, calling all 2,500 fakes real. That is the honest state of AI-image detection, and hiding it would have made the tool look finished when it is not. Seven fixes were tried; one seemed to work and got published, then re-measuring properly showed it swinging between 0.5% and 31% depending on which checkpoint happened to be saved. It was luck rather than a fix, and the page was corrected to say so.",
     tags: ["Computer Vision", "ONNX", "PyTorch", "Kaggle", "GitHub Actions", "JavaScript"],
+    stack: [
+      { label: "Language", items: ["Python", "JavaScript"] },
+      { label: "Model", items: ["PyTorch training", "ONNX Runtime Web in the browser"] },
+      { label: "Training", items: ["Kaggle T4 notebooks"] },
+      { label: "Automation", items: ["GitHub Actions"] },
+      { label: "Hosting", items: ["GitHub Pages static demo"] },
+    ],
     metric: "95.7% across 13 generators · 0% on an unseen one",
     category: "Computer Vision · In-Browser ML · Honest Evaluation",
     date: "2026",
@@ -231,6 +266,13 @@ export const projects = [
     description:
       "Forecasts reservoir water level 1–7 days ahead for the nine major Luzon dams and turns it into plain-language spill risk. PAGASA publishes a daily dam bulletin and keeps no archive - the page shows today and yesterday, then the reading is gone - so the project starts by building the dataset it learns from: a twice-daily collector, seeded from 166 Wayback snapshots, that commits every reading before the model runs. The model is online, not batch: one pooled River Mondrian forest updated with learn_one as each label arrives, scored prequentially against persistence and drift baselines. On 6,759 forecasts issued before the day and checked after it, its error is 2% to 15% lower than guessing that the level will not change. An earlier backtest claimed far more, and that turned out to be a leak in my own test, now fixed. The real finding was about data rather than algorithms: one model per dam per horizon gave each of 63 models 13–94 rows to fit 15 coefficients, and pooling them into one turned that into ~1,750.",
     tags: ["River", "Online Learning", "Time-Series", "Python", "Open-Meteo", "GitHub Actions"],
+    stack: [
+      { label: "Language", items: ["Python 3.11+"] },
+      { label: "Model", items: ["River online learning (Mondrian trees)"] },
+      { label: "Data", items: ["PAGASA dam bulletins via pandas.read_html and lxml", "Open-Meteo rainfall"] },
+      { label: "Automation", items: ["GitHub Actions on a schedule"] },
+      { label: "Hosting", items: ["Vercel"] },
+    ],
     metric: 'Live: beats "no change" at all 7 horizons, by 2% (+1 day) to 15% (+3 days), n=6,759',
     category: "Online ML · Forecasting · MLOps",
     date: "2026",
@@ -266,6 +308,13 @@ export const projects = [
     description:
       "FlyRank ML internship capstone: a refresh-priority ranker over 30,000 pseudonymised client content pages, built to answer one question a content team actually has - given a fixed number of review hours, which pages do you look at first? I wrote a five-line hand-written rule before any model and kept it as the thing to beat, then judged four models against it on clients none of them had ever seen. On the capstone's single split of 9 test clients the model did not win: Precision@50 of 0.88 against the rule's 0.86, a gap inside the 0.76–0.92 band the rule alone moves through from how tied scores are broken, with a client-clustered bootstrap putting the difference at -0.260 to +0.140. So I reported a tie, then went back to test it properly. Over all 29 clients in 5-fold client-grouped cross-validation, with the pass mark written down before the first run, a rank average of the rule and the model beat the rule on every seed: 0.853 against 0.764, ahead in 25 of 30 folds on seeds never used while choosing. Two findings mattered more than any model: splitting the data by row instead of by client inflates ROC-AUC from 0.618 to 0.728 in 8 of 8 draws, and the label turned out to be exactly rebuildable from two columns no guidance bans. I then swept every column with a planted positive control to prove the sweep could detect a leak, and it caught a third I had missed.",
     tags: ["scikit-learn", "DuckDB", "Pandas", "Causal Inference", "Leakage Audit", "Bootstrap", "Python"],
+    stack: [
+      { label: "Language", items: ["Python"] },
+      { label: "Analysis", items: ["pandas", "numpy", "scikit-learn", "bootstrap confidence intervals"] },
+      { label: "Data", items: ["DuckDB over Hugging Face Hub datasets"] },
+      { label: "Reporting", items: ["matplotlib charts", "reportlab PDF"] },
+      { label: "Checks", items: ["Leakage audit before every score"] },
+    ],
     metric: "P@50 0.853 vs a 5-line rule's 0.764 - rule + model blend, all 29 clients",
     category: "FlyRank ML Internship - Ranking - Honest Validation",
     badge: "Capstone",
@@ -302,6 +351,13 @@ export const projects = [
     description:
       "FlyRank backend capstone: a service that looks at an image library, works out what is in each photo, and matches images to blog posts by meaning instead of filenames. A red-fox post gets a red-fox photo; a wolf that looks similar is refused with a reason, and when nothing fits it says 'no confident match' and explains why. A local vision model (qwen3.5:4b through Ollama, $0, no API key) describes every image as validated JSON with a confidence read from its own token probabilities, posts and images become embeddings, and a mismatch guard checks each candidate for the wrong animal, a weak match or a doubtful label before anything is suggested. The numbers that mattered were the ones against me: similarity alone cannot separate the animals - 28 of 52 wolf and coyote pairings scored above the weakest real fox image - so the refusals come from the guard's kind check, not a threshold. Thresholds were tuned on 9 posts only and the result is reported with its sample size: 13 of 13 correct first suggestions on 16 posts and six well-separated animals, which shows the pipeline works end to end, not that it would score 100% on a real blog.",
     tags: ["FastAPI", "PostgreSQL", "Ollama", "Embeddings", "Computer Vision", "Docker", "Python"],
+    stack: [
+      { label: "Language", items: ["Python"] },
+      { label: "Backend", items: ["FastAPI", "Uvicorn", "httpx", "Pydantic"] },
+      { label: "Model", items: ["Local Ollama vision and embedding models"] },
+      { label: "Data", items: ["PostgreSQL with pgvector (psycopg 3)"] },
+      { label: "Runtime", items: ["Docker Compose"] },
+    ],
     metric: "13/13 correct first suggestions, 0 wrong, 3/3 correct refusals",
     category: "FlyRank Backend Capstone - Vision - Semantic Matching",
     badge: "Capstone",
@@ -326,6 +382,13 @@ export const projects = [
     description:
       "FlyRank backend capstone: the backend every paid API needs - how much has this customer used, what does it cost, and have they hit their limit. Every billable request carries an idempotency key and is decided under a per-tenant row lock, with a UNIQUE constraint as the backstop, so a retried request is never billed twice: ten simultaneous retries of the same call record exactly one event. Over-quota requests get honest answers - 402 when upgrading would fix it, 429 with Retry-After when nothing higher exists - and every refusal says which limit, how much is used and when it resets. AI tokens are priced in integer micro-dollars with the real cached-input and reasoning rules, because summing all four counts as input would have billed less than half (5,400 instead of 12,100 micro-dollars on the worked example). Plans stay in sync with Stripe test mode through signature-checked, deduplicated webhooks applied by a background worker with retries and alerts.",
     tags: ["FastAPI", "PostgreSQL", "Stripe", "Idempotency", "Webhooks", "Docker", "Python"],
+    stack: [
+      { label: "Language", items: ["Python"] },
+      { label: "Backend", items: ["FastAPI", "Uvicorn", "Pydantic"] },
+      { label: "Payments", items: ["Stripe webhooks with idempotency keys"] },
+      { label: "Data", items: ["PostgreSQL (psycopg 3)"] },
+      { label: "Runtime", items: ["Docker", "pytest"] },
+    ],
     metric: "10 simultaneous retries, 1 billed event - 5/5 probes, 30 tests",
     category: "FlyRank Backend Capstone - Metering - Billing",
     badge: "Capstone",
@@ -350,6 +413,13 @@ export const projects = [
     description:
       "Built a 32.8M-parameter language model from scratch in pure PyTorch and trained it on Taglish - the Tagalog-English code-switched register Filipinos actually write in - on a thesis that inverts standard practice: every large web corpus is sorted by a language-ID filter that scores code-switched text as low-confidence noise and discards it, so I wrote a filter that keeps only that text. The result is a controlled experiment rather than a demo: two arms, two seeds each, identical architecture, identical 995,000,000-token budget and a shared tokenizer trained on the unfiltered side so neither arm gets an advantage, with the code-switch filter as the only difference. The filtered models emit three times as much English as the controls - a gap 2.8x the widest spread between seeds of the same arm, with no overlap. The finding I did not want is in the writeup too: measured on 50,000 documents per source, Filipino web text is already 38-40% code-switched, which weakens my own control arm and shrinks the claim from 'filtering creates code-switching' to 'filtering the rest of the way still measurably changes the model'.",
     tags: ["PyTorch", "Transformers", "From Scratch", "Code-Switching", "NLP", "Kaggle", "Python"],
+    stack: [
+      { label: "Language", items: ["Python 3.10+"] },
+      { label: "Model", items: ["Pure PyTorch transformer written from scratch"] },
+      { label: "Tokenizer", items: ["HuggingFace tokenizers", "Taglish BPE"] },
+      { label: "Data", items: ["datasets", "numpy"] },
+      { label: "Training", items: ["Kaggle T4 GPU notebooks"] },
+    ],
     metric: "32.8M params from scratch · 3x code-switching vs control",
     category: "From Scratch · Transformers · Ablation Design",
     date: "2026",
@@ -382,6 +452,13 @@ export const projects = [
     description:
       "Built a 12.5M-parameter language model from the ground up in pure PyTorch - the tokenizer, the attention, the training loop and the sampler, with no pretrained weights and no ready-made GPT class - then trained it on TinyStories for 44 minutes on a free Kaggle T4 to a val loss of 1.505, where it writes coherent multi-paragraph children's stories with working dialogue. Before spending a single GPU hour I proved the code correct by deliberately overfitting four fixed batches to zero loss, which is what separates 'my model is undertrained' from 'my causal mask is broken'. The ablation is the part I'd defend hardest: removing positional embeddings cost only ~0.04 nats when I had predicted word salad, so instead of publishing the number I probed it twice - shuffling the input tokens destroys that model, proving a causal decoder recovers position from prefix length on its own, and a second seed reproduced the gap while the two baselines landed 0.003 apart.",
     tags: ["PyTorch", "Transformers", "From Scratch", "BPE Tokenizer", "Kaggle", "Python"],
+    stack: [
+      { label: "Language", items: ["Python 3.10+"] },
+      { label: "Model", items: ["Pure PyTorch transformer written from scratch"] },
+      { label: "Tokenizer", items: ["Byte-pair encoding via tokenizers"] },
+      { label: "Data", items: ["TinyStories through datasets"] },
+      { label: "Training", items: ["Kaggle T4 GPU notebooks"] },
+    ],
     metric: "12.5M params from scratch · val 1.505 in 44 min",
     category: "From Scratch · Transformers · Evaluation",
     date: "2026",
@@ -414,6 +491,13 @@ export const projects = [
     description:
       "Paste a document into a small AI, ask a question the document answers, and it sometimes answers from what it memorised during training instead. I built the trap by editing real Wikipedia passages so the memorised answer is provably wrong - the passage now says JFK was shot in 1927, and any model saying 1963 has been caught, with no human judge needed. Untrained Llama 3.2 3B followed the document 82% of the time; my fine-tune took that to 96%, with zero answers pulled from memory. But the first attempt quietly broke something else: it stopped admitting when a document had no answer at all. That only showed up because I report four numbers together instead of one, and fixing it meant rebalancing the training data and running the whole thing again.",
     tags: ["LLM Fine-Tuning", "LoRA", "QLoRA", "Model Evaluation", "PyTorch", "Python"],
+    stack: [
+      { label: "Language", items: ["Python"] },
+      { label: "Fine-tuning", items: ["PyTorch", "PEFT LoRA and QLoRA", "TRL"] },
+      { label: "Model", items: ["Transformers", "datasets"] },
+      { label: "Evaluation", items: ["Held-out rule set", "scored per run"] },
+      { label: "Training", items: ["Kaggle T4 GPU notebooks"] },
+    ],
     metric: "82% → 96% document-following · 0 answers from memory",
     category: "Fine-Tuning · Grounding · Evaluation",
     date: "2026",
@@ -449,6 +533,13 @@ export const projects = [
     description:
       "Fine-tuned a small free model to admit \"I don't know\" instead of making up confident wrong answers - without overcorrecting into a model that refuses everything. The catch: any model can stop making things up by simply refusing every question, so I measured both mistakes at once - how often it invents answers vs. how often it wrongly refuses - on the same fixed test set. Trained 15 versions and scored 19 setups; the honest takeaways matter more than any single score, including that a tiny 1.5B model is just too small for the method, while a 3B model both makes up fewer answers and gets more right - a result I re-ran on a second random seed to confirm it held up.",
     tags: ["LLM Fine-Tuning", "LoRA", "PyTorch", "Model Evaluation", "Python"],
+    stack: [
+      { label: "Language", items: ["Python"] },
+      { label: "Fine-tuning", items: ["PyTorch", "PEFT LoRA", "TRL", "Unsloth"] },
+      { label: "Model", items: ["Transformers", "accelerate"] },
+      { label: "Evaluation", items: ["Pure-stdlib scoring scripts", "calibration curve"] },
+      { label: "Training", items: ["Kaggle T4 GPU notebooks"] },
+    ],
     metric: "3B result replicated · 19 setups scored",
     category: "Fine-Tuning · Evaluation · Honesty",
     date: "2026",
@@ -480,6 +571,13 @@ export const projects = [
     description:
       "Local multimodal agent for Windows that actually acts on the machine - summoned by text, voice, global hotkey, or a webcam stop-gesture. A local LLM (Ollama, structured outputs at temperature 0) plans over a frozen 14-action service menu; a deterministic validator is the single door between anything untrusted and the OS. Consent tiers gate every act, an append-only ledger records them, and 'Alfred, stop' aborts mid-plan. Speech runs through local whisper plus a two-layer mishear corrector, and nothing executes until you confirm the exact plan Alfred reads back in a local British voice.",
     tags: ["Agentic AI", "Multimodal", "Voice AI", "Ollama", "Computer Vision", "Python"],
+    stack: [
+      { label: "Language", items: ["Python 3.12+"] },
+      { label: "Model", items: ["Local Ollama text and vision models"] },
+      { label: "Safety", items: ["Deterministic allow-list gate", "Pydantic schemas", "YAML rules"] },
+      { label: "Input", items: ["Screen capture and voice commands"] },
+      { label: "Runtime", items: ["Runs entirely on the PC", "no cloud call"] },
+    ],
     metric: "30/50 sealed set · 0 off-menu runs",
     category: "Agentic AI · Multimodal · Privacy",
     date: "2026",
@@ -511,6 +609,13 @@ export const projects = [
     description:
       "Point it at a folder of receipts and it reads each one, checks that the numbers actually add up, and writes a row to your ledger - quietly. Only the ones that fail their own arithmetic reach you. The idea it is built on is that asking a model how confident it is tells you nothing: it will state a wrong total with total conviction. So TAB never asks. It re-adds the receipt instead - line items against the subtotal, subtotal plus VAT against the printed total, VAT against 12% of VATable sales - and a receipt that disagrees with itself was misread, which you know without any model being involved. Measured on 100 photographed Indonesian receipts with a free local model: 89 of 100 totals read correctly, and the arithmetic alone caught 10 of the 11 wrong ones. It is also a step other software can call: one HTTP endpoint takes a receipt and returns a verdict to branch on, with an importable n8n workflow that files the ones that reconcile to a spreadsheet and sends the rest to a person with the disputed line named. Everything runs on your own machine and the review screen binds to localhost only, because receipts are personal data and there is nowhere for them to go.",
     tags: ["Agentic AI", "Automation", "n8n", "Ollama", "OCR", "SQLite", "Python"],
+    stack: [
+      { label: "Language", items: ["Python"] },
+      { label: "Model", items: ["Local Ollama vision model plus an OCR fallback"] },
+      { label: "Data", items: ["SQLite ledger", "arithmetic re-check before any write"] },
+      { label: "Automation", items: ["n8n flow for watched folders"] },
+      { label: "Hosting", items: ["Vercel demo"] },
+    ],
     metric: "89/100 totals on CORD · 1% silent errors · fully local",
     category: "Automation · Document AI · Local-First",
     date: "2026",
@@ -546,6 +651,13 @@ export const projects = [
     description:
       "Fine-tuned a free open-weights model (Qwen2.5-1.5B-Instruct) via LoRA to say the same thing in fewer tokens without giving up accuracy - four training runs on free Kaggle T4s, with accuracy and token count always reported together, because a shorter wrong answer is a failure, not a saving. Runs v1–v3 traded 18–24 accuracy points for ~70% fewer tokens; diagnosing why produced v4: self-distillation on the base model's own verified-correct reasoning, keeping only generations that already reached the right answer and trimming boilerplate rather than derivation.",
     tags: ["LLM Fine-Tuning", "LoRA", "Unsloth", "PyTorch", "Qwen2.5", "Python"],
+    stack: [
+      { label: "Language", items: ["Python"] },
+      { label: "Fine-tuning", items: ["Unsloth", "TRL", "PEFT LoRA"] },
+      { label: "Model", items: ["Qwen2.5 base", "Transformers", "datasets"] },
+      { label: "Metric", items: ["Tokens per answer against a fixed quality floor"] },
+      { label: "Training", items: ["Kaggle T4 GPU notebooks"] },
+    ],
     metric: "−17% tokens · accuracy within 5 pts",
     category: "Fine-Tuning · Model Efficiency · Evaluation",
     date: "2026",
@@ -577,6 +689,13 @@ export const projects = [
     description:
       "Privacy-first, fully local data-cleaning agent for CSV / Excel / SQLite - the LLM never sees a single raw row and nothing leaves the machine. A pandas profiler produces a PII-redacted metadata profile; a local LLM (Ollama, qwen3.5:4b) plans repairs as strict JSON; a human approves each step; deterministic pandas executes with a full audit log; a verifier re-profiles to confirm. Benchmarked against 1,589 ground-truth labeled errors with a published false-fix rate, plus a 39-instruction plain-language benchmark and a local 'Mission Control' web UI.",
     tags: ["Agentic AI", "Ollama", "Python", "pandas", "FastAPI"],
+    stack: [
+      { label: "Language", items: ["Python 3.11+"] },
+      { label: "Model", items: ["Local Ollama LLM plans from column metadata only"] },
+      { label: "Execution", items: ["Deterministic pandas steps", "never model-written data"] },
+      { label: "Backend", items: ["FastAPI"] },
+      { label: "Runtime", items: ["Fully offline"] },
+    ],
     metric: "94.1% fix · 0.00% false-fix",
     category: "Agentic AI · Data Cleaning · Privacy",
     date: "2026",
@@ -611,6 +730,13 @@ export const projects = [
     description:
       "A modern-luxury resort platform with Selene, a RAG concierge grounded in a curated knowledge base (rooms, rates, events, policies) via Azure OpenAI embeddings + chat, with an offline extractive fallback. Full booking flow with live availability, conflict detection (no double-booking), 15-minute payment holds, and Stripe Checkout (PHP). The concierge answers live availability questions straight from the booking system and doubles as a time-blocked itinerary planner.",
     tags: ["RAG", "Azure OpenAI", "Stripe", "React", "Node.js"],
+    stack: [
+      { label: "Language", items: ["JavaScript"] },
+      { label: "Frontend", items: ["React", "Vite"] },
+      { label: "Backend", items: ["Node.js", "Express"] },
+      { label: "Model", items: ["Azure OpenAI retrieval-augmented concierge"] },
+      { label: "Payments", items: ["Stripe"] },
+    ],
     metric: "AI concierge + live booking",
     category: "RAG · AI Concierge · Full-Stack",
     date: "2026",
@@ -637,6 +763,13 @@ export const projects = [
     description:
       "Centralized coffee shop management for orders, inventory, and sales analytics. Node.js backend synced live via Firebase Firestore (zero-refresh multi-screen updates), PayMongo payments, and a Python AI insights layer generating operational alerts - ingredient reorder triggers and staffing recommendations from order-volume forecasting.",
     tags: ["Forecasting", "Python", "Firebase", "TypeScript", "Node.js", "PayMongo"],
+    stack: [
+      { label: "Language", items: ["TypeScript", "JavaScript"] },
+      { label: "Frontend", items: ["React", "Vite"] },
+      { label: "Backend", items: ["Node.js", "Express", "Firebase"] },
+      { label: "Model", items: ["Demand forecasting on sales history"] },
+      { label: "Payments", items: ["PayMongo"] },
+    ],
     metric: "Live multi-screen sync",
     category: "AI Insights · Realtime Sync · Full-Stack",
     date: "2025",
@@ -658,6 +791,13 @@ export const projects = [
     description:
       "This site. A React + Vite portfolio with an 'ML terminal' personality - boot log, CRT scanlines, tmux-style status bar - plus zeref-ai: a RAG chatbot (Azure OpenAI gpt-5-mini) that embeds each question and retrieves over a vector index of the whole site - projects, READMEs, and a recruiter FAQ - through a rate-limited Vercel serverless function.",
     tags: ["RAG", "Azure OpenAI", "React", "Vite", "Vercel"],
+    stack: [
+      { label: "Language", items: ["JavaScript"] },
+      { label: "Frontend", items: ["React", "Vite", "JetBrains Mono and Sora fonts"] },
+      { label: "Search", items: ["Azure OpenAI embeddings in a prebuilt JSON index"] },
+      { label: "Chat", items: ["Retrieval-augmented answers over the case studies"] },
+      { label: "Hosting", items: ["Vercel"] },
+    ],
     metric: "RAG chatbot",
     category: "RAG · AI Chatbot · Web",
     date: "2026",
@@ -682,6 +822,13 @@ export const projects = [
     description:
       "Self-ordering and kitchen display system replacing manual order-taking. Built the order-routing logic linking customer orders to a real-time Kitchen Display System, integrated PayMongo for online payments, and automated inventory deduction on each order - keeping ordering, kitchen, and stock fully in sync.",
     tags: ["JavaScript", "Node.js", "Express", "REST APIs", "React"],
+    stack: [
+      { label: "Language", items: ["JavaScript"] },
+      { label: "App", items: ["React Native with Expo"] },
+      { label: "Backend", items: ["Node.js", "Express REST API"] },
+      { label: "Testing", items: ["Jest"] },
+      { label: "Devices", items: ["Phone ordering screen and kitchen display"] },
+    ],
     metric: "End-to-end order sync",
     category: "Realtime Ordering · KDS · Payments",
     date: "2025",
@@ -706,6 +853,13 @@ export const projects = [
     description:
       "Desktop class-scheduling platform in Java that auto-generates a conflict-free weekly timetable from courses, professors, rooms, and sections. A constraint-driven engine searches candidate day/time/room combinations and validates each against professor double-booking, room clashes, load balancing, and room optimization - with a live generation log and one-click CSV export.",
     tags: ["Algorithms", "Java 21", "MySQL", "Swing", "JDBC"],
+    stack: [
+      { label: "Language", items: ["Java 21"] },
+      { label: "Interface", items: ["Swing desktop windows"] },
+      { label: "Data", items: ["MySQL through JDBC"] },
+      { label: "Logic", items: ["Conflict-free timetable algorithm"] },
+      { label: "Build", items: ["Plain javac", "no framework"] },
+    ],
     metric: "Conflict-free in seconds",
     category: "Constraint Solving · Algorithms · Desktop",
     date: "2025",
@@ -718,6 +872,38 @@ export const projects = [
       "Constraint engine: avoids professor, room & time-slot conflicts",
       "Configurable strategies - load balancing, room optimization, lunch breaks",
       "Interface-driven backend, SHA-256 auth, full CRUD over MySQL/JDBC",
+    ],
+  },
+  {
+    title: "Rune Rumble - 2D Pixel-Art Fighting Game",
+    groups: ["Full Stack"],
+    description:
+      "A 2D pixel-art fighting game for Windows, played by one person against the computer or by two people on the same PC. Land five confirmed hits to knock a rival down, then push them into an open manhole; at 99 seconds both holes widen so no round stalls. Built in Unity 6 with C#, and shipped as a download page with a published SHA-256 so players can check the file they got.",
+    tags: ["Unity 6", "C#", "Game Development", "Pixel Art", "GitHub Pages"],
+    stack: [
+      { label: "Engine", items: ["Unity 6000.5.10f1"] },
+      { label: "Language", items: ["C#", "9 scripts"] },
+      { label: "Art", items: ["Hand-made pixel-art sprites and animations"] },
+      { label: "Build", items: ["Windows 64-bit", "222 MB", "SHA-256 published"] },
+      { label: "Hosting", items: ["GitHub Pages download page"] },
+    ],
+    metric: "First to 3 rounds",
+    category: "Game Dev · Unity · Local Multiplayer",
+    date: "2026",
+    image: "/projects/runerumble/title.jpg",
+    images: [
+      "/projects/runerumble/title.jpg",
+      "/projects/runerumble/select.jpg",
+      "/projects/runerumble/hud.jpg",
+      "/projects/runerumble/fall.jpg",
+    ],
+    link: "https://github.com/Zeref538/woodland-tumble",
+    demo: "https://zeref538.github.io/woodland-tumble/",
+    demoLabel: "download",
+    highlights: [
+      "Five confirmed hits knock a rival down for 4.5s; they can tap to rise after 2.1s",
+      "Both manholes widen at 99 seconds, so a round cannot stall; first to three rounds wins",
+      "222 MB Windows build with a published SHA-256, no installer needed",
     ],
   },
 

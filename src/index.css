@@ -2679,3 +2679,10 @@ body.custom-cursor .pm button { cursor: pointer; }
 
 /* see ScrollShield in App.jsx: above the page, below the buttons, nav and chat */
 .scroll-shield { position: fixed; inset: 0; z-index: 40; pointer-events: none; }
+
+.pm-stack { margin-top: 18px; border-top: 1px solid var(--border); padding-top: 14px; }
+.pm-stack-row { display: grid; grid-template-columns: 112px 1fr; gap: 12px; padding: 5px 0; align-items: baseline; }
+.pm-stack-k { font: 600 11px "JetBrains Mono Variable", ui-monospace, monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--text-muted); }
+.pm-stack-v { font-size: 14px; line-height: 1.55; color: var(--text); }
+@media (max-width: 560px) { .pm-stack-row { grid-template-columns: 1fr; gap: 2px; } }
+.pp-main .pm-stack { border-top: 0; margin-top: 0; padding-top: 0; }
